@@ -161,9 +161,10 @@ contiguous blocks of trials.
   have their own noise and unit amplitudes, which are unknown.
 - **The recording is assumed to come from the reference chain.** A configuration
   can only be made worse than the recording, never better.
-- **NEF is held at 4.0 across three decades of current and two bandwidths.** A
-  real amplifier's NEF moves with both. At 250 nA the model is an
-  extrapolation.
+- **NEF is held at 4.0 across three decades of current and two bandwidths, and
+  the amplifier has no 1/f noise.** A real amplifier's NEF moves with both. At
+  250 nA the model is an extrapolation. Section 7 reruns U3 without these two
+  simplifications: the 0.48 µW result needs both of them.
 - **Linear readout only.** U4 repeats the comparison with a Kalman filter and a
   GRU.
 - **The 5 % tolerance is a choice.** At 2 % the Nason winner is SBP at 0.5 µA
@@ -276,7 +277,189 @@ their "cheapest match" slides with the tolerance. A design with a knee is easier
 to commit to hardware.
 </details>
 
-## 7. What to read next
+## 7. Sensitivity: 1/f noise and a worse NEF
+
+The headline (SBP at 0.25 µA, 8 bits, 2 kS/s: 0.48 µW, R² 0.444 on Nason,
+40.6× less than the conventional chain) rests on an amplifier model with two
+optimistic simplifications. This section attacks both and reports where the
+claim holds and where it fails. `make u3-sensitivity` reproduces it
+(`results/u3_sensitivity.json`, `figures/u3_sensitivity.png`,
+`spice/u3_flicker.cir`).
+
+### 7.1 What was missing
+
+**1/f (flicker) noise.** In a MOSFET, carriers are trapped and released by
+defects in the gate oxide. Each trap gives a Lorentzian noise spectrum, and a
+spread of trap time constants adds up to a density that falls as `1/f`
+(ELEC2133 meets it as the `K_f / (C_ox·W·L·f)` term in the MOSFET noise
+model). Below a corner frequency `f_c` it exceeds the white
+(channel thermal) noise:
+
+```
+e_n²(f) = e_white² · (1 + f_c / f)
+```
+
+Integrated over a band from `f1` to `f2`, the 1/f part adds
+`f_c · ln(f2/f1)` to the white part's `f2 − f1`, a fractional increase of
+`f_c · ln(f2/f1) / (f2 − f1)`. U1 estimated 4 % for a 100 Hz corner, but that
+was for the 300 Hz to 7.5 kHz band. The winner's band is 300 Hz to 1 kHz,
+where the same corner adds 17 % and a 1 kHz corner adds 172 %: a narrow band
+low in frequency is exactly where 1/f noise hurts most.
+
+**NEF held at 4 down to 250 nA.** Harrison and Charles (2003) measured 4.0 at
+16 µA. Nothing in the model stops an amplifier at 250 nA from being worse.
+
+### 7.2 How the model now includes them
+
+- `Lna.flicker_corner_hz` multiplies the OTA's input noise density by
+  `1 + f_c/f` (`Lna.flicker_shape`). Everything downstream reads the OTA noise
+  from `FrontEnd.output_noise`, so band noise, the SBP noise ratio of the
+  bridge and the emulator's noise generator all see it. With `f_c = 0` (the
+  default) the model is exactly U1's: every U1 to U7 number is unchanged.
+- **ngspice cross-check.** SPICE has no plain "1/f voltage source", but its
+  resistor model has a flicker term: a resistor carrying current `I` has a
+  noise current density `KF·I^AF/f`. The netlist puts 1 V of DC across a
+  1 mΩ resistor with `AF = 2`, so its noise voltage density is exactly
+  `KF/f`, and a unity voltage-controlled source copies that voltage in series
+  with the OTA input. With `KF = e_ota²·f_c` the 1/f part equals the white
+  part at `f_c`. The resistor's own thermal noise (`4kT·1 mΩ`) is about 10⁷
+  times smaller than the OTA's and does not matter. Python and ngspice agree
+  within 0.3 % in total and 1 % in density at corners of 100, 1000 and
+  3000 Hz (`tests/test_frontend.py`); the same 0.3 % gap exists with no 1/f
+  noise, so it is the integration grid, not the flicker model.
+- The model's extra noise is a little below the hand formula (16.4 % against
+  17.2 % at 100 Hz) because the hand formula assumes a flat pass band and the
+  real amplifier rolls off at both edges.
+
+### 7.3 What was swept, and two choices that make it pessimistic
+
+Every pair of `f_c ∈ {0, 100, 300, 1000, 3000} Hz` and
+`NEF ∈ {4, 6, 10}`, with NEF 6 and 10 run twice (choice 3 below): 25
+complete reruns of U3. Each rerun measures crossing quality on MEArec with the
+worse amplifier (the emulator draws its noise from the new spectrum),
+recomputes the SBP noise ratios, decodes every buildable configuration on
+Nason and both NoMAD sessions with the same seeds, and picks the cheapest
+chain within 5 % of the conventional one. The unstressed case
+(NEF 4, no 1/f) reproduces `results/u3_metrics.json` exactly: same winners,
+same R² to the last digit.
+
+1. **The 1/f corner goes to every chain below 10 µA; the reference chain
+   keeps NEF 4 and no 1/f.** The reference chain stands for whatever
+   amplifier recorded the data; its noise is already in the recordings. U3
+   judges every other chain by how much noise it adds relative to the
+   reference. Leaving the reference clean counts each cheap chain's extra
+   noise in full. Giving the reference the same 1/f would have shrunk the
+   difference and flattered the cheap chains.
+2. **The corner is the same at every current.** For input transistors of a
+   fixed size the 1/f density does not depend on bias current, while the
+   white density falls as `1/I`. The corner therefore moves in proportion to
+   the current (`Lna.with_flicker_scaled`): an amplifier with a 1 kHz corner
+   at 10 µA has a 25 Hz corner at 250 nA. Holding `f_c` fixed gives the
+   250 nA amplifier far more 1/f noise than the same transistors would
+   produce. It is the reading the hand estimate above uses, and it is
+   pessimistic for the winner.
+3. **Where the worse NEF starts is a choice, so both ends are run.** "NEF 4
+   is an extrapolation at low current" does not say where low current begins.
+   One set of reruns gives the worse NEF to every amplifier below 10 µA (the
+   harsh bound: a 5 µA amplifier at NEF 10). The other gives it only to the
+   sub-microampere amplifiers. The headline chain, at 0.25 µA, is worse in
+   both; what changes is which chain replaces it.
+
+### 7.4 What the reruns say
+
+All numbers below are in `results/u3_sensitivity.json` and the generated table
+in the README; `tests/test_u3_sensitivity.py` locks the statements in bold.
+
+**The 0.48 µW claim holds only for NEF 4 and a 1/f corner of 100 Hz or
+less.** The match threshold on Nason is R² 0.439 (95 % of the conventional
+chain's 0.462). The 0.25 µA chain scores:
+
+| 1/f corner | none | 100 Hz | 300 Hz | 1 kHz | 3 kHz |
+|---|---|---|---|---|---|
+| NEF 4 | 0.444 | 0.440 | 0.432 | 0.403 | 0.325 |
+| NEF 6 | 0.408 | 0.399 | 0.380 | 0.321 | 0.200 |
+| NEF 10 | 0.302 | 0.282 | 0.248 | 0.159 | 0.044 |
+
+At 100 Hz it passes by 0.0016, less than the 0.0032 spread between the three
+noise draws: on the threshold, not comfortably above it. A worse NEF alone
+breaks it: at NEF 6 the amplifier noise power is 2.25 times higher and the
+chain misses with no 1/f noise at all. So the sentence "0.48 µW per channel
+matches the conventional chain" is true for the model U3 used and false for a
+plausible real amplifier at 250 nA.
+
+**The design direction mostly survives; the factor of 40 does not.** In 22
+of the 25 reruns the cheapest match on Nason is still a narrowband SBP chain;
+it just needs more current (0.5 µA for a 300 Hz corner or NEF 6, 1 µA for
+3 kHz). The saving then depends on how far the worse NEF reaches:
+
+- If only the sub-microampere amplifiers are worse (NEF 4 holds from 1 µA up),
+  **the cheapest match is SBP at 1 µA or less in every case and the saving
+  never drops below 10.3×**.
+- If every amplifier below 10 µA is worse, the saving falls to 5.4× at NEF 10
+  and 2.1× at NEF 10 with a 3 kHz corner, where the cheapest match is
+  crossings and SBP together at 5 µA.
+
+The second reading is harsh: it says a 5 µA amplifier can only reach NEF 10,
+while published designs reach about 4 at 16 µA. It is reported as the bound,
+not the expectation.
+
+**NoMAD, where only crossings exist, moves one current step.** With NEF 4 the
+cheapest crossings chain stays at 1 to 2 µA up to a 300 Hz corner (session 1)
+or 1 kHz (session 2), then moves to 5 µA; the saving falls from 4.8× and 5.7×
+to 2.1×. A worse NEF below 1 µA changes nothing on NoMAD, because every
+NoMAD winner already uses 1 µA or more.
+
+### 7.5 Where the claim holds and where it fails
+
+- **Holds:** narrowband SBP beats wideband crossings on power for the same
+  decoding, on Nason, under every amplifier tried except the harshest bound.
+- **Holds, with a condition:** "about 10 times less power than the
+  conventional chain" holds if NEF 4 is achievable at 1 µA, whatever the 1/f
+  corner up to 3 kHz.
+- **Fails:** "0.48 µW per channel" and "40 times less" need NEF 4 and a 1/f
+  corner of 100 Hz or less at 250 nA. Neither has been shown for this
+  amplifier. Units U4 to U7 that build on the 0.48 µW chain inherit that
+  condition: their results describe that chain, and the chain is only the
+  cheapest match if the condition holds.
+- **What would settle it:** a measured NEF and 1/f corner for a
+  capacitive-feedback amplifier at 250 to 500 nA. The model's fixed corner is
+  pessimistic (section 7.3), so a measured corner is likely to help.
+
+### 7.6 Prediction checks
+
+#### Check 5: a 1 kHz corner at NEF 4
+
+The 0.25 µA chain's amplifier noise in its band rises from 4.63 to
+7.53 µV RMS. What happens to its R², and what becomes the cheapest match?
+
+<details>
+<summary>Answer (measured)</summary>
+
+R² falls from 0.444 to 0.403, below the 0.439 threshold. The cheapest match
+becomes SBP at 0.5 µA with a 10-bit ADC, 1.01 µW, 19.4× less than the
+conventional chain. The 8-bit version, 0.08 µW cheaper, is not picked, so it
+missed the threshold: two more ADC bits remove enough quantisation noise to
+cross it, and cost less than more amplifier current would. Numbers from the `NEF 4, 1000 Hz`
+case of `results/u3_sensitivity.json`.
+</details>
+
+#### Check 6: NEF 6 instead of 4, no 1/f noise
+
+U3's check 3 used `rescore` to ask what a better NEF buys at the same noise.
+Here the question is the reverse: the current stays and the noise gets worse.
+NEF 6 needs `(6/4)² = 2.25` times the current for the same noise, about
+0.56 µA. What does the rerun pick?
+
+<details>
+<summary>Answer (measured)</summary>
+
+SBP at 0.5 µA, 8 bits, 0.93 µW, R² 0.440 (21× less). The grid has no
+0.56 µA point; the amplifier at 0.5 µA and NEF 6 has 12 % more noise power
+than at 0.25 µA and NEF 4, and that is just enough. The 0.25 µA chain itself drops to 0.408.
+Numbers from the `NEF 6, no 1/f` case.
+</details>
+
+## 8. What to read next
 
 - van Elzakker et al. (2010), sections I and II: why a SAR converter's energy
   scales as `2^bits`, and what limits it.

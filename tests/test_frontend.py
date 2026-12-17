@@ -246,3 +246,58 @@ def test_spice_noise_by_source(baseline: FrontEnd) -> None:
     np.testing.assert_allclose(
         runs["all"].output_noise_asd, np.sqrt(baseline.output_noise(f).total), rtol=5e-3
     )
+
+
+# ------------------------------------------------------------------ 1/f noise (U3 sensitivity)
+
+
+def _narrowband(corner_hz: float) -> FrontEnd:
+    lna = design_lna(
+        f_high_hz=1000.0, f_low_hz=300.0, i_total_a=0.25e-6, flicker_corner_hz=corner_hz
+    )
+    return FrontEnd(lna, None)
+
+
+def test_no_flicker_corner_leaves_the_model_unchanged(baseline: FrontEnd) -> None:
+    freqs = np.geomspace(1.0, 1.0e5, 50)
+    assert np.array_equal(baseline.lna.flicker_shape(freqs), np.ones_like(freqs))
+    assert "Rflk" not in spice.frontend_netlist(baseline)
+
+
+def test_flicker_density_equals_white_at_the_corner() -> None:
+    lna = _narrowband(1000.0).lna
+    np.testing.assert_allclose(lna.flicker_shape(np.array([0.0, 100.0, 1000.0])), [1.0, 11.0, 2.0])
+    e_ota_sq = (lna.noise_density_v_per_rt_hz(310.15) / lna.noise_gain) ** 2
+    assert lna.flicker_coefficient_v2(310.15) == pytest.approx(e_ota_sq * 1000.0)
+
+
+def test_flicker_adds_what_the_hand_estimate_says() -> None:
+    # Extra amplifier noise power in a band is f_c * ln(f2/f1) / (f2 - f1) for a
+    # flat pass band; the real band edges roll off, so the model gives a little less.
+    white = _narrowband(0.0).band_noise(300.0, 1000.0).lna_v ** 2
+    for corner in (100.0, 1000.0):
+        extra = _narrowband(corner).band_noise(300.0, 1000.0).lna_v ** 2 / white - 1.0
+        hand = corner * np.log(1000.0 / 300.0) / 700.0
+        assert extra == pytest.approx(hand, rel=0.06) and extra < hand
+
+
+def test_flicker_corner_follows_current_for_fixed_transistors() -> None:
+    lna = _narrowband(100.0).lna
+    moved = lna.with_flicker_scaled(10.0e-6)
+    assert moved.flicker_corner_hz == pytest.approx(4000.0)
+    # The 1/f density itself is unchanged: K = e_ota**2 * f_c with e_ota**2 ~ 1/I.
+    assert moved.flicker_coefficient_v2(310.15) == pytest.approx(lna.flicker_coefficient_v2(310.15))
+
+
+@needs_ngspice
+@pytest.mark.parametrize("corner_hz", [100.0, 1000.0, 3000.0])
+def test_spice_flicker_noise_matches_the_analytic_model(corner_hz: float) -> None:
+    frontend = _narrowband(corner_hz)
+    run = spice.simulate_frontend(frontend, sources="lna", noise_band_hz=(300.0, 1000.0))
+    analytic = frontend.band_noise(300.0, 1000.0).lna_v
+    assert run.input_noise_total_v == pytest.approx(analytic, rel=5e-3)
+    # The density, not only the total: ngspice sees the same 1/f slope.
+    density = frontend.input_noise(run.noise_freqs_hz).lna
+    np.testing.assert_allclose(run.input_noise_asd**2, density, rtol=1e-2)
+    silent = spice.frontend_netlist(frontend, sources="electrode")
+    assert "Rflk" not in silent  # silencing the amplifier silences its 1/f noise too

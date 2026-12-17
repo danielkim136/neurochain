@@ -107,6 +107,12 @@ first uses them. DOIs were resolved on 2026-11-13.
   for the radio, and the roughly 10 mW a link can dissipate.
 - **Karpowicz, B. M. et al. (2025)** (listed under U6). The NoMAD data the Pareto
   is also evaluated on.
+- **Harrison, R. R. and Charles, C. (2003)** (listed under U1). The NEF 4.0 at
+  16 µA that the sensitivity analysis (U3 design note, section 7) treats as the
+  only measured point.
+- **ngspice user manual, resistor model.** The `KF` and `AF` flicker-noise
+  parameters of the resistor model, used to put a 1/f source in the OTA
+  netlist for the cross-check. <https://ngspice.sourceforge.io/docs.html>.
 
 ## U4: decoders and evaluation
 

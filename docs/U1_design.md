@@ -253,9 +253,13 @@ that predicts.
 ### Limitations
 
 - **No 1/f noise in the amplifier.** Real amplifiers have it. For a 100 Hz
-  corner it would add about 4 % to spike-band noise power, by a hand estimate
-  (`f_c·ln(f2/f1)/Δf`). It matters much more below 300 Hz, so the model's
-  LFP-band noise is too low.
+  corner it would add about 4 % to the amplifier's noise power over 300 Hz to
+  7.5 kHz, by a hand estimate (`f_c·ln(f2/f1)/Δf`). It matters much more in a
+  narrow band low in frequency: over U3's 300 Hz to 1 kHz the same corner adds
+  17 %, and a 1 kHz corner 172 %. It matters more still below 300 Hz, so the
+  model's LFP-band noise is too low. `Lna.flicker_corner_hz` (added after U7,
+  checked against ngspice) models it; `docs/U3_design.md` section 7 shows what
+  it does to U3's choice.
 - **Rails are a hard clip.** A real amplifier that saturates also takes time to
   leave saturation. U5 models that.
 - **Half-circuit.** The reference electrode, common-mode rejection and mains

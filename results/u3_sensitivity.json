@@ -1,0 +1,1815 @@
+{
+  "config": {
+    "corners_hz": [
+      0.0,
+      100.0,
+      300.0,
+      1000.0,
+      3000.0
+    ],
+    "nefs": [
+      4.0,
+      6.0,
+      10.0
+    ],
+    "nef_limits_a": [
+      1e-05,
+      1e-06
+    ],
+    "base": {
+      "seed": 0,
+      "currents_a": [
+        2.5e-08,
+        5e-08,
+        1e-07,
+        2.5e-07,
+        5e-07,
+        1e-06,
+        2e-06,
+        5e-06,
+        1e-05,
+        2e-05
+      ],
+      "crossing_bits": [
+        6,
+        8,
+        10
+      ],
+      "crossing_fs_hz": [
+        10000.0,
+        15000.0,
+        30000.0
+      ],
+      "sbp_bits": [
+        6,
+        8,
+        10
+      ],
+      "reference_noise_uv": 13.0,
+      "n_repeats": 3,
+      "tolerance": 0.05,
+      "nomad_rebin": 3,
+      "power": {
+        "v_supply_v": 1.8,
+        "nef": 4.0,
+        "adc_fom_j": 5e-14,
+        "energy_per_multiply_j": 1e-12,
+        "energy_per_bit_j": 1e-11
+      },
+      "stress": {
+        "nef": null,
+        "flicker_corner_hz": 0.0,
+        "nef_below_a": 1e-05
+      }
+    }
+  },
+  "headline": "sbp, 0.25 µA, 8 b, 2 kS/s",
+  "headline_dataset": "nason",
+  "cases": [
+    {
+      "nef": 4.0,
+      "flicker_corner_hz": 0.0,
+      "headline_amplifier": {
+        "amplifier_uv": 4.634138882495097
+      },
+      "datasets": {
+        "nason": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.46170983681488786,
+          "target_r2": 0.43862434497414343,
+          "winner": {
+            "label": "sbp, 0.25 µA, 8 b, 2 kS/s",
+            "feature": "sbp",
+            "i_total_ua": 0.25,
+            "bits": 8,
+            "fs_hz": 2000.0,
+            "total_uw": 0.48399999999999993,
+            "sbp_noise_ratio": 1.2426598605266375,
+            "r2": 0.4442719787826232
+          },
+          "saving": 40.55123966942149,
+          "headline": {
+            "r2": 0.4442719787826232,
+            "sd": 0.0031755694703896674,
+            "meets_target": true,
+            "sbp_noise_ratio": 1.2426598605266375
+          }
+        },
+        "nomad_session1": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.33630837351455234,
+          "target_r2": 0.3194929548388247,
+          "winner": {
+            "label": "crossings, 2 µA, 8 b, 30 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 2.0,
+            "bits": 8,
+            "fs_hz": 30000.0,
+            "total_uw": 4.0748,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.3241492529284204
+          },
+          "saving": 4.816629037007951
+        },
+        "nomad_session2": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.5714630745921041,
+          "target_r2": 0.5428899208624989,
+          "winner": {
+            "label": "crossings, 1 µA, 10 b, 30 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 1.0,
+            "bits": 10,
+            "fs_hz": 30000.0,
+            "total_uw": 3.4268,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.5429628745379583
+          },
+          "saving": 5.727442511964514
+        }
+      },
+      "nef_below_ua": 10.0
+    },
+    {
+      "nef": 4.0,
+      "flicker_corner_hz": 100.0,
+      "headline_amplifier": {
+        "amplifier_uv": 5.000440868484409
+      },
+      "datasets": {
+        "nason": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.46170983681488786,
+          "target_r2": 0.43862434497414343,
+          "winner": {
+            "label": "sbp, 0.25 µA, 8 b, 2 kS/s",
+            "feature": "sbp",
+            "i_total_ua": 0.25,
+            "bits": 8,
+            "fs_hz": 2000.0,
+            "total_uw": 0.48399999999999993,
+            "sbp_noise_ratio": 1.27385408912377,
+            "r2": 0.4402451425081953
+          },
+          "saving": 40.55123966942149,
+          "headline": {
+            "r2": 0.4402451425081953,
+            "sd": 0.0032425801634637925,
+            "meets_target": true,
+            "sbp_noise_ratio": 1.27385408912377
+          }
+        },
+        "nomad_session1": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.33630837351455234,
+          "target_r2": 0.3194929548388247,
+          "winner": {
+            "label": "crossings, 2 µA, 8 b, 30 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 2.0,
+            "bits": 8,
+            "fs_hz": 30000.0,
+            "total_uw": 4.0748,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.3234022564003319
+          },
+          "saving": 4.816629037007951
+        },
+        "nomad_session2": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.5714630745921041,
+          "target_r2": 0.5428899208624989,
+          "winner": {
+            "label": "crossings, 2 µA, 6 b, 30 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 2.0,
+            "bits": 6,
+            "fs_hz": 30000.0,
+            "total_uw": 3.7868,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.5485286940377814
+          },
+          "saving": 5.182951304531531
+        }
+      },
+      "nef_below_ua": 10.0
+    },
+    {
+      "nef": 4.0,
+      "flicker_corner_hz": 300.0,
+      "headline_amplifier": {
+        "amplifier_uv": 5.662397043048248
+      },
+      "datasets": {
+        "nason": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.46170983681488786,
+          "target_r2": 0.43862434497414343,
+          "winner": {
+            "label": "sbp, 0.5 µA, 8 b, 2 kS/s",
+            "feature": "sbp",
+            "i_total_ua": 0.5,
+            "bits": 8,
+            "fs_hz": 2000.0,
+            "total_uw": 0.9339999999999999,
+            "sbp_noise_ratio": 1.1802260821231865,
+            "r2": 0.45129986131818284
+          },
+          "saving": 21.01370449678801,
+          "headline": {
+            "r2": 0.4320675255060058,
+            "sd": 0.003329144959769374,
+            "meets_target": false,
+            "sbp_noise_ratio": 1.336242546318035
+          }
+        },
+        "nomad_session1": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.33630837351455234,
+          "target_r2": 0.3194929548388247,
+          "winner": {
+            "label": "crossings, 2 µA, 8 b, 30 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 2.0,
+            "bits": 8,
+            "fs_hz": 30000.0,
+            "total_uw": 4.0748,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.323043478574929
+          },
+          "saving": 4.816629037007951
+        },
+        "nomad_session2": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.5714630745921041,
+          "target_r2": 0.5428899208624989,
+          "winner": {
+            "label": "crossings, 2 µA, 6 b, 30 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 2.0,
+            "bits": 6,
+            "fs_hz": 30000.0,
+            "total_uw": 3.7868,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.5455235413426253
+          },
+          "saving": 5.182951304531531
+        }
+      },
+      "nef_below_ua": 10.0
+    },
+    {
+      "nef": 4.0,
+      "flicker_corner_hz": 1000.0,
+      "headline_amplifier": {
+        "amplifier_uv": 7.5343812056342765
+      },
+      "datasets": {
+        "nason": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.46170983681488786,
+          "target_r2": 0.43862434497414343,
+          "winner": {
+            "label": "sbp, 0.5 µA, 10 b, 2 kS/s",
+            "feature": "sbp",
+            "i_total_ua": 0.5,
+            "bits": 10,
+            "fs_hz": 2000.0,
+            "total_uw": 1.0108,
+            "sbp_noise_ratio": 1.2606582165393692,
+            "r2": 0.4452054254880336
+          },
+          "saving": 19.41709537000396,
+          "headline": {
+            "r2": 0.4029156927407469,
+            "sd": 0.0033287127787449762,
+            "meets_target": false,
+            "sbp_noise_ratio": 1.5546021464979618
+          }
+        },
+        "nomad_session1": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.33630837351455234,
+          "target_r2": 0.3194929548388247,
+          "winner": {
+            "label": "crossings, 5 µA, 6 b, 30 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 5.0,
+            "bits": 6,
+            "fs_hz": 30000.0,
+            "total_uw": 9.186800000000002,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.3262956310040108
+          },
+          "saving": 2.136413114468585
+        },
+        "nomad_session2": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.5714630745921041,
+          "target_r2": 0.5428899208624989,
+          "winner": {
+            "label": "crossings, 2 µA, 8 b, 30 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 2.0,
+            "bits": 8,
+            "fs_hz": 30000.0,
+            "total_uw": 4.0748,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.550568821775737
+          },
+          "saving": 4.816629037007951
+        }
+      },
+      "nef_below_ua": 10.0
+    },
+    {
+      "nef": 4.0,
+      "flicker_corner_hz": 3000.0,
+      "headline_amplifier": {
+        "amplifier_uv": 11.284955209966023
+      },
+      "datasets": {
+        "nason": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.46170983681488786,
+          "target_r2": 0.43862434497414343,
+          "winner": {
+            "label": "sbp, 1 µA, 10 b, 2 kS/s",
+            "feature": "sbp",
+            "i_total_ua": 1.0,
+            "bits": 10,
+            "fs_hz": 2000.0,
+            "total_uw": 1.9108,
+            "sbp_noise_ratio": 1.2838037321944018,
+            "r2": 0.43880159217124975
+          },
+          "saving": 10.27150931546996,
+          "headline": {
+            "r2": 0.32521422888110724,
+            "sd": 0.002449923891110493,
+            "meets_target": false,
+            "sbp_noise_ratio": 2.178486718440611
+          }
+        },
+        "nomad_session1": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.33630837351455234,
+          "target_r2": 0.3194929548388247,
+          "winner": {
+            "label": "crossings, 5 µA, 8 b, 30 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 5.0,
+            "bits": 8,
+            "fs_hz": 30000.0,
+            "total_uw": 9.474800000000002,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.3283181411822297
+          },
+          "saving": 2.071473804196394
+        },
+        "nomad_session2": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.5714630745921041,
+          "target_r2": 0.5428899208624989,
+          "winner": {
+            "label": "crossings, 5 µA, 6 b, 30 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 5.0,
+            "bits": 6,
+            "fs_hz": 30000.0,
+            "total_uw": 9.186800000000002,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.5555338698342487
+          },
+          "saving": 2.136413114468585
+        }
+      },
+      "nef_below_ua": 10.0
+    },
+    {
+      "nef": 6.0,
+      "flicker_corner_hz": 0.0,
+      "headline_amplifier": {
+        "amplifier_uv": 6.864657678438121
+      },
+      "datasets": {
+        "nason": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.46170983681488786,
+          "target_r2": 0.43862434497414343,
+          "winner": {
+            "label": "sbp, 0.5 µA, 8 b, 2 kS/s",
+            "feature": "sbp",
+            "i_total_ua": 0.5,
+            "bits": 8,
+            "fs_hz": 2000.0,
+            "total_uw": 0.9339999999999999,
+            "sbp_noise_ratio": 1.270972610273118,
+            "r2": 0.4395874947798539
+          },
+          "saving": 21.01370449678801,
+          "headline": {
+            "r2": 0.40794999694398576,
+            "sd": 0.003351612716663004,
+            "meets_target": false,
+            "sbp_noise_ratio": 1.5169264853158424
+          }
+        },
+        "nomad_session1": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.33630837351455234,
+          "target_r2": 0.3194929548388247,
+          "winner": {
+            "label": "crossings, 5 µA, 8 b, 30 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 5.0,
+            "bits": 8,
+            "fs_hz": 30000.0,
+            "total_uw": 9.474800000000002,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.32759398810377294
+          },
+          "saving": 2.071473804196394
+        },
+        "nomad_session2": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.5714630745921041,
+          "target_r2": 0.5428899208624989,
+          "winner": {
+            "label": "crossings, 5 µA, 6 b, 30 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 5.0,
+            "bits": 6,
+            "fs_hz": 30000.0,
+            "total_uw": 9.186800000000002,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.5520895334977937
+          },
+          "saving": 2.136413114468585
+        }
+      },
+      "nef_below_ua": 10.0
+    },
+    {
+      "nef": 6.0,
+      "flicker_corner_hz": 100.0,
+      "headline_amplifier": {
+        "amplifier_uv": 7.420522074644811
+      },
+      "datasets": {
+        "nason": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.46170983681488786,
+          "target_r2": 0.43862434497414343,
+          "winner": {
+            "label": "sbp, 0.5 µA, 10 b, 2 kS/s",
+            "feature": "sbp",
+            "i_total_ua": 0.5,
+            "bits": 10,
+            "fs_hz": 2000.0,
+            "total_uw": 1.0108,
+            "sbp_noise_ratio": 1.277270663242297,
+            "r2": 0.4431758360251726
+          },
+          "saving": 19.41709537000396,
+          "headline": {
+            "r2": 0.39858472022932584,
+            "sd": 0.003303711376871112,
+            "meets_target": false,
+            "sbp_noise_ratio": 1.58711349965939
+          }
+        },
+        "nomad_session1": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.33630837351455234,
+          "target_r2": 0.3194929548388247,
+          "winner": {
+            "label": "crossings, 5 µA, 8 b, 30 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 5.0,
+            "bits": 8,
+            "fs_hz": 30000.0,
+            "total_uw": 9.474800000000002,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.3278436485343332
+          },
+          "saving": 2.071473804196394
+        },
+        "nomad_session2": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.5714630745921041,
+          "target_r2": 0.5428899208624989,
+          "winner": {
+            "label": "crossings, 5 µA, 6 b, 30 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 5.0,
+            "bits": 6,
+            "fs_hz": 30000.0,
+            "total_uw": 9.186800000000002,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.5513760355473792
+          },
+          "saving": 2.136413114468585
+        }
+      },
+      "nef_below_ua": 10.0
+    },
+    {
+      "nef": 6.0,
+      "flicker_corner_hz": 300.0,
+      "headline_amplifier": {
+        "amplifier_uv": 8.422908850070378
+      },
+      "datasets": {
+        "nason": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.46170983681488786,
+          "target_r2": 0.43862434497414343,
+          "winner": {
+            "label": "sbp, 1 µA, 8 b, 2 kS/s",
+            "feature": "sbp",
+            "i_total_ua": 1.0,
+            "bits": 8,
+            "fs_hz": 2000.0,
+            "total_uw": 1.8339999999999999,
+            "sbp_noise_ratio": 1.2001083682614453,
+            "r2": 0.45175601497489765
+          },
+          "saving": 10.701635768811341,
+          "headline": {
+            "r2": 0.3801217987440489,
+            "sd": 0.003153419401588354,
+            "meets_target": false,
+            "sbp_noise_ratio": 1.7274875283464863
+          }
+        },
+        "nomad_session1": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.33630837351455234,
+          "target_r2": 0.3194929548388247,
+          "winner": {
+            "label": "crossings, 5 µA, 8 b, 30 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 5.0,
+            "bits": 8,
+            "fs_hz": 30000.0,
+            "total_uw": 9.474800000000002,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.3244869334362795
+          },
+          "saving": 2.071473804196394
+        },
+        "nomad_session2": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.5714630745921041,
+          "target_r2": 0.5428899208624989,
+          "winner": {
+            "label": "crossings, 5 µA, 6 b, 30 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 5.0,
+            "bits": 6,
+            "fs_hz": 30000.0,
+            "total_uw": 9.186800000000002,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.5497339268728104
+          },
+          "saving": 2.136413114468585
+        }
+      },
+      "nef_below_ua": 10.0
+    },
+    {
+      "nef": 6.0,
+      "flicker_corner_hz": 1000.0,
+      "headline_amplifier": {
+        "amplifier_uv": 11.248544493562457
+      },
+      "datasets": {
+        "nason": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.46170983681488786,
+          "target_r2": 0.43862434497414343,
+          "winner": {
+            "label": "both, 1 µA, 6 b, 30 kS/s",
+            "feature": "both",
+            "i_total_ua": 1.0,
+            "bits": 6,
+            "fs_hz": 30000.0,
+            "total_uw": 2.1692,
+            "sbp_noise_ratio": 1.302016826434408,
+            "r2": 0.43990102909636314
+          },
+          "saving": 9.047943942467269,
+          "headline": {
+            "r2": 0.3207009886823256,
+            "sd": 0.0023813578557378497,
+            "meets_target": false,
+            "sbp_noise_ratio": 2.218796628751322
+          }
+        },
+        "nomad_session1": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.33630837351455234,
+          "target_r2": 0.3194929548388247,
+          "winner": {
+            "label": "crossings, 5 µA, 8 b, 30 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 5.0,
+            "bits": 8,
+            "fs_hz": 30000.0,
+            "total_uw": 9.474800000000002,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.3202432524291668
+          },
+          "saving": 2.071473804196394
+        },
+        "nomad_session2": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.5714630745921041,
+          "target_r2": 0.5428899208624989,
+          "winner": {
+            "label": "crossings, 5 µA, 6 b, 30 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 5.0,
+            "bits": 6,
+            "fs_hz": 30000.0,
+            "total_uw": 9.186800000000002,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.5437859029816056
+          },
+          "saving": 2.136413114468585
+        }
+      },
+      "nef_below_ua": 10.0
+    },
+    {
+      "nef": 6.0,
+      "flicker_corner_hz": 3000.0,
+      "headline_amplifier": {
+        "amplifier_uv": 16.892075348715554
+      },
+      "datasets": {
+        "nason": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.46170983681488786,
+          "target_r2": 0.43862434497414343,
+          "winner": {
+            "label": "both, 2 µA, 6 b, 30 kS/s",
+            "feature": "both",
+            "i_total_ua": 2.0,
+            "bits": 6,
+            "fs_hz": 30000.0,
+            "total_uw": 3.9692,
+            "sbp_noise_ratio": 1.3382243443200115,
+            "r2": 0.43903087995611884
+          },
+          "saving": 4.9447747656958585,
+          "headline": {
+            "r2": 0.20044400726521303,
+            "sd": 0.000490388868015594,
+            "meets_target": false,
+            "sbp_noise_ratio": 3.622536915622282
+          }
+        },
+        "nomad_session1": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.33630837351455234,
+          "target_r2": 0.3194929548388247,
+          "winner": {
+            "label": "crossings, 10 µA, 6 b, 15 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 10.0,
+            "bits": 6,
+            "fs_hz": 15000.0,
+            "total_uw": 18.093799999999998,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.3288443518343764
+          },
+          "saving": 1.084725154472803
+        },
+        "nomad_session2": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.5714630745921041,
+          "target_r2": 0.5428899208624989,
+          "winner": {
+            "label": "crossings, 10 µA, 6 b, 10 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 10.0,
+            "bits": 6,
+            "fs_hz": 10000.0,
+            "total_uw": 18.0628,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.5500168871880561
+          },
+          "saving": 1.086586797174303
+        }
+      },
+      "nef_below_ua": 10.0
+    },
+    {
+      "nef": 10.0,
+      "flicker_corner_hz": 0.0,
+      "headline_amplifier": {
+        "amplifier_uv": 11.366531000871657
+      },
+      "datasets": {
+        "nason": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.46170983681488786,
+          "target_r2": 0.43862434497414343,
+          "winner": {
+            "label": "sbp, 2 µA, 8 b, 2 kS/s",
+            "feature": "sbp",
+            "i_total_ua": 2.0,
+            "bits": 8,
+            "fs_hz": 2000.0,
+            "total_uw": 3.634,
+            "sbp_noise_ratio": 1.1958100166373828,
+            "r2": 0.45025772766543054
+          },
+          "saving": 5.400880572372042,
+          "headline": {
+            "r2": 0.30180465516473487,
+            "sd": 0.002083600248139081,
+            "meets_target": false,
+            "sbp_noise_ratio": 2.3945796846412977
+          }
+        },
+        "nomad_session1": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.33630837351455234,
+          "target_r2": 0.3194929548388247,
+          "winner": {
+            "label": "crossings, 10 µA, 6 b, 15 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 10.0,
+            "bits": 6,
+            "fs_hz": 15000.0,
+            "total_uw": 18.093799999999998,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.3288443518343764
+          },
+          "saving": 1.084725154472803
+        },
+        "nomad_session2": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.5714630745921041,
+          "target_r2": 0.5428899208624989,
+          "winner": {
+            "label": "crossings, 10 µA, 6 b, 10 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 10.0,
+            "bits": 6,
+            "fs_hz": 10000.0,
+            "total_uw": 18.0628,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.5500168871880561
+          },
+          "saving": 1.086586797174303
+        }
+      },
+      "nef_below_ua": 10.0
+    },
+    {
+      "nef": 10.0,
+      "flicker_corner_hz": 100.0,
+      "headline_amplifier": {
+        "amplifier_uv": 12.298589862246516
+      },
+      "datasets": {
+        "nason": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.46170983681488786,
+          "target_r2": 0.43862434497414343,
+          "winner": {
+            "label": "sbp, 2 µA, 8 b, 2 kS/s",
+            "feature": "sbp",
+            "i_total_ua": 2.0,
+            "bits": 8,
+            "fs_hz": 2000.0,
+            "total_uw": 3.634,
+            "sbp_noise_ratio": 1.2202084625013938,
+            "r2": 0.4471107487149686
+          },
+          "saving": 5.400880572372042,
+          "headline": {
+            "r2": 0.28230262809066475,
+            "sd": 0.001764074027977578,
+            "meets_target": false,
+            "sbp_noise_ratio": 2.589543613373375
+          }
+        },
+        "nomad_session1": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.33630837351455234,
+          "target_r2": 0.3194929548388247,
+          "winner": {
+            "label": "crossings, 10 µA, 6 b, 15 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 10.0,
+            "bits": 6,
+            "fs_hz": 15000.0,
+            "total_uw": 18.093799999999998,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.3288443518343764
+          },
+          "saving": 1.084725154472803
+        },
+        "nomad_session2": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.5714630745921041,
+          "target_r2": 0.5428899208624989,
+          "winner": {
+            "label": "crossings, 10 µA, 6 b, 10 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 10.0,
+            "bits": 6,
+            "fs_hz": 10000.0,
+            "total_uw": 18.0628,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.5500168871880561
+          },
+          "saving": 1.086586797174303
+        }
+      },
+      "nef_below_ua": 10.0
+    },
+    {
+      "nef": 10.0,
+      "flicker_corner_hz": 300.0,
+      "headline_amplifier": {
+        "amplifier_uv": 13.977477734258974
+      },
+      "datasets": {
+        "nason": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.46170983681488786,
+          "target_r2": 0.43862434497414343,
+          "winner": {
+            "label": "sbp, 2 µA, 8 b, 2 kS/s",
+            "feature": "sbp",
+            "i_total_ua": 2.0,
+            "bits": 8,
+            "fs_hz": 2000.0,
+            "total_uw": 3.634,
+            "sbp_noise_ratio": 1.269005354229416,
+            "r2": 0.4407097095551757
+          },
+          "saving": 5.400880572372042,
+          "headline": {
+            "r2": 0.24752396783719285,
+            "sd": 0.0011898439863280972,
+            "meets_target": false,
+            "sbp_noise_ratio": 2.9794714708375305
+          }
+        },
+        "nomad_session1": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.33630837351455234,
+          "target_r2": 0.3194929548388247,
+          "winner": {
+            "label": "crossings, 10 µA, 6 b, 15 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 10.0,
+            "bits": 6,
+            "fs_hz": 15000.0,
+            "total_uw": 18.093799999999998,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.3288443518343764
+          },
+          "saving": 1.084725154472803
+        },
+        "nomad_session2": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.5714630745921041,
+          "target_r2": 0.5428899208624989,
+          "winner": {
+            "label": "crossings, 10 µA, 6 b, 10 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 10.0,
+            "bits": 6,
+            "fs_hz": 10000.0,
+            "total_uw": 18.0628,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.5500168871880561
+          },
+          "saving": 1.086586797174303
+        }
+      },
+      "nef_below_ua": 10.0
+    },
+    {
+      "nef": 10.0,
+      "flicker_corner_hz": 1000.0,
+      "headline_amplifier": {
+        "amplifier_uv": 18.702162523450053
+      },
+      "datasets": {
+        "nason": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.46170983681488786,
+          "target_r2": 0.43862434497414343,
+          "winner": {
+            "label": "sbp, 5 µA, 8 b, 2 kS/s",
+            "feature": "sbp",
+            "i_total_ua": 5.0,
+            "bits": 8,
+            "fs_hz": 2000.0,
+            "total_uw": 9.034,
+            "sbp_noise_ratio": 1.1900434091080145,
+            "r2": 0.45060627009279214
+          },
+          "saving": 2.1725481514279386,
+          "headline": {
+            "r2": 0.15913792785403058,
+            "sd": 0.0002362751460721983,
+            "meets_target": false,
+            "sbp_noise_ratio": 4.344218971962076
+          }
+        },
+        "nomad_session1": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.33630837351455234,
+          "target_r2": 0.3194929548388247,
+          "winner": {
+            "label": "crossings, 10 µA, 6 b, 15 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 10.0,
+            "bits": 6,
+            "fs_hz": 15000.0,
+            "total_uw": 18.093799999999998,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.3288443518343764
+          },
+          "saving": 1.084725154472803
+        },
+        "nomad_session2": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.5714630745921041,
+          "target_r2": 0.5428899208624989,
+          "winner": {
+            "label": "crossings, 10 µA, 6 b, 10 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 10.0,
+            "bits": 6,
+            "fs_hz": 10000.0,
+            "total_uw": 18.0628,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.5500168871880561
+          },
+          "saving": 1.086586797174303
+        }
+      },
+      "nef_below_ua": 10.0
+    },
+    {
+      "nef": 10.0,
+      "flicker_corner_hz": 3000.0,
+      "headline_amplifier": {
+        "amplifier_uv": 28.123239414638316
+      },
+      "datasets": {
+        "nason": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.46170983681488786,
+          "target_r2": 0.43862434497414343,
+          "winner": {
+            "label": "both, 5 µA, 6 b, 30 kS/s",
+            "feature": "both",
+            "i_total_ua": 5.0,
+            "bits": 6,
+            "fs_hz": 30000.0,
+            "total_uw": 9.369200000000001,
+            "sbp_noise_ratio": 1.3726516874501082,
+            "r2": 0.44350098869944876
+          },
+          "saving": 2.0948213294624938,
+          "headline": {
+            "r2": 0.04382144192430896,
+            "sd": 0.001079170726443093,
+            "meets_target": false,
+            "sbp_noise_ratio": 8.24349754660363
+          }
+        },
+        "nomad_session1": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.33630837351455234,
+          "target_r2": 0.3194929548388247,
+          "winner": {
+            "label": "crossings, 10 µA, 6 b, 15 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 10.0,
+            "bits": 6,
+            "fs_hz": 15000.0,
+            "total_uw": 18.093799999999998,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.3288443518343764
+          },
+          "saving": 1.084725154472803
+        },
+        "nomad_session2": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.5714630745921041,
+          "target_r2": 0.5428899208624989,
+          "winner": {
+            "label": "crossings, 10 µA, 6 b, 10 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 10.0,
+            "bits": 6,
+            "fs_hz": 10000.0,
+            "total_uw": 18.0628,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.5500168871880561
+          },
+          "saving": 1.086586797174303
+        }
+      },
+      "nef_below_ua": 10.0
+    },
+    {
+      "nef": 6.0,
+      "nef_below_ua": 1.0,
+      "flicker_corner_hz": 0.0,
+      "headline_amplifier": {
+        "amplifier_uv": 6.864657678438121
+      },
+      "datasets": {
+        "nason": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.46170983681488786,
+          "target_r2": 0.43862434497414343,
+          "winner": {
+            "label": "sbp, 0.5 µA, 8 b, 2 kS/s",
+            "feature": "sbp",
+            "i_total_ua": 0.5,
+            "bits": 8,
+            "fs_hz": 2000.0,
+            "total_uw": 0.9339999999999999,
+            "sbp_noise_ratio": 1.270972610273118,
+            "r2": 0.4395874947798539
+          },
+          "saving": 21.01370449678801,
+          "headline": {
+            "r2": 0.40794999694398576,
+            "sd": 0.003351612716663004,
+            "meets_target": false,
+            "sbp_noise_ratio": 1.5169264853158424
+          }
+        },
+        "nomad_session1": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.33630837351455234,
+          "target_r2": 0.3194929548388247,
+          "winner": {
+            "label": "crossings, 2 µA, 8 b, 30 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 2.0,
+            "bits": 8,
+            "fs_hz": 30000.0,
+            "total_uw": 4.0748,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.3241492529284204
+          },
+          "saving": 4.816629037007951
+        },
+        "nomad_session2": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.5714630745921041,
+          "target_r2": 0.5428899208624989,
+          "winner": {
+            "label": "crossings, 1 µA, 10 b, 30 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 1.0,
+            "bits": 10,
+            "fs_hz": 30000.0,
+            "total_uw": 3.4268,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.5429628745379583
+          },
+          "saving": 5.727442511964514
+        }
+      }
+    },
+    {
+      "nef": 6.0,
+      "nef_below_ua": 1.0,
+      "flicker_corner_hz": 100.0,
+      "headline_amplifier": {
+        "amplifier_uv": 7.420522074644811
+      },
+      "datasets": {
+        "nason": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.46170983681488786,
+          "target_r2": 0.43862434497414343,
+          "winner": {
+            "label": "sbp, 0.5 µA, 10 b, 2 kS/s",
+            "feature": "sbp",
+            "i_total_ua": 0.5,
+            "bits": 10,
+            "fs_hz": 2000.0,
+            "total_uw": 1.0108,
+            "sbp_noise_ratio": 1.277270663242297,
+            "r2": 0.4431758360251726
+          },
+          "saving": 19.41709537000396,
+          "headline": {
+            "r2": 0.39858472022932584,
+            "sd": 0.003303711376871112,
+            "meets_target": false,
+            "sbp_noise_ratio": 1.58711349965939
+          }
+        },
+        "nomad_session1": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.33630837351455234,
+          "target_r2": 0.3194929548388247,
+          "winner": {
+            "label": "crossings, 2 µA, 8 b, 30 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 2.0,
+            "bits": 8,
+            "fs_hz": 30000.0,
+            "total_uw": 4.0748,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.3234022564003319
+          },
+          "saving": 4.816629037007951
+        },
+        "nomad_session2": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.5714630745921041,
+          "target_r2": 0.5428899208624989,
+          "winner": {
+            "label": "crossings, 2 µA, 6 b, 30 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 2.0,
+            "bits": 6,
+            "fs_hz": 30000.0,
+            "total_uw": 3.7868,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.5485286940377814
+          },
+          "saving": 5.182951304531531
+        }
+      }
+    },
+    {
+      "nef": 6.0,
+      "nef_below_ua": 1.0,
+      "flicker_corner_hz": 300.0,
+      "headline_amplifier": {
+        "amplifier_uv": 8.422908850070378
+      },
+      "datasets": {
+        "nason": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.46170983681488786,
+          "target_r2": 0.43862434497414343,
+          "winner": {
+            "label": "sbp, 1 µA, 8 b, 2 kS/s",
+            "feature": "sbp",
+            "i_total_ua": 1.0,
+            "bits": 8,
+            "fs_hz": 2000.0,
+            "total_uw": 1.8339999999999999,
+            "sbp_noise_ratio": 1.1019417771750197,
+            "r2": 0.4630201521069796
+          },
+          "saving": 10.701635768811341,
+          "headline": {
+            "r2": 0.3801217987440489,
+            "sd": 0.003153419401588354,
+            "meets_target": false,
+            "sbp_noise_ratio": 1.7274875283464863
+          }
+        },
+        "nomad_session1": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.33630837351455234,
+          "target_r2": 0.3194929548388247,
+          "winner": {
+            "label": "crossings, 2 µA, 8 b, 30 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 2.0,
+            "bits": 8,
+            "fs_hz": 30000.0,
+            "total_uw": 4.0748,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.323043478574929
+          },
+          "saving": 4.816629037007951
+        },
+        "nomad_session2": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.5714630745921041,
+          "target_r2": 0.5428899208624989,
+          "winner": {
+            "label": "crossings, 2 µA, 6 b, 30 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 2.0,
+            "bits": 6,
+            "fs_hz": 30000.0,
+            "total_uw": 3.7868,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.5455235413426253
+          },
+          "saving": 5.182951304531531
+        }
+      }
+    },
+    {
+      "nef": 6.0,
+      "nef_below_ua": 1.0,
+      "flicker_corner_hz": 1000.0,
+      "headline_amplifier": {
+        "amplifier_uv": 11.248544493562457
+      },
+      "datasets": {
+        "nason": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.46170983681488786,
+          "target_r2": 0.43862434497414343,
+          "winner": {
+            "label": "sbp, 1 µA, 8 b, 2 kS/s",
+            "feature": "sbp",
+            "i_total_ua": 1.0,
+            "bits": 8,
+            "fs_hz": 2000.0,
+            "total_uw": 1.8339999999999999,
+            "sbp_noise_ratio": 1.1565850647809575,
+            "r2": 0.45687797489358095
+          },
+          "saving": 10.701635768811341,
+          "headline": {
+            "r2": 0.3207009886823256,
+            "sd": 0.0023813578557378497,
+            "meets_target": false,
+            "sbp_noise_ratio": 2.218796628751322
+          }
+        },
+        "nomad_session1": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.33630837351455234,
+          "target_r2": 0.3194929548388247,
+          "winner": {
+            "label": "crossings, 5 µA, 6 b, 30 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 5.0,
+            "bits": 6,
+            "fs_hz": 30000.0,
+            "total_uw": 9.186800000000002,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.3262956310040108
+          },
+          "saving": 2.136413114468585
+        },
+        "nomad_session2": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.5714630745921041,
+          "target_r2": 0.5428899208624989,
+          "winner": {
+            "label": "crossings, 2 µA, 8 b, 30 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 2.0,
+            "bits": 8,
+            "fs_hz": 30000.0,
+            "total_uw": 4.0748,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.550568821775737
+          },
+          "saving": 4.816629037007951
+        }
+      }
+    },
+    {
+      "nef": 6.0,
+      "nef_below_ua": 1.0,
+      "flicker_corner_hz": 3000.0,
+      "headline_amplifier": {
+        "amplifier_uv": 16.892075348715554
+      },
+      "datasets": {
+        "nason": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.46170983681488786,
+          "target_r2": 0.43862434497414343,
+          "winner": {
+            "label": "sbp, 1 µA, 10 b, 2 kS/s",
+            "feature": "sbp",
+            "i_total_ua": 1.0,
+            "bits": 10,
+            "fs_hz": 2000.0,
+            "total_uw": 1.9108,
+            "sbp_noise_ratio": 1.2838037321944018,
+            "r2": 0.43880159217124975
+          },
+          "saving": 10.27150931546996,
+          "headline": {
+            "r2": 0.20044400726521303,
+            "sd": 0.000490388868015594,
+            "meets_target": false,
+            "sbp_noise_ratio": 3.622536915622282
+          }
+        },
+        "nomad_session1": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.33630837351455234,
+          "target_r2": 0.3194929548388247,
+          "winner": {
+            "label": "crossings, 5 µA, 8 b, 30 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 5.0,
+            "bits": 8,
+            "fs_hz": 30000.0,
+            "total_uw": 9.474800000000002,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.3283181411822297
+          },
+          "saving": 2.071473804196394
+        },
+        "nomad_session2": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.5714630745921041,
+          "target_r2": 0.5428899208624989,
+          "winner": {
+            "label": "crossings, 5 µA, 6 b, 30 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 5.0,
+            "bits": 6,
+            "fs_hz": 30000.0,
+            "total_uw": 9.186800000000002,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.5555338698342487
+          },
+          "saving": 2.136413114468585
+        }
+      }
+    },
+    {
+      "nef": 10.0,
+      "nef_below_ua": 1.0,
+      "flicker_corner_hz": 0.0,
+      "headline_amplifier": {
+        "amplifier_uv": 11.366531000871657
+      },
+      "datasets": {
+        "nason": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.46170983681488786,
+          "target_r2": 0.43862434497414343,
+          "winner": {
+            "label": "sbp, 1 µA, 8 b, 2 kS/s",
+            "feature": "sbp",
+            "i_total_ua": 1.0,
+            "bits": 8,
+            "fs_hz": 2000.0,
+            "total_uw": 1.8339999999999999,
+            "sbp_noise_ratio": 1.0785232253439037,
+            "r2": 0.46553121285441385
+          },
+          "saving": 10.701635768811341,
+          "headline": {
+            "r2": 0.30180465516473487,
+            "sd": 0.002083600248139081,
+            "meets_target": false,
+            "sbp_noise_ratio": 2.3945796846412977
+          }
+        },
+        "nomad_session1": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.33630837351455234,
+          "target_r2": 0.3194929548388247,
+          "winner": {
+            "label": "crossings, 2 µA, 8 b, 30 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 2.0,
+            "bits": 8,
+            "fs_hz": 30000.0,
+            "total_uw": 4.0748,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.3241492529284204
+          },
+          "saving": 4.816629037007951
+        },
+        "nomad_session2": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.5714630745921041,
+          "target_r2": 0.5428899208624989,
+          "winner": {
+            "label": "crossings, 1 µA, 10 b, 30 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 1.0,
+            "bits": 10,
+            "fs_hz": 30000.0,
+            "total_uw": 3.4268,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.5429628745379583
+          },
+          "saving": 5.727442511964514
+        }
+      }
+    },
+    {
+      "nef": 10.0,
+      "nef_below_ua": 1.0,
+      "flicker_corner_hz": 100.0,
+      "headline_amplifier": {
+        "amplifier_uv": 12.298589862246516
+      },
+      "datasets": {
+        "nason": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.46170983681488786,
+          "target_r2": 0.43862434497414343,
+          "winner": {
+            "label": "sbp, 1 µA, 8 b, 2 kS/s",
+            "feature": "sbp",
+            "i_total_ua": 1.0,
+            "bits": 8,
+            "fs_hz": 2000.0,
+            "total_uw": 1.8339999999999999,
+            "sbp_noise_ratio": 1.0863294092876088,
+            "r2": 0.4647034948619259
+          },
+          "saving": 10.701635768811341,
+          "headline": {
+            "r2": 0.28230262809066475,
+            "sd": 0.001764074027977578,
+            "meets_target": false,
+            "sbp_noise_ratio": 2.589543613373375
+          }
+        },
+        "nomad_session1": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.33630837351455234,
+          "target_r2": 0.3194929548388247,
+          "winner": {
+            "label": "crossings, 2 µA, 8 b, 30 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 2.0,
+            "bits": 8,
+            "fs_hz": 30000.0,
+            "total_uw": 4.0748,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.3234022564003319
+          },
+          "saving": 4.816629037007951
+        },
+        "nomad_session2": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.5714630745921041,
+          "target_r2": 0.5428899208624989,
+          "winner": {
+            "label": "crossings, 2 µA, 6 b, 30 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 2.0,
+            "bits": 6,
+            "fs_hz": 30000.0,
+            "total_uw": 3.7868,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.5485286940377814
+          },
+          "saving": 5.182951304531531
+        }
+      }
+    },
+    {
+      "nef": 10.0,
+      "nef_below_ua": 1.0,
+      "flicker_corner_hz": 300.0,
+      "headline_amplifier": {
+        "amplifier_uv": 13.977477734258974
+      },
+      "datasets": {
+        "nason": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.46170983681488786,
+          "target_r2": 0.43862434497414343,
+          "winner": {
+            "label": "sbp, 1 µA, 8 b, 2 kS/s",
+            "feature": "sbp",
+            "i_total_ua": 1.0,
+            "bits": 8,
+            "fs_hz": 2000.0,
+            "total_uw": 1.8339999999999999,
+            "sbp_noise_ratio": 1.1019417771750197,
+            "r2": 0.4630201521069796
+          },
+          "saving": 10.701635768811341,
+          "headline": {
+            "r2": 0.24752396783719285,
+            "sd": 0.0011898439863280972,
+            "meets_target": false,
+            "sbp_noise_ratio": 2.9794714708375305
+          }
+        },
+        "nomad_session1": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.33630837351455234,
+          "target_r2": 0.3194929548388247,
+          "winner": {
+            "label": "crossings, 2 µA, 8 b, 30 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 2.0,
+            "bits": 8,
+            "fs_hz": 30000.0,
+            "total_uw": 4.0748,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.323043478574929
+          },
+          "saving": 4.816629037007951
+        },
+        "nomad_session2": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.5714630745921041,
+          "target_r2": 0.5428899208624989,
+          "winner": {
+            "label": "crossings, 2 µA, 6 b, 30 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 2.0,
+            "bits": 6,
+            "fs_hz": 30000.0,
+            "total_uw": 3.7868,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.5455235413426253
+          },
+          "saving": 5.182951304531531
+        }
+      }
+    },
+    {
+      "nef": 10.0,
+      "nef_below_ua": 1.0,
+      "flicker_corner_hz": 1000.0,
+      "headline_amplifier": {
+        "amplifier_uv": 18.702162523450053
+      },
+      "datasets": {
+        "nason": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.46170983681488786,
+          "target_r2": 0.43862434497414343,
+          "winner": {
+            "label": "sbp, 1 µA, 8 b, 2 kS/s",
+            "feature": "sbp",
+            "i_total_ua": 1.0,
+            "bits": 8,
+            "fs_hz": 2000.0,
+            "total_uw": 1.8339999999999999,
+            "sbp_noise_ratio": 1.1565850647809575,
+            "r2": 0.45687797489358095
+          },
+          "saving": 10.701635768811341,
+          "headline": {
+            "r2": 0.15913792785403058,
+            "sd": 0.0002362751460721983,
+            "meets_target": false,
+            "sbp_noise_ratio": 4.344218971962076
+          }
+        },
+        "nomad_session1": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.33630837351455234,
+          "target_r2": 0.3194929548388247,
+          "winner": {
+            "label": "crossings, 5 µA, 6 b, 30 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 5.0,
+            "bits": 6,
+            "fs_hz": 30000.0,
+            "total_uw": 9.186800000000002,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.3262956310040108
+          },
+          "saving": 2.136413114468585
+        },
+        "nomad_session2": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.5714630745921041,
+          "target_r2": 0.5428899208624989,
+          "winner": {
+            "label": "crossings, 2 µA, 8 b, 30 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 2.0,
+            "bits": 8,
+            "fs_hz": 30000.0,
+            "total_uw": 4.0748,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.550568821775737
+          },
+          "saving": 4.816629037007951
+        }
+      }
+    },
+    {
+      "nef": 10.0,
+      "nef_below_ua": 1.0,
+      "flicker_corner_hz": 3000.0,
+      "headline_amplifier": {
+        "amplifier_uv": 28.123239414638316
+      },
+      "datasets": {
+        "nason": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.46170983681488786,
+          "target_r2": 0.43862434497414343,
+          "winner": {
+            "label": "sbp, 1 µA, 10 b, 2 kS/s",
+            "feature": "sbp",
+            "i_total_ua": 1.0,
+            "bits": 10,
+            "fs_hz": 2000.0,
+            "total_uw": 1.9108,
+            "sbp_noise_ratio": 1.2838037321944018,
+            "r2": 0.43880159217124975
+          },
+          "saving": 10.27150931546996,
+          "headline": {
+            "r2": 0.04382144192430896,
+            "sd": 0.001079170726443093,
+            "meets_target": false,
+            "sbp_noise_ratio": 8.24349754660363
+          }
+        },
+        "nomad_session1": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.33630837351455234,
+          "target_r2": 0.3194929548388247,
+          "winner": {
+            "label": "crossings, 5 µA, 8 b, 30 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 5.0,
+            "bits": 8,
+            "fs_hz": 30000.0,
+            "total_uw": 9.474800000000002,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.3283181411822297
+          },
+          "saving": 2.071473804196394
+        },
+        "nomad_session2": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.5714630745921041,
+          "target_r2": 0.5428899208624989,
+          "winner": {
+            "label": "crossings, 5 µA, 6 b, 30 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 5.0,
+            "bits": 6,
+            "fs_hz": 30000.0,
+            "total_uw": 9.186800000000002,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.5555338698342487
+          },
+          "saving": 2.136413114468585
+        }
+      }
+    }
+  ],
+  "flips": {
+    "nason": {
+      "base_winner": "sbp, 0.25 µA, 8 b, 2 kS/s",
+      "lines": [
+        {
+          "nef": 4.0,
+          "nef_below_ua": 10.0,
+          "winner_changes_at_hz": 300.0,
+          "headline_fails_at_hz": 300.0,
+          "saving_min": 10.27150931546996,
+          "saving_max": 40.55123966942149
+        },
+        {
+          "nef": 6.0,
+          "nef_below_ua": 1.0,
+          "winner_changes_at_hz": 0.0,
+          "headline_fails_at_hz": 0.0,
+          "saving_min": 10.27150931546996,
+          "saving_max": 21.01370449678801
+        },
+        {
+          "nef": 6.0,
+          "nef_below_ua": 10.0,
+          "winner_changes_at_hz": 0.0,
+          "headline_fails_at_hz": 0.0,
+          "saving_min": 4.9447747656958585,
+          "saving_max": 21.01370449678801
+        },
+        {
+          "nef": 10.0,
+          "nef_below_ua": 1.0,
+          "winner_changes_at_hz": 0.0,
+          "headline_fails_at_hz": 0.0,
+          "saving_min": 10.27150931546996,
+          "saving_max": 10.701635768811341
+        },
+        {
+          "nef": 10.0,
+          "nef_below_ua": 10.0,
+          "winner_changes_at_hz": 0.0,
+          "headline_fails_at_hz": 0.0,
+          "saving_min": 2.0948213294624938,
+          "saving_max": 5.400880572372042
+        }
+      ]
+    },
+    "nomad_session1": {
+      "base_winner": "crossings, 2 µA, 8 b, 30 kS/s",
+      "lines": [
+        {
+          "nef": 4.0,
+          "nef_below_ua": 10.0,
+          "winner_changes_at_hz": 1000.0,
+          "headline_fails_at_hz": null,
+          "saving_min": 2.071473804196394,
+          "saving_max": 4.816629037007951
+        },
+        {
+          "nef": 6.0,
+          "nef_below_ua": 1.0,
+          "winner_changes_at_hz": 1000.0,
+          "headline_fails_at_hz": null,
+          "saving_min": 2.071473804196394,
+          "saving_max": 4.816629037007951
+        },
+        {
+          "nef": 6.0,
+          "nef_below_ua": 10.0,
+          "winner_changes_at_hz": 0.0,
+          "headline_fails_at_hz": null,
+          "saving_min": 1.084725154472803,
+          "saving_max": 2.071473804196394
+        },
+        {
+          "nef": 10.0,
+          "nef_below_ua": 1.0,
+          "winner_changes_at_hz": 1000.0,
+          "headline_fails_at_hz": null,
+          "saving_min": 2.071473804196394,
+          "saving_max": 4.816629037007951
+        },
+        {
+          "nef": 10.0,
+          "nef_below_ua": 10.0,
+          "winner_changes_at_hz": 0.0,
+          "headline_fails_at_hz": null,
+          "saving_min": 1.084725154472803,
+          "saving_max": 1.084725154472803
+        }
+      ]
+    },
+    "nomad_session2": {
+      "base_winner": "crossings, 1 µA, 10 b, 30 kS/s",
+      "lines": [
+        {
+          "nef": 4.0,
+          "nef_below_ua": 10.0,
+          "winner_changes_at_hz": 100.0,
+          "headline_fails_at_hz": null,
+          "saving_min": 2.136413114468585,
+          "saving_max": 5.727442511964514
+        },
+        {
+          "nef": 6.0,
+          "nef_below_ua": 1.0,
+          "winner_changes_at_hz": 100.0,
+          "headline_fails_at_hz": null,
+          "saving_min": 2.136413114468585,
+          "saving_max": 5.727442511964514
+        },
+        {
+          "nef": 6.0,
+          "nef_below_ua": 10.0,
+          "winner_changes_at_hz": 0.0,
+          "headline_fails_at_hz": null,
+          "saving_min": 1.086586797174303,
+          "saving_max": 2.136413114468585
+        },
+        {
+          "nef": 10.0,
+          "nef_below_ua": 1.0,
+          "winner_changes_at_hz": 100.0,
+          "headline_fails_at_hz": null,
+          "saving_min": 2.136413114468585,
+          "saving_max": 5.727442511964514
+        },
+        {
+          "nef": 10.0,
+          "nef_below_ua": 10.0,
+          "winner_changes_at_hz": 0.0,
+          "headline_fails_at_hz": null,
+          "saving_min": 1.086586797174303,
+          "saving_max": 1.086586797174303
+        }
+      ]
+    },
+    "corners_hz": [
+      0.0,
+      100.0,
+      300.0,
+      1000.0,
+      3000.0
+    ]
+  },
+  "matches_u3": true
+}

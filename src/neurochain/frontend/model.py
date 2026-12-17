@@ -175,6 +175,7 @@ class FrontEnd:
             electrode=source_noise * np.abs(signal) ** 2,
             ota=kt4
             * self.lna.ota_noise_resistance_ohm(self.temperature_k)
+            * self.lna.flicker_shape(freqs_hz)
             * np.abs(ota_noise) ** 2,
             feedback=kt4 / self.lna.r2_ohm * np.abs(feedback_noise) ** 2,
         )
@@ -214,7 +215,9 @@ class FrontEnd:
         Output noise integrated from far below to far above the pass band,
         divided by the midband gain, with an ideal source. This is the
         ``V_ni,rms`` of the NEF definition. Feedback-resistor noise is left out:
-        it sits below the high-pass corner, outside any signal band.
+        it sits below the high-pass corner, outside any signal band. With a
+        flicker corner the 1/f part is included, so :meth:`nef` then exceeds
+        ``lna.nef``, which sets the white part only.
         """
         bench = self.without_electrode()
         freqs = log_grid(*_RESPONSE_GRID_HZ, points_per_decade=200)
@@ -284,6 +287,7 @@ def design_lna(
     nef: float = 4.0,
     temperature_k: float = BODY_TEMPERATURE_K,
     base: Lna | None = None,
+    flicker_corner_hz: float = 0.0,
 ) -> Lna:
     """Size the amplifier for a pass band, a supply current and an NEF.
 
@@ -298,11 +302,14 @@ def design_lna(
         nef: Noise efficiency factor.
         temperature_k: Operating temperature.
         base: Amplifier to take the remaining parameters from.
+        flicker_corner_hz: 1/f corner of the OTA noise at ``i_total_a``.
 
     Raises:
         BandwidthError: If the supply current is too low for the bandwidth.
     """
-    lna = replace(base or Lna(), i_total_a=i_total_a, nef=nef).with_f_low(f_low_hz)
+    lna = replace(
+        base or Lna(), i_total_a=i_total_a, nef=nef, flicker_corner_hz=flicker_corner_hz
+    ).with_f_low(f_low_hz)
     return _solve_load(lna, f_high_hz, temperature_k)
 
 

@@ -23,7 +23,15 @@ the property the design exists for.
 The OTA is behavioural: a transconductance with a finite output resistance and
 one input-referred noise source. Its noise is not derived from transistor
 geometry. It is set by two published figures of merit: the supply current and
-the noise efficiency factor (NEF).
+the noise efficiency factor (NEF), plus an optional 1/f (flicker) corner.
+
+Flicker noise is given as a corner frequency ``f_c``: the input-referred
+density is ``e_n**2 * (1 + f_c / f)``, so at ``f_c`` the 1/f part equals the
+white part. The corner belongs to one operating point. For input transistors
+of fixed size the 1/f density does not depend on bias current while the white
+density falls as ``1/I``, so ``f_c`` rises in proportion to the current.
+``with_flicker_scaled`` applies that rule; ``design_lna`` takes the corner as
+given at the current it is asked for.
 """
 
 from __future__ import annotations
@@ -33,6 +41,7 @@ from dataclasses import dataclass, replace
 import numpy as np
 
 from neurochain.frontend.physics import four_kt, thermal_voltage_v
+from neurochain.recording import FloatArray
 
 
 @dataclass(frozen=True)
@@ -52,6 +61,8 @@ class Lna:
         dc_gain: Open-loop DC voltage gain of the OTA (assumed).
         v_supply_v: Supply voltage.
         headroom_v: Voltage the output must stay away from each rail.
+        flicker_corner_hz: Frequency where the OTA's 1/f noise density equals
+            its white density. 0 means no 1/f noise (the U1 to U7 model).
     """
 
     c1_f: float = 20.0e-12
@@ -65,6 +76,7 @@ class Lna:
     dc_gain: float = 1.0e4
     v_supply_v: float = 1.8
     headroom_v: float = 0.1
+    flicker_corner_hz: float = 0.0
 
     @property
     def ideal_gain(self) -> float:
@@ -125,6 +137,34 @@ class Lna:
         """
         e_ota = self.noise_density_v_per_rt_hz(temperature_k) / self.noise_gain
         return e_ota**2 / four_kt(temperature_k)
+
+    def flicker_shape(self, freqs_hz: FloatArray) -> FloatArray:
+        """Return ``1 + f_c / f``: the OTA noise density relative to its white part.
+
+        Zero frequency gets 1 (the DC bin carries no noise in any caller).
+        """
+        f = np.asarray(freqs_hz, dtype=np.float64)
+        ratio = np.divide(self.flicker_corner_hz, f, out=np.zeros_like(f), where=f > 0)
+        return 1.0 + ratio
+
+    def flicker_coefficient_v2(self, temperature_k: float) -> float:
+        """Return ``K`` in the OTA's own 1/f density ``K / f``, in V².
+
+        The OTA's own white density is ``(e_n / noise_gain)**2`` (see
+        :meth:`ota_noise_resistance_ohm`), so ``K = (e_n / noise_gain)**2 * f_c``.
+        The ngspice netlist uses it as the flicker coefficient.
+        """
+        e_ota = self.noise_density_v_per_rt_hz(temperature_k) / self.noise_gain
+        return e_ota**2 * self.flicker_corner_hz
+
+    def with_flicker_scaled(self, i_total_a: float) -> Lna:
+        """Return the amplifier at another current with the same input transistors.
+
+        The 1/f density stays put and the white density scales as ``1/I``, so
+        the corner moves in proportion to the current.
+        """
+        corner = self.flicker_corner_hz * i_total_a / self.i_total_a
+        return replace(self, i_total_a=i_total_a, flicker_corner_hz=corner)
 
     def with_f_low(self, f_low_hz: float) -> Lna:
         """Return the amplifier with ``R2`` chosen for a new high-pass corner."""

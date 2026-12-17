@@ -953,11 +953,76 @@ def u7_table(m: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def u3_sensitivity_table(m: dict[str, Any]) -> str:
+    """Build the U3 sensitivity table from ``results/u3_sensitivity.json``."""
+    corners = m["flips"]["corners_hz"]
+    nefs = sorted({c["nef"] for c in m["cases"]})
+    name = m["headline_dataset"]
+
+    def case(nef: float, corner: float, below: float = 10.0) -> dict[str, Any]:
+        key = (nef, below, corner)
+        return next(
+            c
+            for c in m["cases"]
+            if (c["nef"], c.get("nef_below_ua", 10.0), c["flicker_corner_hz"]) == key
+        )
+
+    lines_of = sorted(
+        {(c["nef"], c.get("nef_below_ua", 10.0)) for c in m["cases"]}, key=lambda k: (k[0], -k[1])
+    )
+
+    def head(corner: float) -> str:
+        return "no 1/f" if corner == 0 else f"f_c {corner:g} Hz"
+
+    base = case(4.0, 0.0)["datasets"][name]
+    lines = [
+        "| | " + " | ".join(head(c) for c in corners) + " |",
+        "|---" * (len(corners) + 1) + "|",
+    ]
+    for nef in nefs:
+        cells = []
+        for corner in corners:
+            h = case(nef, corner)["datasets"][name]["headline"]
+            cells.append(f"{h['r2']:.3f}" + ("" if h["meets_target"] else ", misses"))
+        lines.append(
+            f"| Nason, R² of the 0.48 µW chain, NEF {nef:g} "
+            f"(match needs {base['target_r2']:.3f}) | " + " | ".join(cells) + " |"
+        )
+    labels = {
+        "nason": "Nason",
+        "nomad_session1": "NoMAD session 1",
+        "nomad_session2": "NoMAD session 2",
+    }
+    for dataset, label in labels.items():
+        if dataset not in case(4.0, 0.0)["datasets"]:
+            continue
+        for nef, below in lines_of:
+            cells = []
+            for corner in corners:
+                d = case(nef, corner, below)["datasets"][dataset]
+                w = d["winner"]
+                cells.append(
+                    f"{w['feature'].replace('sbp', 'SBP')} {w['i_total_ua']:g} µA, "
+                    f"{w['total_uw']:.2f} µW ({d['saving']:.1f}x)"
+                )
+            where = "" if nef == 4.0 else f" below {below:g} µA"
+            lines.append(
+                f"| {label}, cheapest match, NEF {nef:g}{where} | " + " | ".join(cells) + " |"
+            )
+    lines.append(
+        f"| Unstressed case reproduces the U3 table above | {'yes' if m['matches_u3'] else 'NO'} "
+        + "| " * (len(corners) - 1)
+        + "|"
+    )
+    return "\n".join(lines)
+
+
 TABLES = {
     "U0_RESULTS": ("u0_metrics.json", u0_table),
     "U1_RESULTS": ("u1_metrics.json", u1_table),
     "U2_RESULTS": ("u2_metrics.json", u2_table),
     "U3_RESULTS": ("u3_metrics.json", u3_table),
+    "U3_SENSITIVITY": ("u3_sensitivity.json", u3_sensitivity_table),
     "U4_RESULTS": ("u4_metrics.json", u4_table),
     "U5_RESULTS": ("u5_metrics.json", u5_table),
     "U6_RESULTS": ("u6_metrics.json", u6_table),

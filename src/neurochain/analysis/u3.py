@@ -56,6 +56,37 @@ BIN_S = 0.05
 
 
 @dataclass(frozen=True)
+class AmplifierStress:
+    """A worse amplifier than U3 assumed, for every chain cheaper than the reference.
+
+    The reference chain (10 µA) stands for the amplifier that recorded the
+    datasets, so it keeps U3's model: NEF from :class:`PowerModel`, no 1/f
+    noise. Every amplifier below its current gets the values here. Each cheap
+    chain's extra noise is then counted in full against an unchanged reference,
+    which is the pessimistic reading (``docs/U3_design.md``, section 7).
+
+    Attributes:
+        nef: NEF of the amplifiers below ``nef_below_a``; ``None`` keeps the
+            power model's.
+        flicker_corner_hz: 1/f corner of every amplifier below the reference
+            current, the same at every current (0: none).
+        nef_below_a: Currents below which ``nef`` applies. The reference current
+            (the default) makes every cheaper amplifier worse; 1 µA confines
+            the worse NEF to the sub-microampere amplifiers, where NEF 4 is
+            the extrapolation.
+    """
+
+    nef: float | None = None
+    flicker_corner_hz: float = 0.0
+    nef_below_a: float = 10.0e-6
+
+    @property
+    def is_baseline(self) -> bool:
+        """Whether this is U3's own amplifier model."""
+        return self.nef is None and self.flicker_corner_hz == 0.0
+
+
+@dataclass(frozen=True)
 class U3Config:
     """Parameters of the U3 analysis.
 
@@ -73,6 +104,7 @@ class U3Config:
             is the winner.
         nomad_rebin: 20 ms NoMAD bins summed into one decoding bin.
         power: Technology constants.
+        stress: A worse amplifier for the cheaper chains (sensitivity analysis).
     """
 
     seed: int = 0
@@ -87,17 +119,39 @@ class U3Config:
     tolerance: float = 0.05
     nomad_rebin: int = 3
     power: PowerModel = PowerModel()  # noqa: RUF009 - frozen dataclass, safe as a default
+    stress: AmplifierStress = AmplifierStress()
 
 
-def wideband_frontend(i_total_a: float, model: PowerModel) -> FrontEnd:
+def amplifier_noise(
+    i_total_a: float, model: PowerModel, stress: AmplifierStress | None = None
+) -> tuple[float, float]:
+    """Return ``(NEF, 1/f corner in Hz)`` of the amplifier at a supply current."""
+    if stress is None or i_total_a >= REFERENCE.i_total_a:
+        return model.nef, 0.0
+    nef = model.nef
+    if stress.nef is not None and i_total_a < stress.nef_below_a:
+        nef = stress.nef
+    return nef, stress.flicker_corner_hz
+
+
+def wideband_frontend(
+    i_total_a: float, model: PowerModel, stress: AmplifierStress | None = None
+) -> FrontEnd:
     """Return the 1 Hz to 7.5 kHz front end at a given supply current."""
-    return FrontEnd(design_lna(i_total_a=i_total_a, nef=model.nef), UTAH_PT_IN_VITRO)
+    nef, corner = amplifier_noise(i_total_a, model, stress)
+    lna = design_lna(i_total_a=i_total_a, nef=nef, flicker_corner_hz=corner)
+    return FrontEnd(lna, UTAH_PT_IN_VITRO)
 
 
-def narrowband_frontend(i_total_a: float, model: PowerModel) -> FrontEnd:
+def narrowband_frontend(
+    i_total_a: float, model: PowerModel, stress: AmplifierStress | None = None
+) -> FrontEnd:
     """Return the 300 Hz to 1 kHz front end at a given supply current."""
     low, high = NARROWBAND_HZ
-    lna = design_lna(f_high_hz=high, f_low_hz=low, i_total_a=i_total_a, nef=model.nef)
+    nef, corner = amplifier_noise(i_total_a, model, stress)
+    lna = design_lna(
+        f_high_hz=high, f_low_hz=low, i_total_a=i_total_a, nef=nef, flicker_corner_hz=corner
+    )
     return FrontEnd(lna, UTAH_PT_IN_VITRO)
 
 
@@ -154,7 +208,7 @@ def measure_crossings(
     out: dict[tuple[float, int, float], dict[str, float]] = {}
     for current in config.currents_a:
         try:
-            frontend = wideband_frontend(current, config.power)
+            frontend = wideband_frontend(current, config.power, config.stress)
         except BandwidthError:
             continue  # this current cannot give a 7.5 kHz amplifier at all
         work: list[QualityJob] = [
@@ -234,16 +288,23 @@ def crossing_degradation(
 
 
 def sbp_ratio(
-    chain: ChainConfig, background: tuple[FloatArray, FloatArray], model: PowerModel
+    chain: ChainConfig,
+    background: tuple[FloatArray, FloatArray],
+    model: PowerModel,
+    stress: AmplifierStress | None = None,
 ) -> float:
     """Return a chain's SBP noise power relative to the reference current's."""
 
     def absolute(i_total_a: float, bits: int) -> float:
         adc = Adc(fs_hz=chain.fs_hz, bits=bits)
         if chain.feature == "sbp":
-            return sbp_noise_power_ratio(narrowband_frontend(i_total_a, model), adc, *background)
+            frontend = narrowband_frontend(i_total_a, model, stress)
+            return sbp_noise_power_ratio(frontend, adc, *background)
         return sbp_noise_power_ratio(
-            wideband_frontend(i_total_a, model), adc, *background, digital_band_hz=NARROWBAND_HZ
+            wideband_frontend(i_total_a, model, stress),
+            adc,
+            *background,
+            digital_band_hz=NARROWBAND_HZ,
         )
 
     here = absolute(chain.i_total_a, chain.bits)
@@ -255,6 +316,7 @@ def degradation_of(
     crossings: dict[tuple[float, int, float], dict[str, float]],
     background: tuple[FloatArray, FloatArray],
     model: PowerModel,
+    stress: AmplifierStress | None = None,
 ) -> Degradation:
     """Work out how a configuration changes recorded features.
 
@@ -266,9 +328,10 @@ def degradation_of(
     p_keep, extra = 1.0, 0.0
     if chain.feature in ("crossings", "both"):
         if (min(chain.i_total_a, REFERENCE.i_total_a), chain.bits, chain.fs_hz) not in crossings:
-            wideband_frontend(chain.i_total_a, model)  # raises with the reason
+            wideband_frontend(chain.i_total_a, model, stress)  # raises with the reason
         p_keep, extra = crossing_degradation(chain, crossings)
-    ratio = sbp_ratio(chain, background, model) if chain.feature in ("sbp", "both") else 1.0
+    in_sbp = chain.feature in ("sbp", "both")
+    ratio = sbp_ratio(chain, background, model, stress) if in_sbp else 1.0
     return Degradation(p_keep, extra, ratio)
 
 
@@ -594,6 +657,94 @@ def input_range_check(
     }
 
 
+def score_grid(
+    config: U3Config,
+    crossings: dict[tuple[float, int, float], dict[str, float]],
+    background: tuple[FloatArray, FloatArray],
+    sets: list[DecodingSet],
+) -> tuple[list[dict[str, Any]], list[dict[str, str]]]:
+    """Degrade and decode every configuration in the grid on every dataset.
+
+    Returns:
+        ``(rows, infeasible)``: one row per buildable configuration (power,
+        degradation, R² per dataset), and the configurations that cannot be
+        built, with the reason.
+    """
+    rows: list[dict[str, Any]] = []
+    infeasible: list[dict[str, str]] = []
+    for position, chain in enumerate(grid(config)):
+        # Each configuration draws from its own stream, so a single row can be
+        # recomputed without rerunning the rest.
+        rng = np.random.default_rng([config.seed, position])
+        try:
+            degradation = degradation_of(chain, crossings, background, config.power, config.stress)
+        except BandwidthError as reason:
+            infeasible.append({"label": chain.label, "reason": str(reason)})
+            continue
+        row: dict[str, Any] = {
+            "label": chain.label,
+            "feature": chain.feature,
+            "i_total_ua": chain.i_total_a * 1e6,
+            "bits": chain.bits,
+            "fs_hz": chain.fs_hz,
+            "bit_rate_bps": chain.bit_rate_bps,
+            **chain_power(chain, config.power).as_microwatts(),
+            **asdict(degradation),
+            "r2": {},
+        }
+        stochastic = (
+            degradation.p_keep < 1.0
+            or degradation.extra_rate_hz > 0.0
+            or degradation.sbp_noise_ratio > 1.0
+        )
+        for data in sets:
+            scores = []
+            for _ in range(config.n_repeats if stochastic else 1):
+                features = features_for(data, chain, degradation, rng)
+                if features is None:
+                    break
+                scores.append(decode(data, features))
+            if scores:
+                row["r2"][data.name] = {
+                    "mean": float(np.mean(scores)),
+                    "sd": float(np.std(scores)),
+                    "n": len(scores),
+                }
+        rows.append(row)
+    return rows, infeasible
+
+
+def select(
+    rows: list[dict[str, Any]], sets: list[DecodingSet], tolerance: float
+) -> dict[str, dict[str, Any]]:
+    """Find, per dataset, the reference chain, the Pareto front and the winner.
+
+    The winner is the cheapest on-implant configuration whose R² is at least
+    ``1 - tolerance`` times the reference chain's.
+    """
+    power = np.array([row["total_uw"] for row in rows])
+    out: dict[str, dict[str, Any]] = {}
+    for data in sets:
+        onboard = np.array([data.name in row["r2"] and row["feature"] != "raw" for row in rows])
+        indices = np.flatnonzero(onboard)
+        accuracy = np.array([rows[i]["r2"][data.name]["mean"] for i in indices])
+        front = indices[pareto_front(power[indices], accuracy)]
+        baseline = next(i for i, row in enumerate(rows) if row["label"] == REFERENCE.label)
+        baseline_r2 = rows[baseline]["r2"][data.name]["mean"]
+        best = indices[winner(power[indices], accuracy, (1.0 - tolerance) * baseline_r2)]
+        out[data.name] = {
+            "n_bins": int(data.groups.size),
+            "n_channels": int(data.crossings.shape[1]),
+            "bin_s": data.bin_s,
+            "baseline": int(baseline),
+            "baseline_r2": float(baseline_r2),
+            "most_accurate": int(indices[int(np.argmax(accuracy))]),
+            "pareto": [int(i) for i in front],
+            "winner": int(best),
+        }
+    return out
+
+
 def compute_u3(
     recording: MearecRecording,
     *,
@@ -630,47 +781,7 @@ def compute_u3(
 
     crossings = measure_crossings(recording, config, detection)
     background = background_psd(recording, config.reference_noise_uv)
-    rows: list[dict[str, Any]] = []
-    infeasible: list[dict[str, str]] = []
-    for position, chain in enumerate(grid(config)):
-        # Each configuration draws from its own stream, so a single row can be
-        # recomputed without rerunning the rest.
-        rng = np.random.default_rng([config.seed, position])
-        try:
-            degradation = degradation_of(chain, crossings, background, config.power)
-        except BandwidthError as reason:
-            infeasible.append({"label": chain.label, "reason": str(reason)})
-            continue
-        row: dict[str, Any] = {
-            "label": chain.label,
-            "feature": chain.feature,
-            "i_total_ua": chain.i_total_a * 1e6,
-            "bits": chain.bits,
-            "fs_hz": chain.fs_hz,
-            "bit_rate_bps": chain.bit_rate_bps,
-            **chain_power(chain, config.power).as_microwatts(),
-            **asdict(degradation),
-            "r2": {},
-        }
-        stochastic = (
-            degradation.p_keep < 1.0
-            or degradation.extra_rate_hz > 0.0
-            or degradation.sbp_noise_ratio > 1.0
-        )
-        for data in sets:
-            scores = []
-            for _ in range(config.n_repeats if stochastic else 1):
-                features = features_for(data, chain, degradation, rng)
-                if features is None:
-                    break
-                scores.append(decode(data, features))
-            if scores:
-                row["r2"][data.name] = {
-                    "mean": float(np.mean(scores)),
-                    "sd": float(np.std(scores)),
-                    "n": len(scores),
-                }
-        rows.append(row)
+    rows, infeasible = score_grid(config, crossings, background, sets)
 
     summary: dict[str, Any] = {
         "config": asdict(config),
@@ -692,23 +803,5 @@ def compute_u3(
         "cross_session": cross_session,
         "input_range": (None if broadband is None else input_range_check(*broadband, config.power)),
     }
-    power = np.array([row["total_uw"] for row in rows])
-    for data in sets:
-        onboard = np.array([data.name in row["r2"] and row["feature"] != "raw" for row in rows])
-        indices = np.flatnonzero(onboard)
-        accuracy = np.array([rows[i]["r2"][data.name]["mean"] for i in indices])
-        front = indices[pareto_front(power[indices], accuracy)]
-        baseline = next(i for i, row in enumerate(rows) if row["label"] == REFERENCE.label)
-        baseline_r2 = rows[baseline]["r2"][data.name]["mean"]
-        best = indices[winner(power[indices], accuracy, (1.0 - config.tolerance) * baseline_r2)]
-        summary["datasets"][data.name] = {
-            "n_bins": int(data.groups.size),
-            "n_channels": int(data.crossings.shape[1]),
-            "bin_s": data.bin_s,
-            "baseline": int(baseline),
-            "baseline_r2": float(baseline_r2),
-            "most_accurate": int(indices[int(np.argmax(accuracy))]),
-            "pareto": [int(i) for i in front],
-            "winner": int(best),
-        }
+    summary["datasets"] = select(rows, sets, config.tolerance)
     return summary

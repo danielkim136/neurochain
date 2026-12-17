@@ -114,6 +114,7 @@ make u2        # U2 figures, metrics, README table (needs `make mearec` + Nason 
 make u2-key    # U2 key numbers; ARGS="--bits 6" changes one setting
 make u3        # U3 sweep, figures, metrics, README table (about four minutes)
 make u3-key    # U3 key numbers; ARGS="--nef 2" changes a power-model constant
+make u3-sensitivity  # U3 rerun under 1/f corner x NEF (25 cases, about an hour; reuses cases already in results/u3_sensitivity.json, --fresh in the script recomputes)
 make u4        # U4 decoders, figures, metrics, README table (about three minutes)
 make u4-key    # U4 key numbers; ARGS="--gru-hidden 8" changes one decoder setting
 make u5        # U5 figures, metrics, netlist, README table; about a minute; needs ngspice, `make mearec`, Nason data
@@ -123,6 +124,7 @@ make u6-key    # U6 key numbers; ARGS="--shift 6" changes one setting; run one a
 make u7        # U7 bit-exactness, ECP5 synthesis, power estimate, figures, README table; about 1.5 minutes; needs the Neuralink clips, Verilator, Yosys, nextpnr-ecp5
 make u7-key    # U7 key numbers; ARGS="--channels 1024" changes one setting (rebuilds, 1 to 3 minutes); run one at a time
 make test      # pytest
+make reproduce-offline  # clean-clone check (CI job): make mearec, pytest -m "not data", fail on any skip except SAIF
 make lint      # ruff + mypy
 ```
 
@@ -198,6 +200,13 @@ Run Python through uv: `uv run python ...`, `uv run pytest`.
   penalises being different, not being worse.
 - **Winning path:** SBP from a 300 Hz to 1 kHz amplifier at 250 nA, 8 bits,
   2 kS/s: 0.48 µW per channel. U7 implements it in RTL (`rtl/`).
+- **The winning path is conditional** (`docs/U3_design.md` section 7): it
+  matches the conventional chain only with NEF 4 and a 1/f corner of 100 Hz or
+  less at 250 nA. With a worse amplifier the cheapest match is SBP at 0.5 to
+  1 µA (10 to 21 times less power). Quote it with that condition.
+- **1/f noise:** `Lna.flicker_corner_hz` (default 0, so U1 to U7 are unchanged);
+  `u3.AmplifierStress` applies a worse NEF or a corner to chains below the
+  10 µA reference, never to the reference.
 - **Held-out** means contiguous blocks of trials within a session. NoMAD's two
   sessions do not support cross-session evaluation with a fixed decoder.
 
@@ -284,6 +293,12 @@ Run Python through uv: `uv run python ...`, `uv run pytest`.
   nextpnr is absent.
 
 ## Toolchain status
+
+Minimum versions (README table): Verilator 5.020 (5.036 for SAIF), Yosys
+0.33, ngspice 42; checked locally with Verilator 5.020 and Yosys 0.33 built from
+source. Verilator builds use one verilation thread and no ccache (5.020 races
+and mixes up clang PCH files otherwise); `bit` parameters are passed as sized
+literals (`-GSHIFT_ADD=1'b1`).
 
 Installed: uv, git, gh, make, ngspice 47; Verilator 5.054, Yosys 0.71 and
 Project Trellis 1.4 through Homebrew. nextpnr-ecp5 0.11.1 has no Homebrew

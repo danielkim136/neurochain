@@ -1,7 +1,7 @@
 # NeuroChain: one command per result. Run `make help` for the list.
 .DEFAULT_GOAL := help
 SHELL := /bin/bash
-.PHONY: help setup data data-status data-describe mearec u0 u1 u1-key u2 u2-key u3 u3-key u4 u4-key u5 u5-key u6 u6-key u7 u7-key u0-key reproduce-offline readme site test test-fast lint format clean
+.PHONY: help setup data data-status data-describe mearec u0 u1 u1-key u2 u2-key u3 u3-key u3-sensitivity u4 u4-key u5 u5-key u6 u6-key u7 u7-key u0-key reproduce-offline readme site test test-fast lint format clean
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z0-9_-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  %-12s %s\n", $$1, $$2}'
@@ -55,6 +55,9 @@ u3: ## U3: the accuracy-vs-power sweep, figures, metrics and README table (about
 
 u3-key: ## U3: print the key numbers (add ARGS="--nef 2" to change a power constant)
 	uv run python scripts/u3_key_number.py $(ARGS)
+
+u3-sensitivity: ## U3 rerun under 1/f noise and worse NEF: JSON, figure, netlist (about an hour; needs `make mearec`, Nason and NoMAD data)
+	uv run python scripts/u3_sensitivity.py
 
 u4: ## U4: three decoders with confidence intervals, figures, metrics and README table (about three minutes)
 	uv run python scripts/u4_figures.py

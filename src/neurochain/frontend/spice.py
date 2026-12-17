@@ -163,7 +163,26 @@ def frontend_netlist(
         f"C2 x out {_value(lna.c2_f)}",
         _resistor("R2", "x", "out", lna.r2_ohm, noisy=noisy_lna),
         "* OTA: input noise as a series resistor, then gm into Ro and CL",
-        _resistor("Rn", "x", "g", lna.ota_noise_resistance_ohm(temperature_k), noisy=noisy_lna),
+    ]
+    flicker = noisy_lna and lna.flicker_corner_hz > 0.0
+    noise_node = "gw" if flicker else "g"
+    lines.append(
+        _resistor(
+            "Rn", "x", noise_node, lna.ota_noise_resistance_ohm(temperature_k), noisy=noisy_lna
+        )
+    )
+    if flicker:
+        # 1 V of DC across 1 mOhm: the resistor's 1/f voltage density is then
+        # kf / f exactly, and its thermal noise is about 1e7 times smaller.
+        lines += [
+            f"* OTA 1/f noise, corner {lna.flicker_corner_hz:g} Hz: a flicker-noisy resistor",
+            "* carrying 1 V of DC, its noise voltage copied in series with the OTA input",
+            "Iflk 0 nf dc 1e3",
+            "Rflk nf 0 1e-3 rflicker",
+            f".model rflicker R(kf={_value(lna.flicker_coefficient_v2(temperature_k))} af=2)",
+            "Eflk g gw nf 0 1",
+        ]
+    lines += [
         f"Gota out 0 g 0 {_value(lna.gm_s(temperature_k))}",
         _resistor("Ro", "out", "0", lna.r_out_ohm(temperature_k), noisy=False),
         f"CL out 0 {_value(lna.c_load_f)}",
