@@ -36,6 +36,42 @@ def mearec_dir() -> Path:
     return data_dir() / "mearec"
 
 
+def gather_mechanisms(models: Path) -> Path:
+    """Collect the cell models' NEURON mechanisms into one ``mods`` folder.
+
+    MEArec compiles every ``.mod`` file from one folder, ``<models>/mods``. Some
+    installs ship that folder (it is written on first use); a fresh MEArec 1.11
+    on Linux has only each cell's own ``<cell>/mechanisms/`` folder. This builds
+    ``mods`` from those if it is missing or empty, and leaves it alone otherwise.
+
+    Args:
+        models: The cell-model folder (MEArec's ``cell_models/bbp``).
+
+    Returns:
+        The ``mods`` folder.
+
+    Raises:
+        FileNotFoundError: No ``.mod`` file was found anywhere.
+        ValueError: Two cells ship different files under the same name, so
+            there is no single correct copy to compile.
+    """
+    mods = models / "mods"
+    if any(mods.glob("*.mod")):
+        return mods
+    found: dict[str, bytes] = {}
+    for path in sorted(models.glob("*/mechanisms/*.mod")):
+        data = path.read_bytes()
+        if path.name in found and found[path.name] != data:
+            raise ValueError(f"cells disagree on {path.name}; cannot pick one copy")
+        found[path.name] = data
+    if not found:
+        raise FileNotFoundError(f"no NEURON .mod files under {models}")
+    mods.mkdir(exist_ok=True)
+    for name, data in found.items():
+        (mods / name).write_bytes(data)
+    return mods
+
+
 @dataclass(frozen=True)
 class MearecRecording:
     """A simulated multi-channel recording with ground-truth spike times.

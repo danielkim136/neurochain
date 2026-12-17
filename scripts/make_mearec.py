@@ -30,7 +30,7 @@ from pathlib import Path
 
 import numpy as np
 
-from neurochain.data.mearec import DEFAULT_FILE, mearec_dir
+from neurochain.data.mearec import DEFAULT_FILE, gather_mechanisms, mearec_dir
 
 PROBE = "Neuronexus-32"
 TEMPLATES_PER_CELL_MODEL = 80
@@ -66,6 +66,7 @@ def prepare_cell_models(source: Path, target: Path) -> Path:
     if target.exists():
         shutil.rmtree(target)
     shutil.copytree(source.parent, target, ignore=shutil.ignore_patterns("arm64", "x86_64"))
+    gather_mechanisms(models)  # a fresh Linux install has no mods/ folder yet
     for name in LEGACY_MECHANISMS:
         path = models / "mods" / name
         text = path.read_text()

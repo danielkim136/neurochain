@@ -565,6 +565,7 @@ make u1        # U1 figures, metrics, table and netlists (needs ngspice and the 
 make mearec    # generate the MEArec ground-truth recording (about a minute)
 make u2        # U2 figures, metrics and table (needs `make mearec` and the Nason data)
 make u3        # U3 power sweep, figures, metrics and table (about four minutes)
+make reproduce-offline  # clean-clone check: MEArec plus every test that needs no download
 make u4        # U4 decoders, figures, metrics and table (about three minutes)
 make u5        # U5 figures, metrics, netlist and table (about a minute; needs ngspice, `make mearec` and the Nason data)
 make u6        # U6 aging sweep, figures, metrics and table (about four minutes; needs `make mearec`, the Nason data and both NoMAD sessions)
@@ -581,6 +582,20 @@ the Nason files, which have to be downloaded in a browser (see Data). U7 needs
 [nextpnr-ecp5](https://github.com/YosysHQ/nextpnr), built from source with
 Project Trellis (`brew install prjtrellis`); `NEUROCHAIN_NEXTPNR_ECP5` points
 to the binary if it is not on the path.
+
+Minimum tool versions:
+
+| Tool | Minimum | Checked with | Notes |
+|---|---|---|---|
+| Verilator | 5.020 | 5.020 (Ubuntu 24.04), 5.054 | `--trace-saif`, used only for the gate-level power estimate, needs 5.036; with an older Verilator those two tests skip and `make u7` stops with a message saying so |
+| Yosys | 0.33 | 0.33 (Ubuntu 24.04), 0.71 | |
+| nextpnr-ecp5 | Ubuntu 24.04's package | 0.11.1, and Ubuntu 24.04's package in CI | |
+| ngspice | 42 | 42 (Ubuntu 24.04), 45, 47 | |
+
+On Ubuntu 24.04 `sudo apt-get install ngspice verilator yosys nextpnr-ecp5`
+installs all four. `make reproduce-offline` then checks a clean clone: it
+generates the MEArec recording, runs every test that needs no download and
+fails if any test skips for a reason other than SAIF. CI runs the same target.
 
 `make help` lists every target.
 

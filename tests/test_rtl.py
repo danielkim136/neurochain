@@ -33,6 +33,11 @@ needs_nextpnr = pytest.mark.skipif(
     not tools.tools_available("yosys", "nextpnr-ecp5"), reason="yosys or nextpnr-ecp5 not installed"
 )
 
+needs_saif = pytest.mark.skipif(
+    not (tools.tools_available("yosys") and tools.saif_supported()),
+    reason="counting toggles needs yosys and Verilator 5.036 or newer (--trace-saif)",
+)
+
 SMALL = ChainSpec(n_channels=4)
 
 
@@ -188,6 +193,25 @@ def test_missing_tool_is_reported(monkeypatch: pytest.MonkeyPatch) -> None:
         u7.compute_u7(u7.U7Config(spec=SMALL), synthetic_stimulus(SMALL, 1.0, seed=0))
 
 
+def test_bit_parameters_are_passed_at_their_width() -> None:
+    flags = tools.verilator_parameter_flags(ChainSpec(n_channels=2, shift_add=False))
+    assert "-GSHIFT_ADD=1'b0" in flags and "-GN_CH=2" in flags
+    assert tools.verilator_parameter_flags(SMALL).count("-GSHIFT_ADD=1'b1") == 1
+
+
+def test_old_verilator_is_refused_clearly(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(tools, "verilator_version", lambda: (5, 6))
+    with pytest.raises(tools.ToolError, match=r"5\.006 is too old.*5\.020 or newer"):
+        tools.check_verilator()
+    monkeypatch.setattr(tools, "verilator_version", lambda: (5, 20))
+    tools.check_verilator()
+    assert not tools.saif_supported()
+    with pytest.raises(tools.ToolError, match=r"no --trace-saif.*5\.036 or newer"):
+        tools.check_verilator(activity=True)
+    monkeypatch.setattr(tools, "verilator_version", lambda: (5, 54))
+    assert tools.saif_supported()
+
+
 def test_sign_extension() -> None:
     raw = np.array([0, 1, 1023, 1024, 2047], dtype=np.uint16)
     np.testing.assert_array_equal(tools.sign_extend(raw, 11), [0, 1, 1023, -1024, -1])
@@ -297,13 +321,22 @@ def test_rtl_follows_its_parameters(tmp_path: Path, spec: ChainSpec) -> None:
 
 
 @needs_yosys
-def test_gate_netlist_matches_rtl_and_toggles(tmp_path: Path) -> None:
+def test_gate_netlist_matches_rtl(tmp_path: Path) -> None:
     config = u7.U7Config(spec=SMALL, activity_s=1.0)
     stimulus = synthetic_stimulus(SMALL, 1.0, seed=9)
-    gate = u7.gate_level(config, stimulus, tmp_path)
+    gate = u7.gate_level(config, stimulus, tmp_path, activity=False)
     assert gate["mismatches_against_rtl"] == 0 and gate["values_compared"] > 20_000
     assert gate["gates"]["memories"] == 4 and gate["gates"]["memory_bits"] == 4 * 307
     assert 1000 < gate["gates"]["gates"] < 6000
+    assert gate["activity"] is None
+
+
+@needs_saif
+def test_gate_netlist_toggles(tmp_path: Path) -> None:
+    config = u7.U7Config(spec=SMALL, activity_s=1.0)
+    stimulus = synthetic_stimulus(SMALL, 1.0, seed=9)
+    gate = u7.gate_level(config, stimulus, tmp_path)
+    assert gate["mismatches_against_rtl"] == 0
     assert gate["activity"]["cycles_per_sample"] == pytest.approx(1.0, abs=0.01)
     assert gate["activity"]["toggles_per_sample"] > 100
     silent = u7.gate_level(u7.U7Config(spec=SMALL, activity_s=1.0, silent=True), stimulus, tmp_path)

@@ -74,6 +74,29 @@ def test_unit_selection(recording: mearec.MearecRecording) -> None:
     assert recording.spikes_of(np.array([], dtype=np.int64)).size == 0
 
 
+def test_mechanisms_are_gathered_from_each_cell(tmp_path: Path) -> None:
+    # A fresh MEArec 1.11 on Linux has <cell>/mechanisms/*.mod and no mods/.
+    for cell in ("cell_a", "cell_b"):
+        (tmp_path / cell / "mechanisms").mkdir(parents=True)
+        (tmp_path / cell / "mechanisms" / "Ih.mod").write_text("NEURON { SUFFIX Ih }")
+    (tmp_path / "cell_b" / "mechanisms" / "Im.mod").write_text("NEURON { SUFFIX Im }")
+    mods = mearec.gather_mechanisms(tmp_path)
+    assert sorted(p.name for p in mods.glob("*.mod")) == ["Ih.mod", "Im.mod"]
+    (mods / "Ih.mod").write_text("patched")
+    assert mearec.gather_mechanisms(tmp_path) == mods  # an existing mods/ is left alone
+    assert (mods / "Ih.mod").read_text() == "patched"
+
+
+def test_mechanisms_that_disagree_or_are_missing_are_refused(tmp_path: Path) -> None:
+    with pytest.raises(FileNotFoundError):
+        mearec.gather_mechanisms(tmp_path)
+    for cell, text in (("cell_a", "one"), ("cell_b", "two")):
+        (tmp_path / cell / "mechanisms").mkdir(parents=True)
+        (tmp_path / cell / "mechanisms" / "Ih.mod").write_text(text)
+    with pytest.raises(ValueError, match=r"Ih\.mod"):
+        mearec.gather_mechanisms(tmp_path)
+
+
 def test_missing_file_names_the_command(tmp_path: Path) -> None:
     with pytest.raises(FileNotFoundError, match="make mearec"):
         mearec.load_mearec(tmp_path / "absent.npz")

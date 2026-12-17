@@ -21,8 +21,8 @@ from neurochain.rtl.spec import ChainSpec
 from neurochain.rtl.stimulus import synthetic_stimulus
 
 needs_tools = pytest.mark.skipif(
-    not tools.tools_available("verilator", "yosys", "nextpnr-ecp5"),
-    reason="verilator, yosys or nextpnr-ecp5 not installed",
+    not (tools.tools_available("verilator", "yosys", "nextpnr-ecp5") and tools.saif_supported()),
+    reason="needs verilator 5.036 or newer (SAIF for the power estimate), yosys and nextpnr-ecp5",
 )
 ROWS = (
     "RTL against Python",

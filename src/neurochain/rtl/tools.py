@@ -11,6 +11,10 @@ by git); only numbers read from their reports reach ``results/``.
   netlist that is simulated again to count how often each node switches.
 * nextpnr places and routes the ECP5 netlist and reports the clock rate the
   slowest path allows.
+
+Minimum versions: Verilator 5.020 (Ubuntu 24.04's package) builds and checks
+the RTL; counting toggles needs ``--trace-saif``, added in Verilator 5.036.
+With an older Verilator only the gate-level power estimate is unavailable.
 """
 
 from __future__ import annotations
@@ -43,6 +47,14 @@ TESTBENCH = "tb/tb_chain.cpp"
 DEVICE = "LFE5U-25F"
 PACKAGE = "CABGA256"
 SPEED_GRADE = 6
+MIN_VERILATOR = (5, 20)
+"""Oldest Verilator the RTL is checked with (Ubuntu 24.04 ships 5.020)."""
+MIN_VERILATOR_SAIF = (5, 36)
+"""First Verilator with ``--trace-saif`` (release notes of 5.036)."""
+BIT_PARAMETERS = frozenset({"SHIFT_ADD"})
+"""Parameters declared ``bit`` in the RTL. Verilator's ``-G`` gives a bare
+number 32 bits, which Verilator 5.020 reports under ``-Wall`` as WIDTHTRUNC; a
+sized literal (``1'b1``) has the declared width."""
 
 
 class ToolError(RuntimeError):
@@ -111,6 +123,61 @@ def tool_versions() -> dict[str, str]:
     return versions
 
 
+def verilator_version() -> tuple[int, int] | None:
+    """Return Verilator's (major, minor) version, or ``None`` if it is not installed.
+
+    Verilator numbers minor releases with three digits (5.020), so 5.020 is
+    ``(5, 20)`` and compares correctly with 5.036.
+    """
+    if find_tool("verilator") is None:
+        return None
+    match = re.search(r"Verilator (\d+)\.(\d+)", _run(["verilator", "--version"]))
+    if match is None:
+        raise ToolError("could not read Verilator's version")
+    return int(match.group(1)), int(match.group(2))
+
+
+def _version_text(version: tuple[int, int]) -> str:
+    return f"{version[0]}.{version[1]:03d}"
+
+
+def saif_supported() -> bool:
+    """Return whether the installed Verilator can write SAIF activity files."""
+    version = verilator_version()
+    return version is not None and version >= MIN_VERILATOR_SAIF
+
+
+def check_verilator(*, activity: bool = False) -> None:
+    """Raise :class:`ToolError` unless Verilator is installed and new enough.
+
+    Args:
+        activity: Also require SAIF tracing (Verilator 5.036 or newer).
+    """
+    version = verilator_version()
+    if version is None:
+        raise ToolError("verilator is not installed")
+    if version < MIN_VERILATOR:
+        raise ToolError(
+            f"Verilator {_version_text(version)} is too old: the RTL needs "
+            f"{_version_text(MIN_VERILATOR)} or newer"
+        )
+    if activity and version < MIN_VERILATOR_SAIF:
+        raise ToolError(
+            f"Verilator {_version_text(version)} has no --trace-saif: counting toggles "
+            f"for the power estimate needs {_version_text(MIN_VERILATOR_SAIF)} or newer "
+            "(everything else in U7 works with the installed version)"
+        )
+
+
+def verilator_parameter_flags(spec: ChainSpec) -> list[str]:
+    """Return the ``-G`` overrides that realise ``spec``, each at its declared width."""
+    flags = []
+    for name, value in spec.verilog_parameters().items():
+        literal = f"1'b{value}" if name in BIT_PARAMETERS else str(value)
+        flags.append(f"-G{name}={literal}")
+    return flags
+
+
 # ------------------------------------------------------------------------- simulation
 
 
@@ -127,15 +194,18 @@ def build_model(
         activity: Build with SAIF tracing, so the program can record how often
             every net toggles. Much slower; meant for the gate-level netlist.
     """
-    if find_tool("verilator") is None:
-        raise ToolError("verilator is not installed")
+    check_verilator(activity=activity)
     # Start clean: make would not notice that only the compiler flags changed.
     shutil.rmtree(directory, ignore_errors=True)
     directory.mkdir(parents=True)
-    command = ["verilator", "--cc", "--exe", "--build", "-j", "0", "-O3", "--top-module", TOP]
+    # One verilation thread: Verilator 5.020's thread pool can abort at exit
+    # ("attempted to destroy locked Thread Pool"). No ccache: it mixes up
+    # clang's precompiled headers between builds (5.020 on macOS).
+    command = ["verilator", "--cc", "--exe", "--build", "--build-jobs", "0", "--verilate-jobs", "1"]
+    command += ["-O3", "-MAKEFLAGS", "OBJCACHE=", "--top-module", TOP]
     if netlist is None:
         command += ["--assert", "-Wall", "-Wno-DECLFILENAME", "-Wno-UNUSEDSIGNAL"]
-        command += [f"-G{name}={value}" for name, value in spec.verilog_parameters().items()]
+        command += verilator_parameter_flags(spec)
         sources = [str(p) for p in source_paths()]
     else:
         command += ["-Wno-fatal"]

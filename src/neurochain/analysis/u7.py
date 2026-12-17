@@ -280,12 +280,21 @@ def example_traces(
 # ----------------------------------------------------------- gate level and activity
 
 
-def gate_level(config: U7Config, stimulus: Stimulus, directory: Path) -> dict[str, Any]:
+def gate_level(
+    config: U7Config, stimulus: Stimulus, directory: Path, *, activity: bool = True
+) -> dict[str, Any]:
     """Synthesise to gates, simulate the netlist, compare with the RTL, count toggles.
 
     The netlist runs on the first ``activity_s`` seconds of the stimulus (or on
     silence), and the RTL model runs on the same codes; their output files must
     be identical.
+
+    Args:
+        config: The chain and the length of the run.
+        stimulus: Codes and pulse onsets; only the head is used.
+        directory: Where the tools write.
+        activity: Count toggles (needs Verilator 5.036 or newer for SAIF). With
+            ``False`` only the comparison runs and ``"activity"`` is ``None``.
     """
     spec = config.spec
     gates = tools.synthesise_gates(spec, directory / "gates")
@@ -295,11 +304,15 @@ def gate_level(config: U7Config, stimulus: Stimulus, directory: Path) -> dict[st
     rtl_program = tools.build_model(spec, directory / "verilator_rtl")
     rtl = tools.run_model(rtl_program, head, spec, directory / "activity_rtl")
     gate_program = tools.build_model(
-        spec, directory / "verilator_gates", netlist=Path(gates["netlist"]), activity=True
+        spec, directory / "verilator_gates", netlist=Path(gates["netlist"]), activity=activity
     )
     saif = directory / "activity.saif"
     gate = tools.run_model(
-        gate_program, head, spec, directory / "activity_gates", activity_path=saif
+        gate_program,
+        head,
+        spec,
+        directory / "activity_gates",
+        activity_path=saif if activity else None,
     )
     pairs = (
         (rtl.cancelled_raw, gate.cancelled_raw),
@@ -313,7 +326,7 @@ def gate_level(config: U7Config, stimulus: Stimulus, directory: Path) -> dict[st
         for a, b in pairs
     )
     samples = head.n_samples * spec.n_channels
-    activity = summarise_activity(tools.read_saif(saif), samples)
+    toggles = summarise_activity(tools.read_saif(saif), samples) if activity else None
     return {
         "gates": {k: v for k, v in gates.items() if k != "netlist"},
         "seconds": head.seconds,
@@ -322,7 +335,7 @@ def gate_level(config: U7Config, stimulus: Stimulus, directory: Path) -> dict[st
         "mismatches_against_rtl": mismatches,
         "window_fraction": 0.0 if config.silent else head.window_fraction(spec.n_taps),
         "simulation_s": float(gate.report["wall_s"]),
-        "activity": activity,
+        "activity": toggles,
     }
 
 
@@ -524,6 +537,7 @@ def compute_u7(
     for tool in ("verilator", "yosys", "nextpnr-ecp5"):
         if tools.find_tool(tool) is None:
             raise tools.ToolError(f"{tool} is not installed (see docs/U7_design.md, section 2)")
+    tools.check_verilator(activity=True)  # the power estimate counts toggles from SAIF
     if stimulus is None:
         stimulus = neuralink_stimulus(spec, config.seconds, config.seed)
     real, out = bit_exact(stimulus, spec, directory, name="real", max_workers=config.max_workers)

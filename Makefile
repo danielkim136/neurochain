@@ -1,6 +1,7 @@
 # NeuroChain: one command per result. Run `make help` for the list.
 .DEFAULT_GOAL := help
-.PHONY: help setup data data-status data-describe mearec u0 u1 u1-key u2 u2-key u3 u3-key u4 u4-key u5 u5-key u6 u6-key u7 u7-key u0-key readme site test test-fast lint format clean
+SHELL := /bin/bash
+.PHONY: help setup data data-status data-describe mearec u0 u1 u1-key u2 u2-key u3 u3-key u4 u4-key u5 u5-key u6 u6-key u7 u7-key u0-key reproduce-offline readme site test test-fast lint format clean
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z0-9_-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  %-12s %s\n", $$1, $$2}'
@@ -98,6 +99,13 @@ test: ## Run every test (real-data tests skip if the data is absent)
 
 test-fast: ## Run only the tests that need no downloaded data
 	uv run pytest -m "not data"
+
+reproduce-offline: ## Clean-clone check: MEArec, then every test needing no download; fails on any skip but SAIF
+	$(MAKE) mearec
+	@mkdir -p build
+	set -o pipefail; uv run pytest -m "not data" -rs -p no:cacheprovider | tee build/reproduce-offline.log
+	set -o pipefail; uv run pytest -rs -p no:cacheprovider tests/test_mearec.py::test_generated_recording | tee -a build/reproduce-offline.log
+	uv run python scripts/check_skips.py build/reproduce-offline.log
 
 lint: ## Lint, check formatting, type-check, and check the README is in sync
 	uv run ruff check .
