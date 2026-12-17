@@ -309,6 +309,17 @@ low in frequency is exactly where 1/f noise hurts most.
 **NEF held at 4 down to 250 nA.** Harrison and Charles (2003) measured 4.0 at
 16 µA. Nothing in the model stops an amplifier at 250 nA from being worse.
 
+**Which NEF.** In this section "NEF" is the *white-noise* NEF: it sets the
+flat part of the amplifier's noise density, and the 1/f part is added on top.
+A datasheet NEF integrates all the noise, 1/f included, so the two differ as
+soon as there is a corner. `FrontEnd.nef()` measures the datasheet kind. For
+the 2 µA wideband amplifier at white-noise NEF 4 it gives 4.00, 4.15, 4.43,
+5.30 and 7.24 for corners of 0, 100, 300, 1000 and 3000 Hz; for the 0.25 µA
+narrowband amplifier it gives 3.53 with no corner (lower than 4 because the
+300 Hz high-pass removes noise the NEF formula assumes is there) and 5.50 at
+1 kHz (`test_measured_nef_includes_the_flicker_noise`). Keeping the two
+parameters separate lets the sweep move each one alone.
+
 ### 7.2 How the model now includes them
 
 - `Lna.flicker_corner_hz` multiplies the OTA's input noise density by
@@ -331,48 +342,64 @@ low in frequency is exactly where 1/f noise hurts most.
   17.2 % at 100 Hz) because the hand formula assumes a flat pass band and the
   real amplifier rolls off at both edges.
 
-### 7.3 What was swept, and two choices that make it pessimistic
+### 7.3 What was swept, and the choices behind it
 
-Every pair of `f_c ∈ {0, 100, 300, 1000, 3000} Hz` and
-`NEF ∈ {4, 6, 10}`, with NEF 6 and 10 run twice (choice 3 below): 25
-complete reruns of U3. Each rerun measures crossing quality on MEArec with the
-worse amplifier (the emulator draws its noise from the new spectrum),
-recomputes the SBP noise ratios, decodes every buildable configuration on
-Nason and both NoMAD sessions with the same seeds, and picks the cheapest
-chain within 5 % of the conventional one. The unstressed case
-(NEF 4, no 1/f) reproduces `results/u3_metrics.json` exactly: same winners,
-same R² to the last digit.
+Every pair of `f_c ∈ {0, 100, 300, 1000, 3000} Hz` and white-noise
+`NEF ∈ {4, 6, 10}`, with NEF 6 and 10 run twice (choice 3), and four more
+NEF 4 runs with the corner grown with current (choice 2): 29 complete reruns
+of U3. Each rerun measures crossing quality on MEArec with the worse amplifier
+(the emulator draws its noise from the new spectrum), recomputes the SBP noise
+ratios, decodes every buildable configuration on Nason and both NoMAD
+sessions with the same seeds, and picks the cheapest chain within 5 % of the
+conventional one. The unstressed case (NEF 4, no 1/f) reproduces
+`results/u3_metrics.json` exactly: same winners, same R² to the last digit.
+Two finer checks are run on the 0.48 µW chain alone: a scan of corners from
+0 to 300 Hz in 10 Hz steps and of white-noise NEF from 4 to 6 in steps of
+0.05, and a rescore with U4's Wiener filter (choice 4).
 
-1. **The 1/f corner goes to every chain below 10 µA; the reference chain
-   keeps NEF 4 and no 1/f.** The reference chain stands for whatever
-   amplifier recorded the data; its noise is already in the recordings. U3
-   judges every other chain by how much noise it adds relative to the
-   reference. Leaving the reference clean counts each cheap chain's extra
-   noise in full. Giving the reference the same 1/f would have shrunk the
-   difference and flattered the cheap chains.
-2. **The corner is the same at every current.** For input transistors of a
-   fixed size the 1/f density does not depend on bias current, while the
-   white density falls as `1/I`. The corner therefore moves in proportion to
-   the current (`Lna.with_flicker_scaled`): an amplifier with a 1 kHz corner
-   at 10 µA has a 25 Hz corner at 250 nA. Holding `f_c` fixed gives the
-   250 nA amplifier far more 1/f noise than the same transistors would
-   produce. It is the reading the hand estimate above uses, and it is
-   pessimistic for the winner.
+1. **The 1/f corner and the worse NEF go to every amplifier below 10 µA; the
+   10 µA amplifiers keep NEF 4 and no 1/f.** The reference chain stands for
+   whatever amplifier recorded the data; its noise is already in the
+   recordings. U3 judges every other chain by how much noise it adds relative
+   to the reference, so leaving the reference clean counts each cheap chain's
+   extra noise in full. Giving the reference the same 1/f would have shrunk
+   the difference and flattered the cheap chains. The same rule means any
+   chain at 10 µA uses the reference amplifier; when only such chains match,
+   the saving is just what fewer ADC bits and a lower rate buy, about 1.1×.
+2. **How the corner moves with current is a choice, so both readings are
+   run.** For input transistors of a fixed size the 1/f density does not
+   depend on bias current, while the white density falls as `1/I`; the corner
+   therefore grows in proportion to current (`Lna.with_flicker_scaled`,
+   `AmplifierStress.corner_at_a`). Whether that helps or hurts depends on
+   where the corner is quoted. Quoted at 10 µA, a 1 kHz corner is 25 Hz at
+   250 nA, and a fixed corner is pessimistic. Quoted at 250 nA, the same
+   transistors give a 1 µA amplifier four times the corner, and a fixed corner
+   is optimistic for the chains that replace the winner. The main sweep holds
+   the corner fixed at every current; four runs quote it at 0.25 µA and grow
+   it. A designer would more likely enlarge the input pair as the current
+   rises, which keeps the corner from growing, so the truth probably lies
+   between the two readings.
 3. **Where the worse NEF starts is a choice, so both ends are run.** "NEF 4
    is an extrapolation at low current" does not say where low current begins.
    One set of reruns gives the worse NEF to every amplifier below 10 µA (the
    harsh bound: a 5 µA amplifier at NEF 10). The other gives it only to the
    sub-microampere amplifiers. The headline chain, at 0.25 µA, is worse in
    both; what changes is which chain replaces it.
+4. **The decoder is U3's ridge readout, checked against U4's Wiener filter.**
+   The selection uses U3's readout (fixed history and penalty, mean of three
+   noise draws), because that is what chose the winner. U4 found that readout
+   under-tuned, so the 0.48 µW chain and the conventional chain are also
+   decoded with U4's Wiener filter on U4's folds, and the paired
+   trial-resampling interval (1000 resamples) is stored for the difference.
 
 ### 7.4 What the reruns say
 
 All numbers below are in `results/u3_sensitivity.json` and the generated table
 in the README; `tests/test_u3_sensitivity.py` locks the statements in bold.
 
-**The 0.48 µW claim holds only for NEF 4 and a 1/f corner of 100 Hz or
-less.** The match threshold on Nason is R² 0.439 (95 % of the conventional
-chain's 0.462). The 0.25 µA chain scores:
+**With U3's readout, the 0.48 µW claim holds only for NEF 4 and a 1/f corner
+below 140 Hz.** The match threshold on Nason is R² 0.439 (95 % of the
+conventional chain's 0.462). The 0.25 µA chain scores:
 
 | 1/f corner | none | 100 Hz | 300 Hz | 1 kHz | 3 kHz |
 |---|---|---|---|---|---|
@@ -380,50 +407,90 @@ chain's 0.462). The 0.25 µA chain scores:
 | NEF 6 | 0.408 | 0.399 | 0.380 | 0.321 | 0.200 |
 | NEF 10 | 0.302 | 0.282 | 0.248 | 0.159 | 0.044 |
 
-At 100 Hz it passes by 0.0016, less than the 0.0032 spread between the three
-noise draws: on the threshold, not comfortably above it. A worse NEF alone
-breaks it: at NEF 6 the amplifier noise power is 2.25 times higher and the
-chain misses with no 1/f noise at all. So the sentence "0.48 µW per channel
-matches the conventional chain" is true for the model U3 used and false for a
-plausible real amplifier at 250 nA.
+**The fine scan puts the first miss at a 140 Hz corner or at a white-noise
+NEF of 4.4.** At 140 Hz the R² falls short of the threshold by 3·10⁻⁶, so
+the exact corner means nothing beyond "about 140 Hz"; at 130 Hz it passes by
+0.0004, at NEF 4.35 by 0.0005, and at NEF 4.4 it misses by 0.0003. The two thresholds are the same amplifier in
+disguise: measured the datasheet way, the narrowband amplifier's NEF is 3.84
+at 130 Hz and 3.86 at 140 Hz, and 3.83 at white-noise NEF 4.35 and 3.88 at
+4.4. **The chain stops matching once that measured NEF passes about 3.85**,
+whether the extra noise is white or 1/f. The model's amplifier measures 3.53.
 
-**The design direction mostly survives; the factor of 40 does not.** In 22
-of the 25 reruns the cheapest match on Nason is still a narrowband SBP chain;
+**The pass at 100 Hz is not resolved.** It clears the threshold by 0.0016.
+With the Wiener filter the paired 95 % interval on the difference from the
+conventional chain is −0.031 to +0.011 at that point, 26 times wider than
+the margin. (An earlier draft compared the margin with the spread of the three
+noise draws; that spread measures only the noise draw, not which trials
+were recorded, and is the wrong yardstick.)
+
+**With U4's Wiener filter the flip moves to between 300 Hz and 1 kHz.**
+
+| 1/f corner, NEF 4 | none | 100 Hz | 300 Hz | 1 kHz | 3 kHz |
+|---|---|---|---|---|---|
+| share of the conventional chain's R² | 98.7 % | 97.8 % | 95.9 % | 86.9 % | 69.9 % |
+| paired 95 % interval on the difference | −0.027, +0.015 | −0.031, +0.011 | −0.040, +0.002 | −0.082, −0.043 | −0.165, −0.124 |
+
+At NEF 6 with no 1/f it keeps 90.3 % (−0.067 to −0.026) and misses. So the
+better decoder tolerates a 300 Hz corner but not a worse white NEF, and from
+1 kHz both decoders agree that the chain is measurably worse.
+
+**The design direction mostly survives; the factor of 40 does not.** In 25
+of the 29 reruns the cheapest match on Nason is still a narrowband SBP chain;
 it just needs more current (0.5 µA for a 300 Hz corner or NEF 6, 1 µA for
-3 kHz). The saving then depends on how far the worse NEF reaches:
+3 kHz). In the other four it is SBP and crossings together. The saving then
+depends on how far the worse NEF reaches and on how the corner moves:
 
 - If only the sub-microampere amplifiers are worse (NEF 4 holds from 1 µA up),
   **the cheapest match is SBP at 1 µA or less in every case and the saving
   never drops below 10.3×**.
 - If every amplifier below 10 µA is worse, the saving falls to 5.4× at NEF 10
-  and 2.1× at NEF 10 with a 3 kHz corner, where the cheapest match is
-  crossings and SBP together at 5 µA.
+  and **2.1× at NEF 10 with a 3 kHz corner**, where the cheapest match is
+  crossings and SBP together at 5 µA. This reading says a 5 µA amplifier can
+  only reach NEF 10, while published designs reach about 4 at 16 µA; it is
+  the bound, not the expectation.
+- **If the corner is quoted at 0.25 µA and grows with current, no SBP chain
+  below 10 µA matches from a 1 kHz corner**: the cheapest match becomes SBP
+  and crossings at 1 µA, 2.46 µW, 8.0× less than the conventional chain. At
+  3 kHz only 10 µA chains remain, which use the reference amplifier, and the
+  saving is 1.1×. Up to 300 Hz this reading gives the same winners as the
+  fixed corner, because the 0.5 µA amplifier at a 600 Hz corner still
+  matches.
 
-The second reading is harsh: it says a 5 µA amplifier can only reach NEF 10,
-while published designs reach about 4 at 16 µA. It is reported as the bound,
-not the expectation.
-
-**NoMAD, where only crossings exist, moves one current step.** With NEF 4 the
-cheapest crossings chain stays at 1 to 2 µA up to a 300 Hz corner (session 1)
-or 1 kHz (session 2), then moves to 5 µA; the saving falls from 4.8× and 5.7×
-to 2.1×. A worse NEF below 1 µA changes nothing on NoMAD, because every
-NoMAD winner already uses 1 µA or more.
+**NoMAD, where only crossings exist, moves up one or two current steps.**
+With NEF 4 and a fixed corner, session 1's cheapest crossings chain stays at
+2 µA up to a 300 Hz corner and moves to 5 µA from 1 kHz; session 2's moves
+from 1 µA to 2 µA at 100 Hz and to 5 µA at 3 kHz. The saving falls from 4.8×
+and 5.7× to 2.1×; under the harsh NEF 10 bound it is 1.1× on both. With the
+corner grown from 0.25 µA, session 1 is already at 5 µA (2.1×) with a 100 Hz
+corner. A worse NEF below 1 µA changes nothing on NoMAD, because every NoMAD
+winner already uses 1 µA or more.
 
 ### 7.5 Where the claim holds and where it fails
 
-- **Holds:** narrowband SBP beats wideband crossings on power for the same
-  decoding, on Nason, under every amplifier tried except the harshest bound.
+- **Holds:** on Nason, the cheapest SBP-only chain never costs more than the
+  cheapest crossings-only chain, in all 29 reruns
+  (`cheapest_by_feature` in each case). In the three harshest
+  (NEF 10 below 10 µA with a 3 kHz corner, and a corner of 1 or 3 kHz quoted
+  at 0.25 µA) both need the 10 µA amplifier and the difference is 0.06 µW, so
+  "narrowband SBP is cheaper" holds there only in name.
 - **Holds, with a condition:** "about 10 times less power than the
-  conventional chain" holds if NEF 4 is achievable at 1 µA, whatever the 1/f
-  corner up to 3 kHz.
-- **Fails:** "0.48 µW per channel" and "40 times less" need NEF 4 and a 1/f
-  corner of 100 Hz or less at 250 nA. Neither has been shown for this
-  amplifier. Units U4 to U7 that build on the 0.48 µW chain inherit that
-  condition: their results describe that chain, and the chain is only the
-  cheapest match if the condition holds.
+  conventional chain" holds if NEF 4 is achievable at 1 µA and that 1 µA
+  amplifier's corner is 3 kHz or less. If the corner is instead quoted at
+  250 nA and grows with current, it holds only up to a 300 Hz corner there
+  (21×); at 1 kHz the saving is 8×, at 3 kHz none.
+- **Fails:** "0.48 µW per channel" and "40 times less" need, at 250 nA, an
+  amplifier whose measured NEF (1/f included) is below about 3.85: NEF 4
+  white noise with a corner below 140 Hz, or no 1/f and a white NEF below 4.4.
+  Neither has been shown for this amplifier, and the margin at the edge is
+  smaller than the decoding uncertainty. With U4's Wiener filter the corner
+  can reach 300 Hz. Units U4 to U7 that build on the 0.48 µW chain inherit
+  this condition: their results describe that chain, and the chain is only
+  the cheapest match if the condition holds.
 - **What would settle it:** a measured NEF and 1/f corner for a
-  capacitive-feedback amplifier at 250 to 500 nA. The model's fixed corner is
-  pessimistic (section 7.3), so a measured corner is likely to help.
+  capacitive-feedback amplifier at 250 nA to 1 µA, with its band limited to
+  300 Hz to 1 kHz, and how the corner moves when the current rises. Which way
+  the corner moves decides whether the 10× fallback survives (section 7.3,
+  choice 2).
 
 ### 7.6 Prediction checks
 

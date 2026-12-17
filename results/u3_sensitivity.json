@@ -16,6 +16,84 @@
       1e-05,
       1e-06
     ],
+    "scaled_corner_at_a": 2.5e-07,
+    "scan_corners_hz": [
+      0.0,
+      10.0,
+      20.0,
+      30.0,
+      40.0,
+      50.0,
+      60.0,
+      70.0,
+      80.0,
+      90.0,
+      100.0,
+      110.0,
+      120.0,
+      130.0,
+      140.0,
+      150.0,
+      160.0,
+      170.0,
+      180.0,
+      190.0,
+      200.0,
+      210.0,
+      220.0,
+      230.0,
+      240.0,
+      250.0,
+      260.0,
+      270.0,
+      280.0,
+      290.0,
+      300.0
+    ],
+    "scan_nefs": [
+      4.0,
+      4.05,
+      4.1,
+      4.15,
+      4.2,
+      4.25,
+      4.3,
+      4.35,
+      4.4,
+      4.45,
+      4.5,
+      4.55,
+      4.6,
+      4.65,
+      4.7,
+      4.75,
+      4.8,
+      4.85,
+      4.9,
+      4.95,
+      5.0,
+      5.05,
+      5.1,
+      5.15,
+      5.2,
+      5.25,
+      5.3,
+      5.35,
+      5.4,
+      5.45,
+      5.5,
+      5.55,
+      5.6,
+      5.65,
+      5.7,
+      5.75,
+      5.8,
+      5.85,
+      5.9,
+      5.95,
+      6.0
+    ],
+    "max_workers": 8,
     "base": {
       "seed": 0,
       "currents_a": [
@@ -59,15 +137,19 @@
       "stress": {
         "nef": null,
         "flicker_corner_hz": 0.0,
-        "nef_below_a": 1e-05
+        "nef_below_a": 1e-05,
+        "corner_at_a": null
       }
     }
   },
+  "code_sha256": "3f4763134d457d53c315f4bd4524c5bbdf402c26cce28c26cb75be4cf794472a",
   "headline": "sbp, 0.25 µA, 8 b, 2 kS/s",
   "headline_dataset": "nason",
   "cases": [
     {
       "nef": 4.0,
+      "nef_below_ua": 10.0,
+      "corner_scaling": "fixed",
       "flicker_corner_hz": 0.0,
       "headline_amplifier": {
         "amplifier_uv": 4.634138882495097
@@ -88,11 +170,52 @@
             "r2": 0.4442719787826232
           },
           "saving": 40.55123966942149,
+          "cheapest_by_feature": {
+            "sbp": {
+              "label": "sbp, 0.25 µA, 8 b, 2 kS/s",
+              "feature": "sbp",
+              "i_total_ua": 0.25,
+              "bits": 8,
+              "fs_hz": 2000.0,
+              "total_uw": 0.48399999999999993,
+              "sbp_noise_ratio": 1.2426598605266375,
+              "r2": 0.4442719787826232
+            },
+            "crossings": {
+              "label": "crossings, 5 µA, 6 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 5.0,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 9.186800000000002,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.44844132971088185
+            },
+            "both": {
+              "label": "both, 0.25 µA, 6 b, 30 kS/s",
+              "feature": "both",
+              "i_total_ua": 0.25,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 0.8191999999999999,
+              "sbp_noise_ratio": 1.2072437021335976,
+              "r2": 0.4489048117327911
+            }
+          },
           "headline": {
             "r2": 0.4442719787826232,
             "sd": 0.0031755694703896674,
             "meets_target": true,
-            "sbp_noise_ratio": 1.2426598605266375
+            "sbp_noise_ratio": 1.2426598605266375,
+            "wiener": {
+              "r2": 0.471776521978053,
+              "conventional_r2": 0.47811087588351364,
+              "share": 0.9867512867308127,
+              "meets_target": true,
+              "difference": -0.006334353905460666,
+              "low": -0.026571043222101486,
+              "high": 0.014719822104168324
+            }
           }
         },
         "nomad_session1": {
@@ -109,7 +232,21 @@
             "sbp_noise_ratio": 1.0,
             "r2": 0.3241492529284204
           },
-          "saving": 4.816629037007951
+          "saving": 4.816629037007951,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 2 µA, 8 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 2.0,
+              "bits": 8,
+              "fs_hz": 30000.0,
+              "total_uw": 4.0748,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.3241492529284204
+            },
+            "both": null
+          }
         },
         "nomad_session2": {
           "baseline_uw": 19.6268,
@@ -125,13 +262,28 @@
             "sbp_noise_ratio": 1.0,
             "r2": 0.5429628745379583
           },
-          "saving": 5.727442511964514
+          "saving": 5.727442511964514,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 1 µA, 10 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 1.0,
+              "bits": 10,
+              "fs_hz": 30000.0,
+              "total_uw": 3.4268,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.5429628745379583
+            },
+            "both": null
+          }
         }
-      },
-      "nef_below_ua": 10.0
+      }
     },
     {
       "nef": 4.0,
+      "nef_below_ua": 10.0,
+      "corner_scaling": "fixed",
       "flicker_corner_hz": 100.0,
       "headline_amplifier": {
         "amplifier_uv": 5.000440868484409
@@ -152,11 +304,52 @@
             "r2": 0.4402451425081953
           },
           "saving": 40.55123966942149,
+          "cheapest_by_feature": {
+            "sbp": {
+              "label": "sbp, 0.25 µA, 8 b, 2 kS/s",
+              "feature": "sbp",
+              "i_total_ua": 0.25,
+              "bits": 8,
+              "fs_hz": 2000.0,
+              "total_uw": 0.48399999999999993,
+              "sbp_noise_ratio": 1.27385408912377,
+              "r2": 0.4402451425081953
+            },
+            "crossings": {
+              "label": "crossings, 5 µA, 6 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 5.0,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 9.186800000000002,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.4485736892128129
+            },
+            "both": {
+              "label": "both, 0.25 µA, 6 b, 30 kS/s",
+              "feature": "both",
+              "i_total_ua": 0.25,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 0.8191999999999999,
+              "sbp_noise_ratio": 1.2380040949121787,
+              "r2": 0.4461652120552497
+            }
+          },
           "headline": {
             "r2": 0.4402451425081953,
             "sd": 0.0032425801634637925,
             "meets_target": true,
-            "sbp_noise_ratio": 1.27385408912377
+            "sbp_noise_ratio": 1.27385408912377,
+            "wiener": {
+              "r2": 0.46741283352109564,
+              "conventional_r2": 0.47811087588351364,
+              "share": 0.977624348447107,
+              "meets_target": true,
+              "difference": -0.010698042362418003,
+              "low": -0.031279794609895675,
+              "high": 0.010556557689328384
+            }
           }
         },
         "nomad_session1": {
@@ -173,7 +366,21 @@
             "sbp_noise_ratio": 1.0,
             "r2": 0.3234022564003319
           },
-          "saving": 4.816629037007951
+          "saving": 4.816629037007951,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 2 µA, 8 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 2.0,
+              "bits": 8,
+              "fs_hz": 30000.0,
+              "total_uw": 4.0748,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.3234022564003319
+            },
+            "both": null
+          }
         },
         "nomad_session2": {
           "baseline_uw": 19.6268,
@@ -189,13 +396,28 @@
             "sbp_noise_ratio": 1.0,
             "r2": 0.5485286940377814
           },
-          "saving": 5.182951304531531
+          "saving": 5.182951304531531,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 2 µA, 6 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 2.0,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 3.7868,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.5485286940377814
+            },
+            "both": null
+          }
         }
-      },
-      "nef_below_ua": 10.0
+      }
     },
     {
       "nef": 4.0,
+      "nef_below_ua": 10.0,
+      "corner_scaling": "fixed",
       "flicker_corner_hz": 300.0,
       "headline_amplifier": {
         "amplifier_uv": 5.662397043048248
@@ -216,11 +438,52 @@
             "r2": 0.45129986131818284
           },
           "saving": 21.01370449678801,
+          "cheapest_by_feature": {
+            "sbp": {
+              "label": "sbp, 0.5 µA, 8 b, 2 kS/s",
+              "feature": "sbp",
+              "i_total_ua": 0.5,
+              "bits": 8,
+              "fs_hz": 2000.0,
+              "total_uw": 0.9339999999999999,
+              "sbp_noise_ratio": 1.1802260821231865,
+              "r2": 0.45129986131818284
+            },
+            "crossings": {
+              "label": "crossings, 5 µA, 6 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 5.0,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 9.186800000000002,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.4466973914805615
+            },
+            "both": {
+              "label": "both, 0.25 µA, 8 b, 30 kS/s",
+              "feature": "both",
+              "i_total_ua": 0.25,
+              "bits": 8,
+              "fs_hz": 30000.0,
+              "total_uw": 1.1072,
+              "sbp_noise_ratio": 1.2686076830326003,
+              "r2": 0.43938586631168747
+            }
+          },
           "headline": {
             "r2": 0.4320675255060058,
             "sd": 0.003329144959769374,
             "meets_target": false,
-            "sbp_noise_ratio": 1.336242546318035
+            "sbp_noise_ratio": 1.336242546318035,
+            "wiener": {
+              "r2": 0.45866908368786063,
+              "conventional_r2": 0.47811087588351364,
+              "share": 0.9593362268538108,
+              "meets_target": true,
+              "difference": -0.019441792195653007,
+              "low": -0.04030037490851096,
+              "high": 0.0018703470634302694
+            }
           }
         },
         "nomad_session1": {
@@ -237,7 +500,21 @@
             "sbp_noise_ratio": 1.0,
             "r2": 0.323043478574929
           },
-          "saving": 4.816629037007951
+          "saving": 4.816629037007951,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 2 µA, 8 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 2.0,
+              "bits": 8,
+              "fs_hz": 30000.0,
+              "total_uw": 4.0748,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.323043478574929
+            },
+            "both": null
+          }
         },
         "nomad_session2": {
           "baseline_uw": 19.6268,
@@ -253,13 +530,28 @@
             "sbp_noise_ratio": 1.0,
             "r2": 0.5455235413426253
           },
-          "saving": 5.182951304531531
+          "saving": 5.182951304531531,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 2 µA, 6 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 2.0,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 3.7868,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.5455235413426253
+            },
+            "both": null
+          }
         }
-      },
-      "nef_below_ua": 10.0
+      }
     },
     {
       "nef": 4.0,
+      "nef_below_ua": 10.0,
+      "corner_scaling": "fixed",
       "flicker_corner_hz": 1000.0,
       "headline_amplifier": {
         "amplifier_uv": 7.5343812056342765
@@ -280,11 +572,52 @@
             "r2": 0.4452054254880336
           },
           "saving": 19.41709537000396,
+          "cheapest_by_feature": {
+            "sbp": {
+              "label": "sbp, 0.5 µA, 10 b, 2 kS/s",
+              "feature": "sbp",
+              "i_total_ua": 0.5,
+              "bits": 10,
+              "fs_hz": 2000.0,
+              "total_uw": 1.0108,
+              "sbp_noise_ratio": 1.2606582165393692,
+              "r2": 0.4452054254880336
+            },
+            "crossings": {
+              "label": "crossings, 5 µA, 6 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 5.0,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 9.186800000000002,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.4428667157750368
+            },
+            "both": {
+              "label": "both, 0.5 µA, 6 b, 30 kS/s",
+              "feature": "both",
+              "i_total_ua": 0.5,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 1.2691999999999999,
+              "sbp_noise_ratio": 1.2716125992901235,
+              "r2": 0.4468318837146012
+            }
+          },
           "headline": {
             "r2": 0.4029156927407469,
             "sd": 0.0033287127787449762,
             "meets_target": false,
-            "sbp_noise_ratio": 1.5546021464979618
+            "sbp_noise_ratio": 1.5546021464979618,
+            "wiener": {
+              "r2": 0.41525637608293653,
+              "conventional_r2": 0.47811087588351364,
+              "share": 0.8685357247219557,
+              "meets_target": false,
+              "difference": -0.06285449980057711,
+              "low": -0.08223791022834749,
+              "high": -0.04320757172752792
+            }
           }
         },
         "nomad_session1": {
@@ -301,7 +634,21 @@
             "sbp_noise_ratio": 1.0,
             "r2": 0.3262956310040108
           },
-          "saving": 2.136413114468585
+          "saving": 2.136413114468585,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 5 µA, 6 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 5.0,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 9.186800000000002,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.3262956310040108
+            },
+            "both": null
+          }
         },
         "nomad_session2": {
           "baseline_uw": 19.6268,
@@ -317,13 +664,28 @@
             "sbp_noise_ratio": 1.0,
             "r2": 0.550568821775737
           },
-          "saving": 4.816629037007951
+          "saving": 4.816629037007951,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 2 µA, 8 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 2.0,
+              "bits": 8,
+              "fs_hz": 30000.0,
+              "total_uw": 4.0748,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.550568821775737
+            },
+            "both": null
+          }
         }
-      },
-      "nef_below_ua": 10.0
+      }
     },
     {
       "nef": 4.0,
+      "nef_below_ua": 10.0,
+      "corner_scaling": "fixed",
       "flicker_corner_hz": 3000.0,
       "headline_amplifier": {
         "amplifier_uv": 11.284955209966023
@@ -344,11 +706,52 @@
             "r2": 0.43880159217124975
           },
           "saving": 10.27150931546996,
+          "cheapest_by_feature": {
+            "sbp": {
+              "label": "sbp, 1 µA, 10 b, 2 kS/s",
+              "feature": "sbp",
+              "i_total_ua": 1.0,
+              "bits": 10,
+              "fs_hz": 2000.0,
+              "total_uw": 1.9108,
+              "sbp_noise_ratio": 1.2838037321944018,
+              "r2": 0.43880159217124975
+            },
+            "crossings": {
+              "label": "crossings, 10 µA, 6 b, 15 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 10.0,
+              "bits": 6,
+              "fs_hz": 15000.0,
+              "total_uw": 18.093799999999998,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.4398975541356294
+            },
+            "both": {
+              "label": "both, 1 µA, 6 b, 30 kS/s",
+              "feature": "both",
+              "i_total_ua": 1.0,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 2.1692,
+              "sbp_noise_ratio": 1.303797015535757,
+              "r2": 0.4476253316980299
+            }
+          },
           "headline": {
             "r2": 0.32521422888110724,
             "sd": 0.002449923891110493,
             "meets_target": false,
-            "sbp_noise_ratio": 2.178486718440611
+            "sbp_noise_ratio": 2.178486718440611,
+            "wiener": {
+              "r2": 0.33430156990405047,
+              "conventional_r2": 0.47811087588351364,
+              "share": 0.6992134811538973,
+              "meets_target": false,
+              "difference": -0.14380930597946318,
+              "low": -0.16483552763924084,
+              "high": -0.12355265559547464
+            }
           }
         },
         "nomad_session1": {
@@ -365,7 +768,21 @@
             "sbp_noise_ratio": 1.0,
             "r2": 0.3283181411822297
           },
-          "saving": 2.071473804196394
+          "saving": 2.071473804196394,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 5 µA, 8 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 5.0,
+              "bits": 8,
+              "fs_hz": 30000.0,
+              "total_uw": 9.474800000000002,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.3283181411822297
+            },
+            "both": null
+          }
         },
         "nomad_session2": {
           "baseline_uw": 19.6268,
@@ -381,13 +798,28 @@
             "sbp_noise_ratio": 1.0,
             "r2": 0.5555338698342487
           },
-          "saving": 2.136413114468585
+          "saving": 2.136413114468585,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 5 µA, 6 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 5.0,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 9.186800000000002,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.5555338698342487
+            },
+            "both": null
+          }
         }
-      },
-      "nef_below_ua": 10.0
+      }
     },
     {
       "nef": 6.0,
+      "nef_below_ua": 10.0,
+      "corner_scaling": "fixed",
       "flicker_corner_hz": 0.0,
       "headline_amplifier": {
         "amplifier_uv": 6.864657678438121
@@ -408,11 +840,52 @@
             "r2": 0.4395874947798539
           },
           "saving": 21.01370449678801,
+          "cheapest_by_feature": {
+            "sbp": {
+              "label": "sbp, 0.5 µA, 8 b, 2 kS/s",
+              "feature": "sbp",
+              "i_total_ua": 0.5,
+              "bits": 8,
+              "fs_hz": 2000.0,
+              "total_uw": 0.9339999999999999,
+              "sbp_noise_ratio": 1.270972610273118,
+              "r2": 0.4395874947798539
+            },
+            "crossings": {
+              "label": "crossings, 10 µA, 6 b, 15 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 10.0,
+              "bits": 6,
+              "fs_hz": 15000.0,
+              "total_uw": 18.093799999999998,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.4398975541356294
+            },
+            "both": {
+              "label": "both, 0.5 µA, 8 b, 30 kS/s",
+              "feature": "both",
+              "i_total_ua": 0.5,
+              "bits": 8,
+              "fs_hz": 30000.0,
+              "total_uw": 1.5572,
+              "sbp_noise_ratio": 1.1986845534976167,
+              "r2": 0.44298018501838365
+            }
+          },
           "headline": {
             "r2": 0.40794999694398576,
             "sd": 0.003351612716663004,
             "meets_target": false,
-            "sbp_noise_ratio": 1.5169264853158424
+            "sbp_noise_ratio": 1.5169264853158424,
+            "wiener": {
+              "r2": 0.4319002488220648,
+              "conventional_r2": 0.47811087588351364,
+              "share": 0.9033474673085924,
+              "meets_target": false,
+              "difference": -0.04621062706144885,
+              "low": -0.06677803473569784,
+              "high": -0.026269762303308988
+            }
           }
         },
         "nomad_session1": {
@@ -429,7 +902,21 @@
             "sbp_noise_ratio": 1.0,
             "r2": 0.32759398810377294
           },
-          "saving": 2.071473804196394
+          "saving": 2.071473804196394,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 5 µA, 8 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 5.0,
+              "bits": 8,
+              "fs_hz": 30000.0,
+              "total_uw": 9.474800000000002,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.32759398810377294
+            },
+            "both": null
+          }
         },
         "nomad_session2": {
           "baseline_uw": 19.6268,
@@ -445,13 +932,28 @@
             "sbp_noise_ratio": 1.0,
             "r2": 0.5520895334977937
           },
-          "saving": 2.136413114468585
+          "saving": 2.136413114468585,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 5 µA, 6 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 5.0,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 9.186800000000002,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.5520895334977937
+            },
+            "both": null
+          }
         }
-      },
-      "nef_below_ua": 10.0
+      }
     },
     {
       "nef": 6.0,
+      "nef_below_ua": 10.0,
+      "corner_scaling": "fixed",
       "flicker_corner_hz": 100.0,
       "headline_amplifier": {
         "amplifier_uv": 7.420522074644811
@@ -472,11 +974,52 @@
             "r2": 0.4431758360251726
           },
           "saving": 19.41709537000396,
+          "cheapest_by_feature": {
+            "sbp": {
+              "label": "sbp, 0.5 µA, 10 b, 2 kS/s",
+              "feature": "sbp",
+              "i_total_ua": 0.5,
+              "bits": 10,
+              "fs_hz": 2000.0,
+              "total_uw": 1.0108,
+              "sbp_noise_ratio": 1.277270663242297,
+              "r2": 0.4431758360251726
+            },
+            "crossings": {
+              "label": "crossings, 10 µA, 6 b, 15 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 10.0,
+              "bits": 6,
+              "fs_hz": 15000.0,
+              "total_uw": 18.093799999999998,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.4398975541356294
+            },
+            "both": {
+              "label": "both, 0.5 µA, 8 b, 30 kS/s",
+              "feature": "both",
+              "i_total_ua": 0.5,
+              "bits": 8,
+              "fs_hz": 30000.0,
+              "total_uw": 1.5572,
+              "sbp_noise_ratio": 1.2332899745895647,
+              "r2": 0.439829831306432
+            }
+          },
           "headline": {
             "r2": 0.39858472022932584,
             "sd": 0.003303711376871112,
             "meets_target": false,
-            "sbp_noise_ratio": 1.58711349965939
+            "sbp_noise_ratio": 1.58711349965939,
+            "wiener": {
+              "r2": 0.4111199689365618,
+              "conventional_r2": 0.47811087588351364,
+              "share": 0.8598841600849225,
+              "meets_target": false,
+              "difference": -0.06699090694695187,
+              "low": -0.08643678960795739,
+              "high": -0.04715733518433203
+            }
           }
         },
         "nomad_session1": {
@@ -493,7 +1036,21 @@
             "sbp_noise_ratio": 1.0,
             "r2": 0.3278436485343332
           },
-          "saving": 2.071473804196394
+          "saving": 2.071473804196394,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 5 µA, 8 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 5.0,
+              "bits": 8,
+              "fs_hz": 30000.0,
+              "total_uw": 9.474800000000002,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.3278436485343332
+            },
+            "both": null
+          }
         },
         "nomad_session2": {
           "baseline_uw": 19.6268,
@@ -509,13 +1066,28 @@
             "sbp_noise_ratio": 1.0,
             "r2": 0.5513760355473792
           },
-          "saving": 2.136413114468585
+          "saving": 2.136413114468585,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 5 µA, 6 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 5.0,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 9.186800000000002,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.5513760355473792
+            },
+            "both": null
+          }
         }
-      },
-      "nef_below_ua": 10.0
+      }
     },
     {
       "nef": 6.0,
+      "nef_below_ua": 10.0,
+      "corner_scaling": "fixed",
       "flicker_corner_hz": 300.0,
       "headline_amplifier": {
         "amplifier_uv": 8.422908850070378
@@ -536,11 +1108,52 @@
             "r2": 0.45175601497489765
           },
           "saving": 10.701635768811341,
+          "cheapest_by_feature": {
+            "sbp": {
+              "label": "sbp, 1 µA, 8 b, 2 kS/s",
+              "feature": "sbp",
+              "i_total_ua": 1.0,
+              "bits": 8,
+              "fs_hz": 2000.0,
+              "total_uw": 1.8339999999999999,
+              "sbp_noise_ratio": 1.2001083682614453,
+              "r2": 0.45175601497489765
+            },
+            "crossings": {
+              "label": "crossings, 10 µA, 6 b, 15 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 10.0,
+              "bits": 6,
+              "fs_hz": 15000.0,
+              "total_uw": 18.093799999999998,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.4398975541356294
+            },
+            "both": {
+              "label": "both, 1 µA, 6 b, 30 kS/s",
+              "feature": "both",
+              "i_total_ua": 1.0,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 2.1692,
+              "sbp_noise_ratio": 1.1808978940434958,
+              "r2": 0.4559610039142042
+            }
+          },
           "headline": {
             "r2": 0.3801217987440489,
             "sd": 0.003153419401588354,
             "meets_target": false,
-            "sbp_noise_ratio": 1.7274875283464863
+            "sbp_noise_ratio": 1.7274875283464863,
+            "wiener": {
+              "r2": 0.3934089760803722,
+              "conventional_r2": 0.47811087588351364,
+              "share": 0.8228404663528756,
+              "meets_target": false,
+              "difference": -0.08470189980314147,
+              "low": -0.10528480959753275,
+              "high": -0.06412525546153254
+            }
           }
         },
         "nomad_session1": {
@@ -557,7 +1170,21 @@
             "sbp_noise_ratio": 1.0,
             "r2": 0.3244869334362795
           },
-          "saving": 2.071473804196394
+          "saving": 2.071473804196394,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 5 µA, 8 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 5.0,
+              "bits": 8,
+              "fs_hz": 30000.0,
+              "total_uw": 9.474800000000002,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.3244869334362795
+            },
+            "both": null
+          }
         },
         "nomad_session2": {
           "baseline_uw": 19.6268,
@@ -573,13 +1200,28 @@
             "sbp_noise_ratio": 1.0,
             "r2": 0.5497339268728104
           },
-          "saving": 2.136413114468585
+          "saving": 2.136413114468585,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 5 µA, 6 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 5.0,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 9.186800000000002,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.5497339268728104
+            },
+            "both": null
+          }
         }
-      },
-      "nef_below_ua": 10.0
+      }
     },
     {
       "nef": 6.0,
+      "nef_below_ua": 10.0,
+      "corner_scaling": "fixed",
       "flicker_corner_hz": 1000.0,
       "headline_amplifier": {
         "amplifier_uv": 11.248544493562457
@@ -600,11 +1242,52 @@
             "r2": 0.43990102909636314
           },
           "saving": 9.047943942467269,
+          "cheapest_by_feature": {
+            "sbp": {
+              "label": "sbp, 2 µA, 8 b, 2 kS/s",
+              "feature": "sbp",
+              "i_total_ua": 2.0,
+              "bits": 8,
+              "fs_hz": 2000.0,
+              "total_uw": 3.634,
+              "sbp_noise_ratio": 1.173327207195427,
+              "r2": 0.4531192908323179
+            },
+            "crossings": {
+              "label": "crossings, 10 µA, 6 b, 15 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 10.0,
+              "bits": 6,
+              "fs_hz": 15000.0,
+              "total_uw": 18.093799999999998,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.4398975541356294
+            },
+            "both": {
+              "label": "both, 1 µA, 6 b, 30 kS/s",
+              "feature": "both",
+              "i_total_ua": 1.0,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 2.1692,
+              "sbp_noise_ratio": 1.302016826434408,
+              "r2": 0.43990102909636314
+            }
+          },
           "headline": {
             "r2": 0.3207009886823256,
             "sd": 0.0023813578557378497,
             "meets_target": false,
-            "sbp_noise_ratio": 2.218796628751322
+            "sbp_noise_ratio": 2.218796628751322,
+            "wiener": {
+              "r2": 0.32994037462482984,
+              "conventional_r2": 0.47811087588351364,
+              "share": 0.6900917575136193,
+              "meets_target": false,
+              "difference": -0.1481705012586838,
+              "low": -0.16924409339215765,
+              "high": -0.12803988471613012
+            }
           }
         },
         "nomad_session1": {
@@ -621,7 +1304,21 @@
             "sbp_noise_ratio": 1.0,
             "r2": 0.3202432524291668
           },
-          "saving": 2.071473804196394
+          "saving": 2.071473804196394,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 5 µA, 8 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 5.0,
+              "bits": 8,
+              "fs_hz": 30000.0,
+              "total_uw": 9.474800000000002,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.3202432524291668
+            },
+            "both": null
+          }
         },
         "nomad_session2": {
           "baseline_uw": 19.6268,
@@ -637,13 +1334,28 @@
             "sbp_noise_ratio": 1.0,
             "r2": 0.5437859029816056
           },
-          "saving": 2.136413114468585
+          "saving": 2.136413114468585,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 5 µA, 6 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 5.0,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 9.186800000000002,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.5437859029816056
+            },
+            "both": null
+          }
         }
-      },
-      "nef_below_ua": 10.0
+      }
     },
     {
       "nef": 6.0,
+      "nef_below_ua": 10.0,
+      "corner_scaling": "fixed",
       "flicker_corner_hz": 3000.0,
       "headline_amplifier": {
         "amplifier_uv": 16.892075348715554
@@ -664,11 +1376,52 @@
             "r2": 0.43903087995611884
           },
           "saving": 4.9447747656958585,
+          "cheapest_by_feature": {
+            "sbp": {
+              "label": "sbp, 5 µA, 8 b, 2 kS/s",
+              "feature": "sbp",
+              "i_total_ua": 5.0,
+              "bits": 8,
+              "fs_hz": 2000.0,
+              "total_uw": 9.034,
+              "sbp_noise_ratio": 1.1537037237234786,
+              "r2": 0.4551872524561708
+            },
+            "crossings": {
+              "label": "crossings, 10 µA, 6 b, 15 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 10.0,
+              "bits": 6,
+              "fs_hz": 15000.0,
+              "total_uw": 18.093799999999998,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.4398975541356294
+            },
+            "both": {
+              "label": "both, 2 µA, 6 b, 30 kS/s",
+              "feature": "both",
+              "i_total_ua": 2.0,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 3.9692,
+              "sbp_noise_ratio": 1.3382243443200115,
+              "r2": 0.43903087995611884
+            }
+          },
           "headline": {
             "r2": 0.20044400726521303,
             "sd": 0.000490388868015594,
             "meets_target": false,
-            "sbp_noise_ratio": 3.622536915622282
+            "sbp_noise_ratio": 3.622536915622282,
+            "wiener": {
+              "r2": 0.2096919945121254,
+              "conventional_r2": 0.47811087588351364,
+              "share": 0.4385844478535027,
+              "meets_target": false,
+              "difference": -0.26841888137138825,
+              "low": -0.29050516308380947,
+              "high": -0.24591204258472008
+            }
           }
         },
         "nomad_session1": {
@@ -685,7 +1438,21 @@
             "sbp_noise_ratio": 1.0,
             "r2": 0.3288443518343764
           },
-          "saving": 1.084725154472803
+          "saving": 1.084725154472803,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 10 µA, 6 b, 15 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 10.0,
+              "bits": 6,
+              "fs_hz": 15000.0,
+              "total_uw": 18.093799999999998,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.3288443518343764
+            },
+            "both": null
+          }
         },
         "nomad_session2": {
           "baseline_uw": 19.6268,
@@ -701,13 +1468,28 @@
             "sbp_noise_ratio": 1.0,
             "r2": 0.5500168871880561
           },
-          "saving": 1.086586797174303
+          "saving": 1.086586797174303,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 10 µA, 6 b, 10 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 10.0,
+              "bits": 6,
+              "fs_hz": 10000.0,
+              "total_uw": 18.0628,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.5500168871880561
+            },
+            "both": null
+          }
         }
-      },
-      "nef_below_ua": 10.0
+      }
     },
     {
       "nef": 10.0,
+      "nef_below_ua": 10.0,
+      "corner_scaling": "fixed",
       "flicker_corner_hz": 0.0,
       "headline_amplifier": {
         "amplifier_uv": 11.366531000871657
@@ -728,11 +1510,52 @@
             "r2": 0.45025772766543054
           },
           "saving": 5.400880572372042,
+          "cheapest_by_feature": {
+            "sbp": {
+              "label": "sbp, 2 µA, 8 b, 2 kS/s",
+              "feature": "sbp",
+              "i_total_ua": 2.0,
+              "bits": 8,
+              "fs_hz": 2000.0,
+              "total_uw": 3.634,
+              "sbp_noise_ratio": 1.1958100166373828,
+              "r2": 0.45025772766543054
+            },
+            "crossings": {
+              "label": "crossings, 10 µA, 6 b, 15 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 10.0,
+              "bits": 6,
+              "fs_hz": 15000.0,
+              "total_uw": 18.093799999999998,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.4398975541356294
+            },
+            "both": {
+              "label": "both, 2 µA, 6 b, 30 kS/s",
+              "feature": "both",
+              "i_total_ua": 2.0,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 3.9692,
+              "sbp_noise_ratio": 1.168116594775762,
+              "r2": 0.4520874221168989
+            }
+          },
           "headline": {
             "r2": 0.30180465516473487,
             "sd": 0.002083600248139081,
             "meets_target": false,
-            "sbp_noise_ratio": 2.3945796846412977
+            "sbp_noise_ratio": 2.3945796846412977,
+            "wiener": {
+              "r2": 0.3115115486325003,
+              "conventional_r2": 0.47811087588351364,
+              "share": 0.6515466690793217,
+              "meets_target": false,
+              "difference": -0.16659932725101334,
+              "low": -0.1878711887637955,
+              "high": -0.14619291609259247
+            }
           }
         },
         "nomad_session1": {
@@ -749,7 +1572,21 @@
             "sbp_noise_ratio": 1.0,
             "r2": 0.3288443518343764
           },
-          "saving": 1.084725154472803
+          "saving": 1.084725154472803,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 10 µA, 6 b, 15 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 10.0,
+              "bits": 6,
+              "fs_hz": 15000.0,
+              "total_uw": 18.093799999999998,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.3288443518343764
+            },
+            "both": null
+          }
         },
         "nomad_session2": {
           "baseline_uw": 19.6268,
@@ -765,13 +1602,28 @@
             "sbp_noise_ratio": 1.0,
             "r2": 0.5500168871880561
           },
-          "saving": 1.086586797174303
+          "saving": 1.086586797174303,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 10 µA, 6 b, 10 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 10.0,
+              "bits": 6,
+              "fs_hz": 10000.0,
+              "total_uw": 18.0628,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.5500168871880561
+            },
+            "both": null
+          }
         }
-      },
-      "nef_below_ua": 10.0
+      }
     },
     {
       "nef": 10.0,
+      "nef_below_ua": 10.0,
+      "corner_scaling": "fixed",
       "flicker_corner_hz": 100.0,
       "headline_amplifier": {
         "amplifier_uv": 12.298589862246516
@@ -792,11 +1644,52 @@
             "r2": 0.4471107487149686
           },
           "saving": 5.400880572372042,
+          "cheapest_by_feature": {
+            "sbp": {
+              "label": "sbp, 2 µA, 8 b, 2 kS/s",
+              "feature": "sbp",
+              "i_total_ua": 2.0,
+              "bits": 8,
+              "fs_hz": 2000.0,
+              "total_uw": 3.634,
+              "sbp_noise_ratio": 1.2202084625013938,
+              "r2": 0.4471107487149686
+            },
+            "crossings": {
+              "label": "crossings, 10 µA, 6 b, 15 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 10.0,
+              "bits": 6,
+              "fs_hz": 15000.0,
+              "total_uw": 18.093799999999998,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.4398975541356294
+            },
+            "both": {
+              "label": "both, 2 µA, 6 b, 30 kS/s",
+              "feature": "both",
+              "i_total_ua": 2.0,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 3.9692,
+              "sbp_noise_ratio": 1.192148124619158,
+              "r2": 0.44834039591859903
+            }
+          },
           "headline": {
             "r2": 0.28230262809066475,
             "sd": 0.001764074027977578,
             "meets_target": false,
-            "sbp_noise_ratio": 2.589543613373375
+            "sbp_noise_ratio": 2.589543613373375,
+            "wiener": {
+              "r2": 0.29223019831239483,
+              "conventional_r2": 0.47811087588351364,
+              "share": 0.6112184705532476,
+              "meets_target": false,
+              "difference": -0.1858806775711188,
+              "low": -0.20732897118916582,
+              "high": -0.16477401375958617
+            }
           }
         },
         "nomad_session1": {
@@ -813,7 +1706,21 @@
             "sbp_noise_ratio": 1.0,
             "r2": 0.3288443518343764
           },
-          "saving": 1.084725154472803
+          "saving": 1.084725154472803,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 10 µA, 6 b, 15 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 10.0,
+              "bits": 6,
+              "fs_hz": 15000.0,
+              "total_uw": 18.093799999999998,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.3288443518343764
+            },
+            "both": null
+          }
         },
         "nomad_session2": {
           "baseline_uw": 19.6268,
@@ -829,13 +1736,28 @@
             "sbp_noise_ratio": 1.0,
             "r2": 0.5500168871880561
           },
-          "saving": 1.086586797174303
+          "saving": 1.086586797174303,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 10 µA, 6 b, 10 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 10.0,
+              "bits": 6,
+              "fs_hz": 10000.0,
+              "total_uw": 18.0628,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.5500168871880561
+            },
+            "both": null
+          }
         }
-      },
-      "nef_below_ua": 10.0
+      }
     },
     {
       "nef": 10.0,
+      "nef_below_ua": 10.0,
+      "corner_scaling": "fixed",
       "flicker_corner_hz": 300.0,
       "headline_amplifier": {
         "amplifier_uv": 13.977477734258974
@@ -856,11 +1778,52 @@
             "r2": 0.4407097095551757
           },
           "saving": 5.400880572372042,
+          "cheapest_by_feature": {
+            "sbp": {
+              "label": "sbp, 2 µA, 8 b, 2 kS/s",
+              "feature": "sbp",
+              "i_total_ua": 2.0,
+              "bits": 8,
+              "fs_hz": 2000.0,
+              "total_uw": 3.634,
+              "sbp_noise_ratio": 1.269005354229416,
+              "r2": 0.4407097095551757
+            },
+            "crossings": {
+              "label": "crossings, 10 µA, 6 b, 15 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 10.0,
+              "bits": 6,
+              "fs_hz": 15000.0,
+              "total_uw": 18.093799999999998,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.4398975541356294
+            },
+            "both": {
+              "label": "both, 2 µA, 6 b, 30 kS/s",
+              "feature": "both",
+              "i_total_ua": 2.0,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 3.9692,
+              "sbp_noise_ratio": 1.2402111843059505,
+              "r2": 0.44117816861183606
+            }
+          },
           "headline": {
             "r2": 0.24752396783719285,
             "sd": 0.0011898439863280972,
             "meets_target": false,
-            "sbp_noise_ratio": 2.9794714708375305
+            "sbp_noise_ratio": 2.9794714708375305,
+            "wiener": {
+              "r2": 0.25734098159810836,
+              "conventional_r2": 0.47811087588351364,
+              "share": 0.5382454041074912,
+              "meets_target": false,
+              "difference": -0.22076989428540528,
+              "low": -0.24257837441595517,
+              "high": -0.19880680688881575
+            }
           }
         },
         "nomad_session1": {
@@ -877,7 +1840,21 @@
             "sbp_noise_ratio": 1.0,
             "r2": 0.3288443518343764
           },
-          "saving": 1.084725154472803
+          "saving": 1.084725154472803,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 10 µA, 6 b, 15 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 10.0,
+              "bits": 6,
+              "fs_hz": 15000.0,
+              "total_uw": 18.093799999999998,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.3288443518343764
+            },
+            "both": null
+          }
         },
         "nomad_session2": {
           "baseline_uw": 19.6268,
@@ -893,13 +1870,28 @@
             "sbp_noise_ratio": 1.0,
             "r2": 0.5500168871880561
           },
-          "saving": 1.086586797174303
+          "saving": 1.086586797174303,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 10 µA, 6 b, 10 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 10.0,
+              "bits": 6,
+              "fs_hz": 10000.0,
+              "total_uw": 18.0628,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.5500168871880561
+            },
+            "both": null
+          }
         }
-      },
-      "nef_below_ua": 10.0
+      }
     },
     {
       "nef": 10.0,
+      "nef_below_ua": 10.0,
+      "corner_scaling": "fixed",
       "flicker_corner_hz": 1000.0,
       "headline_amplifier": {
         "amplifier_uv": 18.702162523450053
@@ -920,11 +1912,52 @@
             "r2": 0.45060627009279214
           },
           "saving": 2.1725481514279386,
+          "cheapest_by_feature": {
+            "sbp": {
+              "label": "sbp, 5 µA, 8 b, 2 kS/s",
+              "feature": "sbp",
+              "i_total_ua": 5.0,
+              "bits": 8,
+              "fs_hz": 2000.0,
+              "total_uw": 9.034,
+              "sbp_noise_ratio": 1.1900434091080145,
+              "r2": 0.45060627009279214
+            },
+            "crossings": {
+              "label": "crossings, 10 µA, 6 b, 15 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 10.0,
+              "bits": 6,
+              "fs_hz": 15000.0,
+              "total_uw": 18.093799999999998,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.4398975541356294
+            },
+            "both": {
+              "label": "both, 5 µA, 6 b, 30 kS/s",
+              "feature": "both",
+              "i_total_ua": 5.0,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 9.369200000000001,
+              "sbp_noise_ratio": 1.1803994702788672,
+              "r2": 0.4632077758246957
+            }
+          },
           "headline": {
             "r2": 0.15913792785403058,
             "sd": 0.0002362751460721983,
             "meets_target": false,
-            "sbp_noise_ratio": 4.344218971962076
+            "sbp_noise_ratio": 4.344218971962076,
+            "wiener": {
+              "r2": 0.16829017972542792,
+              "conventional_r2": 0.47811087588351364,
+              "share": 0.35198985886786216,
+              "meets_target": false,
+              "difference": -0.3098206961580857,
+              "low": -0.33180048797668027,
+              "high": -0.28793911784952647
+            }
           }
         },
         "nomad_session1": {
@@ -941,7 +1974,21 @@
             "sbp_noise_ratio": 1.0,
             "r2": 0.3288443518343764
           },
-          "saving": 1.084725154472803
+          "saving": 1.084725154472803,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 10 µA, 6 b, 15 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 10.0,
+              "bits": 6,
+              "fs_hz": 15000.0,
+              "total_uw": 18.093799999999998,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.3288443518343764
+            },
+            "both": null
+          }
         },
         "nomad_session2": {
           "baseline_uw": 19.6268,
@@ -957,13 +2004,28 @@
             "sbp_noise_ratio": 1.0,
             "r2": 0.5500168871880561
           },
-          "saving": 1.086586797174303
+          "saving": 1.086586797174303,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 10 µA, 6 b, 10 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 10.0,
+              "bits": 6,
+              "fs_hz": 10000.0,
+              "total_uw": 18.0628,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.5500168871880561
+            },
+            "both": null
+          }
         }
-      },
-      "nef_below_ua": 10.0
+      }
     },
     {
       "nef": 10.0,
+      "nef_below_ua": 10.0,
+      "corner_scaling": "fixed",
       "flicker_corner_hz": 3000.0,
       "headline_amplifier": {
         "amplifier_uv": 28.123239414638316
@@ -984,11 +2046,52 @@
             "r2": 0.44350098869944876
           },
           "saving": 2.0948213294624938,
+          "cheapest_by_feature": {
+            "sbp": {
+              "label": "sbp, 10 µA, 8 b, 2 kS/s",
+              "feature": "sbp",
+              "i_total_ua": 10.0,
+              "bits": 8,
+              "fs_hz": 2000.0,
+              "total_uw": 18.033999999999995,
+              "sbp_noise_ratio": 1.0289842444615618,
+              "r2": 0.4695315703513044
+            },
+            "crossings": {
+              "label": "crossings, 10 µA, 6 b, 15 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 10.0,
+              "bits": 6,
+              "fs_hz": 15000.0,
+              "total_uw": 18.093799999999998,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.4398975541356294
+            },
+            "both": {
+              "label": "both, 5 µA, 6 b, 30 kS/s",
+              "feature": "both",
+              "i_total_ua": 5.0,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 9.369200000000001,
+              "sbp_noise_ratio": 1.3726516874501082,
+              "r2": 0.44350098869944876
+            }
+          },
           "headline": {
             "r2": 0.04382144192430896,
             "sd": 0.001079170726443093,
             "meets_target": false,
-            "sbp_noise_ratio": 8.24349754660363
+            "sbp_noise_ratio": 8.24349754660363,
+            "wiener": {
+              "r2": 0.0596918480114379,
+              "conventional_r2": 0.47811087588351364,
+              "share": 0.12484938331748209,
+              "meets_target": false,
+              "difference": -0.41841902787207574,
+              "low": -0.4389892560807174,
+              "high": -0.39886393595758624
+            }
           }
         },
         "nomad_session1": {
@@ -1005,7 +2108,21 @@
             "sbp_noise_ratio": 1.0,
             "r2": 0.3288443518343764
           },
-          "saving": 1.084725154472803
+          "saving": 1.084725154472803,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 10 µA, 6 b, 15 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 10.0,
+              "bits": 6,
+              "fs_hz": 15000.0,
+              "total_uw": 18.093799999999998,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.3288443518343764
+            },
+            "both": null
+          }
         },
         "nomad_session2": {
           "baseline_uw": 19.6268,
@@ -1021,14 +2138,28 @@
             "sbp_noise_ratio": 1.0,
             "r2": 0.5500168871880561
           },
-          "saving": 1.086586797174303
+          "saving": 1.086586797174303,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 10 µA, 6 b, 10 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 10.0,
+              "bits": 6,
+              "fs_hz": 10000.0,
+              "total_uw": 18.0628,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.5500168871880561
+            },
+            "both": null
+          }
         }
-      },
-      "nef_below_ua": 10.0
+      }
     },
     {
       "nef": 6.0,
       "nef_below_ua": 1.0,
+      "corner_scaling": "fixed",
       "flicker_corner_hz": 0.0,
       "headline_amplifier": {
         "amplifier_uv": 6.864657678438121
@@ -1049,11 +2180,52 @@
             "r2": 0.4395874947798539
           },
           "saving": 21.01370449678801,
+          "cheapest_by_feature": {
+            "sbp": {
+              "label": "sbp, 0.5 µA, 8 b, 2 kS/s",
+              "feature": "sbp",
+              "i_total_ua": 0.5,
+              "bits": 8,
+              "fs_hz": 2000.0,
+              "total_uw": 0.9339999999999999,
+              "sbp_noise_ratio": 1.270972610273118,
+              "r2": 0.4395874947798539
+            },
+            "crossings": {
+              "label": "crossings, 5 µA, 6 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 5.0,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 9.186800000000002,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.44844132971088185
+            },
+            "both": {
+              "label": "both, 0.5 µA, 8 b, 30 kS/s",
+              "feature": "both",
+              "i_total_ua": 0.5,
+              "bits": 8,
+              "fs_hz": 30000.0,
+              "total_uw": 1.5572,
+              "sbp_noise_ratio": 1.1986845534976167,
+              "r2": 0.44298018501838365
+            }
+          },
           "headline": {
             "r2": 0.40794999694398576,
             "sd": 0.003351612716663004,
             "meets_target": false,
-            "sbp_noise_ratio": 1.5169264853158424
+            "sbp_noise_ratio": 1.5169264853158424,
+            "wiener": {
+              "r2": 0.4319002488220648,
+              "conventional_r2": 0.47811087588351364,
+              "share": 0.9033474673085924,
+              "meets_target": false,
+              "difference": -0.04621062706144885,
+              "low": -0.06677803473569784,
+              "high": -0.026269762303308988
+            }
           }
         },
         "nomad_session1": {
@@ -1070,7 +2242,21 @@
             "sbp_noise_ratio": 1.0,
             "r2": 0.3241492529284204
           },
-          "saving": 4.816629037007951
+          "saving": 4.816629037007951,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 2 µA, 8 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 2.0,
+              "bits": 8,
+              "fs_hz": 30000.0,
+              "total_uw": 4.0748,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.3241492529284204
+            },
+            "both": null
+          }
         },
         "nomad_session2": {
           "baseline_uw": 19.6268,
@@ -1086,13 +2272,28 @@
             "sbp_noise_ratio": 1.0,
             "r2": 0.5429628745379583
           },
-          "saving": 5.727442511964514
+          "saving": 5.727442511964514,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 1 µA, 10 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 1.0,
+              "bits": 10,
+              "fs_hz": 30000.0,
+              "total_uw": 3.4268,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.5429628745379583
+            },
+            "both": null
+          }
         }
       }
     },
     {
       "nef": 6.0,
       "nef_below_ua": 1.0,
+      "corner_scaling": "fixed",
       "flicker_corner_hz": 100.0,
       "headline_amplifier": {
         "amplifier_uv": 7.420522074644811
@@ -1113,11 +2314,52 @@
             "r2": 0.4431758360251726
           },
           "saving": 19.41709537000396,
+          "cheapest_by_feature": {
+            "sbp": {
+              "label": "sbp, 0.5 µA, 10 b, 2 kS/s",
+              "feature": "sbp",
+              "i_total_ua": 0.5,
+              "bits": 10,
+              "fs_hz": 2000.0,
+              "total_uw": 1.0108,
+              "sbp_noise_ratio": 1.277270663242297,
+              "r2": 0.4431758360251726
+            },
+            "crossings": {
+              "label": "crossings, 5 µA, 6 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 5.0,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 9.186800000000002,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.4485736892128129
+            },
+            "both": {
+              "label": "both, 0.5 µA, 8 b, 30 kS/s",
+              "feature": "both",
+              "i_total_ua": 0.5,
+              "bits": 8,
+              "fs_hz": 30000.0,
+              "total_uw": 1.5572,
+              "sbp_noise_ratio": 1.2332899745895647,
+              "r2": 0.439829831306432
+            }
+          },
           "headline": {
             "r2": 0.39858472022932584,
             "sd": 0.003303711376871112,
             "meets_target": false,
-            "sbp_noise_ratio": 1.58711349965939
+            "sbp_noise_ratio": 1.58711349965939,
+            "wiener": {
+              "r2": 0.4111199689365618,
+              "conventional_r2": 0.47811087588351364,
+              "share": 0.8598841600849225,
+              "meets_target": false,
+              "difference": -0.06699090694695187,
+              "low": -0.08643678960795739,
+              "high": -0.04715733518433203
+            }
           }
         },
         "nomad_session1": {
@@ -1134,7 +2376,21 @@
             "sbp_noise_ratio": 1.0,
             "r2": 0.3234022564003319
           },
-          "saving": 4.816629037007951
+          "saving": 4.816629037007951,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 2 µA, 8 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 2.0,
+              "bits": 8,
+              "fs_hz": 30000.0,
+              "total_uw": 4.0748,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.3234022564003319
+            },
+            "both": null
+          }
         },
         "nomad_session2": {
           "baseline_uw": 19.6268,
@@ -1150,13 +2406,28 @@
             "sbp_noise_ratio": 1.0,
             "r2": 0.5485286940377814
           },
-          "saving": 5.182951304531531
+          "saving": 5.182951304531531,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 2 µA, 6 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 2.0,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 3.7868,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.5485286940377814
+            },
+            "both": null
+          }
         }
       }
     },
     {
       "nef": 6.0,
       "nef_below_ua": 1.0,
+      "corner_scaling": "fixed",
       "flicker_corner_hz": 300.0,
       "headline_amplifier": {
         "amplifier_uv": 8.422908850070378
@@ -1177,11 +2448,52 @@
             "r2": 0.4630201521069796
           },
           "saving": 10.701635768811341,
+          "cheapest_by_feature": {
+            "sbp": {
+              "label": "sbp, 1 µA, 8 b, 2 kS/s",
+              "feature": "sbp",
+              "i_total_ua": 1.0,
+              "bits": 8,
+              "fs_hz": 2000.0,
+              "total_uw": 1.8339999999999999,
+              "sbp_noise_ratio": 1.1019417771750197,
+              "r2": 0.4630201521069796
+            },
+            "crossings": {
+              "label": "crossings, 5 µA, 6 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 5.0,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 9.186800000000002,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.4466973914805615
+            },
+            "both": {
+              "label": "both, 1 µA, 6 b, 30 kS/s",
+              "feature": "both",
+              "i_total_ua": 1.0,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 2.1692,
+              "sbp_noise_ratio": 1.096164560008479,
+              "r2": 0.48072952592325474
+            }
+          },
           "headline": {
             "r2": 0.3801217987440489,
             "sd": 0.003153419401588354,
             "meets_target": false,
-            "sbp_noise_ratio": 1.7274875283464863
+            "sbp_noise_ratio": 1.7274875283464863,
+            "wiener": {
+              "r2": 0.3934089760803722,
+              "conventional_r2": 0.47811087588351364,
+              "share": 0.8228404663528756,
+              "meets_target": false,
+              "difference": -0.08470189980314147,
+              "low": -0.10528480959753275,
+              "high": -0.06412525546153254
+            }
           }
         },
         "nomad_session1": {
@@ -1198,7 +2510,21 @@
             "sbp_noise_ratio": 1.0,
             "r2": 0.323043478574929
           },
-          "saving": 4.816629037007951
+          "saving": 4.816629037007951,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 2 µA, 8 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 2.0,
+              "bits": 8,
+              "fs_hz": 30000.0,
+              "total_uw": 4.0748,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.323043478574929
+            },
+            "both": null
+          }
         },
         "nomad_session2": {
           "baseline_uw": 19.6268,
@@ -1214,13 +2540,28 @@
             "sbp_noise_ratio": 1.0,
             "r2": 0.5455235413426253
           },
-          "saving": 5.182951304531531
+          "saving": 5.182951304531531,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 2 µA, 6 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 2.0,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 3.7868,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.5455235413426253
+            },
+            "both": null
+          }
         }
       }
     },
     {
       "nef": 6.0,
       "nef_below_ua": 1.0,
+      "corner_scaling": "fixed",
       "flicker_corner_hz": 1000.0,
       "headline_amplifier": {
         "amplifier_uv": 11.248544493562457
@@ -1241,11 +2582,52 @@
             "r2": 0.45687797489358095
           },
           "saving": 10.701635768811341,
+          "cheapest_by_feature": {
+            "sbp": {
+              "label": "sbp, 1 µA, 8 b, 2 kS/s",
+              "feature": "sbp",
+              "i_total_ua": 1.0,
+              "bits": 8,
+              "fs_hz": 2000.0,
+              "total_uw": 1.8339999999999999,
+              "sbp_noise_ratio": 1.1565850647809575,
+              "r2": 0.45687797489358095
+            },
+            "crossings": {
+              "label": "crossings, 5 µA, 6 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 5.0,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 9.186800000000002,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.4428667157750368
+            },
+            "both": {
+              "label": "both, 1 µA, 6 b, 30 kS/s",
+              "feature": "both",
+              "i_total_ua": 1.0,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 2.1692,
+              "sbp_noise_ratio": 1.1499951966266622,
+              "r2": 0.46948713668812303
+            }
+          },
           "headline": {
             "r2": 0.3207009886823256,
             "sd": 0.0023813578557378497,
             "meets_target": false,
-            "sbp_noise_ratio": 2.218796628751322
+            "sbp_noise_ratio": 2.218796628751322,
+            "wiener": {
+              "r2": 0.32994037462482984,
+              "conventional_r2": 0.47811087588351364,
+              "share": 0.6900917575136193,
+              "meets_target": false,
+              "difference": -0.1481705012586838,
+              "low": -0.16924409339215765,
+              "high": -0.12803988471613012
+            }
           }
         },
         "nomad_session1": {
@@ -1262,7 +2644,21 @@
             "sbp_noise_ratio": 1.0,
             "r2": 0.3262956310040108
           },
-          "saving": 2.136413114468585
+          "saving": 2.136413114468585,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 5 µA, 6 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 5.0,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 9.186800000000002,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.3262956310040108
+            },
+            "both": null
+          }
         },
         "nomad_session2": {
           "baseline_uw": 19.6268,
@@ -1278,13 +2674,28 @@
             "sbp_noise_ratio": 1.0,
             "r2": 0.550568821775737
           },
-          "saving": 4.816629037007951
+          "saving": 4.816629037007951,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 2 µA, 8 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 2.0,
+              "bits": 8,
+              "fs_hz": 30000.0,
+              "total_uw": 4.0748,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.550568821775737
+            },
+            "both": null
+          }
         }
       }
     },
     {
       "nef": 6.0,
       "nef_below_ua": 1.0,
+      "corner_scaling": "fixed",
       "flicker_corner_hz": 3000.0,
       "headline_amplifier": {
         "amplifier_uv": 16.892075348715554
@@ -1305,11 +2716,52 @@
             "r2": 0.43880159217124975
           },
           "saving": 10.27150931546996,
+          "cheapest_by_feature": {
+            "sbp": {
+              "label": "sbp, 1 µA, 10 b, 2 kS/s",
+              "feature": "sbp",
+              "i_total_ua": 1.0,
+              "bits": 10,
+              "fs_hz": 2000.0,
+              "total_uw": 1.9108,
+              "sbp_noise_ratio": 1.2838037321944018,
+              "r2": 0.43880159217124975
+            },
+            "crossings": {
+              "label": "crossings, 10 µA, 6 b, 15 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 10.0,
+              "bits": 6,
+              "fs_hz": 15000.0,
+              "total_uw": 18.093799999999998,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.4398975541356294
+            },
+            "both": {
+              "label": "both, 1 µA, 6 b, 30 kS/s",
+              "feature": "both",
+              "i_total_ua": 1.0,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 2.1692,
+              "sbp_noise_ratio": 1.303797015535757,
+              "r2": 0.4476253316980299
+            }
+          },
           "headline": {
             "r2": 0.20044400726521303,
             "sd": 0.000490388868015594,
             "meets_target": false,
-            "sbp_noise_ratio": 3.622536915622282
+            "sbp_noise_ratio": 3.622536915622282,
+            "wiener": {
+              "r2": 0.2096919945121254,
+              "conventional_r2": 0.47811087588351364,
+              "share": 0.4385844478535027,
+              "meets_target": false,
+              "difference": -0.26841888137138825,
+              "low": -0.29050516308380947,
+              "high": -0.24591204258472008
+            }
           }
         },
         "nomad_session1": {
@@ -1326,7 +2778,21 @@
             "sbp_noise_ratio": 1.0,
             "r2": 0.3283181411822297
           },
-          "saving": 2.071473804196394
+          "saving": 2.071473804196394,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 5 µA, 8 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 5.0,
+              "bits": 8,
+              "fs_hz": 30000.0,
+              "total_uw": 9.474800000000002,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.3283181411822297
+            },
+            "both": null
+          }
         },
         "nomad_session2": {
           "baseline_uw": 19.6268,
@@ -1342,13 +2808,28 @@
             "sbp_noise_ratio": 1.0,
             "r2": 0.5555338698342487
           },
-          "saving": 2.136413114468585
+          "saving": 2.136413114468585,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 5 µA, 6 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 5.0,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 9.186800000000002,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.5555338698342487
+            },
+            "both": null
+          }
         }
       }
     },
     {
       "nef": 10.0,
       "nef_below_ua": 1.0,
+      "corner_scaling": "fixed",
       "flicker_corner_hz": 0.0,
       "headline_amplifier": {
         "amplifier_uv": 11.366531000871657
@@ -1369,11 +2850,52 @@
             "r2": 0.46553121285441385
           },
           "saving": 10.701635768811341,
+          "cheapest_by_feature": {
+            "sbp": {
+              "label": "sbp, 1 µA, 8 b, 2 kS/s",
+              "feature": "sbp",
+              "i_total_ua": 1.0,
+              "bits": 8,
+              "fs_hz": 2000.0,
+              "total_uw": 1.8339999999999999,
+              "sbp_noise_ratio": 1.0785232253439037,
+              "r2": 0.46553121285441385
+            },
+            "crossings": {
+              "label": "crossings, 5 µA, 6 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 5.0,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 9.186800000000002,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.44844132971088185
+            },
+            "both": {
+              "label": "both, 1 µA, 6 b, 30 kS/s",
+              "feature": "both",
+              "i_total_ua": 1.0,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 2.1692,
+              "sbp_noise_ratio": 1.073094287172115,
+              "r2": 0.4828408812082546
+            }
+          },
           "headline": {
             "r2": 0.30180465516473487,
             "sd": 0.002083600248139081,
             "meets_target": false,
-            "sbp_noise_ratio": 2.3945796846412977
+            "sbp_noise_ratio": 2.3945796846412977,
+            "wiener": {
+              "r2": 0.3115115486325003,
+              "conventional_r2": 0.47811087588351364,
+              "share": 0.6515466690793217,
+              "meets_target": false,
+              "difference": -0.16659932725101334,
+              "low": -0.1878711887637955,
+              "high": -0.14619291609259247
+            }
           }
         },
         "nomad_session1": {
@@ -1390,7 +2912,21 @@
             "sbp_noise_ratio": 1.0,
             "r2": 0.3241492529284204
           },
-          "saving": 4.816629037007951
+          "saving": 4.816629037007951,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 2 µA, 8 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 2.0,
+              "bits": 8,
+              "fs_hz": 30000.0,
+              "total_uw": 4.0748,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.3241492529284204
+            },
+            "both": null
+          }
         },
         "nomad_session2": {
           "baseline_uw": 19.6268,
@@ -1406,13 +2942,28 @@
             "sbp_noise_ratio": 1.0,
             "r2": 0.5429628745379583
           },
-          "saving": 5.727442511964514
+          "saving": 5.727442511964514,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 1 µA, 10 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 1.0,
+              "bits": 10,
+              "fs_hz": 30000.0,
+              "total_uw": 3.4268,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.5429628745379583
+            },
+            "both": null
+          }
         }
       }
     },
     {
       "nef": 10.0,
       "nef_below_ua": 1.0,
+      "corner_scaling": "fixed",
       "flicker_corner_hz": 100.0,
       "headline_amplifier": {
         "amplifier_uv": 12.298589862246516
@@ -1433,11 +2984,52 @@
             "r2": 0.4647034948619259
           },
           "saving": 10.701635768811341,
+          "cheapest_by_feature": {
+            "sbp": {
+              "label": "sbp, 1 µA, 8 b, 2 kS/s",
+              "feature": "sbp",
+              "i_total_ua": 1.0,
+              "bits": 8,
+              "fs_hz": 2000.0,
+              "total_uw": 1.8339999999999999,
+              "sbp_noise_ratio": 1.0863294092876088,
+              "r2": 0.4647034948619259
+            },
+            "crossings": {
+              "label": "crossings, 5 µA, 6 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 5.0,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 9.186800000000002,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.4485736892128129
+            },
+            "both": {
+              "label": "both, 1 µA, 6 b, 30 kS/s",
+              "feature": "both",
+              "i_total_ua": 1.0,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 2.1692,
+              "sbp_noise_ratio": 1.0807843781175694,
+              "r2": 0.48088959201061626
+            }
+          },
           "headline": {
             "r2": 0.28230262809066475,
             "sd": 0.001764074027977578,
             "meets_target": false,
-            "sbp_noise_ratio": 2.589543613373375
+            "sbp_noise_ratio": 2.589543613373375,
+            "wiener": {
+              "r2": 0.29223019831239483,
+              "conventional_r2": 0.47811087588351364,
+              "share": 0.6112184705532476,
+              "meets_target": false,
+              "difference": -0.1858806775711188,
+              "low": -0.20732897118916582,
+              "high": -0.16477401375958617
+            }
           }
         },
         "nomad_session1": {
@@ -1454,7 +3046,21 @@
             "sbp_noise_ratio": 1.0,
             "r2": 0.3234022564003319
           },
-          "saving": 4.816629037007951
+          "saving": 4.816629037007951,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 2 µA, 8 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 2.0,
+              "bits": 8,
+              "fs_hz": 30000.0,
+              "total_uw": 4.0748,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.3234022564003319
+            },
+            "both": null
+          }
         },
         "nomad_session2": {
           "baseline_uw": 19.6268,
@@ -1470,13 +3076,28 @@
             "sbp_noise_ratio": 1.0,
             "r2": 0.5485286940377814
           },
-          "saving": 5.182951304531531
+          "saving": 5.182951304531531,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 2 µA, 6 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 2.0,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 3.7868,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.5485286940377814
+            },
+            "both": null
+          }
         }
       }
     },
     {
       "nef": 10.0,
       "nef_below_ua": 1.0,
+      "corner_scaling": "fixed",
       "flicker_corner_hz": 300.0,
       "headline_amplifier": {
         "amplifier_uv": 13.977477734258974
@@ -1497,11 +3118,52 @@
             "r2": 0.4630201521069796
           },
           "saving": 10.701635768811341,
+          "cheapest_by_feature": {
+            "sbp": {
+              "label": "sbp, 1 µA, 8 b, 2 kS/s",
+              "feature": "sbp",
+              "i_total_ua": 1.0,
+              "bits": 8,
+              "fs_hz": 2000.0,
+              "total_uw": 1.8339999999999999,
+              "sbp_noise_ratio": 1.1019417771750197,
+              "r2": 0.4630201521069796
+            },
+            "crossings": {
+              "label": "crossings, 5 µA, 6 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 5.0,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 9.186800000000002,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.4466973914805615
+            },
+            "both": {
+              "label": "both, 1 µA, 6 b, 30 kS/s",
+              "feature": "both",
+              "i_total_ua": 1.0,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 2.1692,
+              "sbp_noise_ratio": 1.096164560008479,
+              "r2": 0.48072952592325474
+            }
+          },
           "headline": {
             "r2": 0.24752396783719285,
             "sd": 0.0011898439863280972,
             "meets_target": false,
-            "sbp_noise_ratio": 2.9794714708375305
+            "sbp_noise_ratio": 2.9794714708375305,
+            "wiener": {
+              "r2": 0.25734098159810836,
+              "conventional_r2": 0.47811087588351364,
+              "share": 0.5382454041074912,
+              "meets_target": false,
+              "difference": -0.22076989428540528,
+              "low": -0.24257837441595517,
+              "high": -0.19880680688881575
+            }
           }
         },
         "nomad_session1": {
@@ -1518,7 +3180,21 @@
             "sbp_noise_ratio": 1.0,
             "r2": 0.323043478574929
           },
-          "saving": 4.816629037007951
+          "saving": 4.816629037007951,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 2 µA, 8 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 2.0,
+              "bits": 8,
+              "fs_hz": 30000.0,
+              "total_uw": 4.0748,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.323043478574929
+            },
+            "both": null
+          }
         },
         "nomad_session2": {
           "baseline_uw": 19.6268,
@@ -1534,13 +3210,28 @@
             "sbp_noise_ratio": 1.0,
             "r2": 0.5455235413426253
           },
-          "saving": 5.182951304531531
+          "saving": 5.182951304531531,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 2 µA, 6 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 2.0,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 3.7868,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.5455235413426253
+            },
+            "both": null
+          }
         }
       }
     },
     {
       "nef": 10.0,
       "nef_below_ua": 1.0,
+      "corner_scaling": "fixed",
       "flicker_corner_hz": 1000.0,
       "headline_amplifier": {
         "amplifier_uv": 18.702162523450053
@@ -1561,11 +3252,52 @@
             "r2": 0.45687797489358095
           },
           "saving": 10.701635768811341,
+          "cheapest_by_feature": {
+            "sbp": {
+              "label": "sbp, 1 µA, 8 b, 2 kS/s",
+              "feature": "sbp",
+              "i_total_ua": 1.0,
+              "bits": 8,
+              "fs_hz": 2000.0,
+              "total_uw": 1.8339999999999999,
+              "sbp_noise_ratio": 1.1565850647809575,
+              "r2": 0.45687797489358095
+            },
+            "crossings": {
+              "label": "crossings, 5 µA, 6 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 5.0,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 9.186800000000002,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.4428667157750368
+            },
+            "both": {
+              "label": "both, 1 µA, 6 b, 30 kS/s",
+              "feature": "both",
+              "i_total_ua": 1.0,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 2.1692,
+              "sbp_noise_ratio": 1.1499951966266622,
+              "r2": 0.46948713668812303
+            }
+          },
           "headline": {
             "r2": 0.15913792785403058,
             "sd": 0.0002362751460721983,
             "meets_target": false,
-            "sbp_noise_ratio": 4.344218971962076
+            "sbp_noise_ratio": 4.344218971962076,
+            "wiener": {
+              "r2": 0.16829017972542792,
+              "conventional_r2": 0.47811087588351364,
+              "share": 0.35198985886786216,
+              "meets_target": false,
+              "difference": -0.3098206961580857,
+              "low": -0.33180048797668027,
+              "high": -0.28793911784952647
+            }
           }
         },
         "nomad_session1": {
@@ -1582,7 +3314,21 @@
             "sbp_noise_ratio": 1.0,
             "r2": 0.3262956310040108
           },
-          "saving": 2.136413114468585
+          "saving": 2.136413114468585,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 5 µA, 6 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 5.0,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 9.186800000000002,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.3262956310040108
+            },
+            "both": null
+          }
         },
         "nomad_session2": {
           "baseline_uw": 19.6268,
@@ -1598,13 +3344,28 @@
             "sbp_noise_ratio": 1.0,
             "r2": 0.550568821775737
           },
-          "saving": 4.816629037007951
+          "saving": 4.816629037007951,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 2 µA, 8 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 2.0,
+              "bits": 8,
+              "fs_hz": 30000.0,
+              "total_uw": 4.0748,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.550568821775737
+            },
+            "both": null
+          }
         }
       }
     },
     {
       "nef": 10.0,
       "nef_below_ua": 1.0,
+      "corner_scaling": "fixed",
       "flicker_corner_hz": 3000.0,
       "headline_amplifier": {
         "amplifier_uv": 28.123239414638316
@@ -1625,11 +3386,52 @@
             "r2": 0.43880159217124975
           },
           "saving": 10.27150931546996,
+          "cheapest_by_feature": {
+            "sbp": {
+              "label": "sbp, 1 µA, 10 b, 2 kS/s",
+              "feature": "sbp",
+              "i_total_ua": 1.0,
+              "bits": 10,
+              "fs_hz": 2000.0,
+              "total_uw": 1.9108,
+              "sbp_noise_ratio": 1.2838037321944018,
+              "r2": 0.43880159217124975
+            },
+            "crossings": {
+              "label": "crossings, 10 µA, 6 b, 15 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 10.0,
+              "bits": 6,
+              "fs_hz": 15000.0,
+              "total_uw": 18.093799999999998,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.4398975541356294
+            },
+            "both": {
+              "label": "both, 1 µA, 6 b, 30 kS/s",
+              "feature": "both",
+              "i_total_ua": 1.0,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 2.1692,
+              "sbp_noise_ratio": 1.303797015535757,
+              "r2": 0.4476253316980299
+            }
+          },
           "headline": {
             "r2": 0.04382144192430896,
             "sd": 0.001079170726443093,
             "meets_target": false,
-            "sbp_noise_ratio": 8.24349754660363
+            "sbp_noise_ratio": 8.24349754660363,
+            "wiener": {
+              "r2": 0.0596918480114379,
+              "conventional_r2": 0.47811087588351364,
+              "share": 0.12484938331748209,
+              "meets_target": false,
+              "difference": -0.41841902787207574,
+              "low": -0.4389892560807174,
+              "high": -0.39886393595758624
+            }
           }
         },
         "nomad_session1": {
@@ -1646,7 +3448,21 @@
             "sbp_noise_ratio": 1.0,
             "r2": 0.3283181411822297
           },
-          "saving": 2.071473804196394
+          "saving": 2.071473804196394,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 5 µA, 8 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 5.0,
+              "bits": 8,
+              "fs_hz": 30000.0,
+              "total_uw": 9.474800000000002,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.3283181411822297
+            },
+            "both": null
+          }
         },
         "nomad_session2": {
           "baseline_uw": 19.6268,
@@ -1662,11 +3478,1002 @@
             "sbp_noise_ratio": 1.0,
             "r2": 0.5555338698342487
           },
-          "saving": 2.136413114468585
+          "saving": 2.136413114468585,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 5 µA, 6 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 5.0,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 9.186800000000002,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.5555338698342487
+            },
+            "both": null
+          }
+        }
+      }
+    },
+    {
+      "nef": 4.0,
+      "nef_below_ua": 10.0,
+      "corner_scaling": "at 0.25 µA",
+      "flicker_corner_hz": 100.0,
+      "headline_amplifier": {
+        "amplifier_uv": 5.000440868484409
+      },
+      "datasets": {
+        "nason": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.46170983681488786,
+          "target_r2": 0.43862434497414343,
+          "winner": {
+            "label": "sbp, 0.25 µA, 8 b, 2 kS/s",
+            "feature": "sbp",
+            "i_total_ua": 0.25,
+            "bits": 8,
+            "fs_hz": 2000.0,
+            "total_uw": 0.48399999999999993,
+            "sbp_noise_ratio": 1.27385408912377,
+            "r2": 0.4402451425081953
+          },
+          "saving": 40.55123966942149,
+          "cheapest_by_feature": {
+            "sbp": {
+              "label": "sbp, 0.25 µA, 8 b, 2 kS/s",
+              "feature": "sbp",
+              "i_total_ua": 0.25,
+              "bits": 8,
+              "fs_hz": 2000.0,
+              "total_uw": 0.48399999999999993,
+              "sbp_noise_ratio": 1.27385408912377,
+              "r2": 0.4402451425081953
+            },
+            "crossings": {
+              "label": "crossings, 10 µA, 6 b, 15 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 10.0,
+              "bits": 6,
+              "fs_hz": 15000.0,
+              "total_uw": 18.093799999999998,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.4398975541356294
+            },
+            "both": {
+              "label": "both, 0.25 µA, 6 b, 30 kS/s",
+              "feature": "both",
+              "i_total_ua": 0.25,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 0.8191999999999999,
+              "sbp_noise_ratio": 1.2380040949121787,
+              "r2": 0.4461652120552497
+            }
+          },
+          "headline": {
+            "r2": 0.4402451425081953,
+            "sd": 0.0032425801634637925,
+            "meets_target": true,
+            "sbp_noise_ratio": 1.27385408912377,
+            "wiener": {
+              "r2": 0.46741283352109564,
+              "conventional_r2": 0.47811087588351364,
+              "share": 0.977624348447107,
+              "meets_target": true,
+              "difference": -0.010698042362418003,
+              "low": -0.031279794609895675,
+              "high": 0.010556557689328384
+            }
+          }
+        },
+        "nomad_session1": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.33630837351455234,
+          "target_r2": 0.3194929548388247,
+          "winner": {
+            "label": "crossings, 5 µA, 6 b, 30 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 5.0,
+            "bits": 6,
+            "fs_hz": 30000.0,
+            "total_uw": 9.186800000000002,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.32142367770625774
+          },
+          "saving": 2.136413114468585,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 5 µA, 6 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 5.0,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 9.186800000000002,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.32142367770625774
+            },
+            "both": null
+          }
+        },
+        "nomad_session2": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.5714630745921041,
+          "target_r2": 0.5428899208624989,
+          "winner": {
+            "label": "crossings, 2 µA, 8 b, 30 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 2.0,
+            "bits": 8,
+            "fs_hz": 30000.0,
+            "total_uw": 4.0748,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.5522654141376344
+          },
+          "saving": 4.816629037007951,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 2 µA, 8 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 2.0,
+              "bits": 8,
+              "fs_hz": 30000.0,
+              "total_uw": 4.0748,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.5522654141376344
+            },
+            "both": null
+          }
+        }
+      }
+    },
+    {
+      "nef": 4.0,
+      "nef_below_ua": 10.0,
+      "corner_scaling": "at 0.25 µA",
+      "flicker_corner_hz": 300.0,
+      "headline_amplifier": {
+        "amplifier_uv": 5.662397043048248
+      },
+      "datasets": {
+        "nason": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.46170983681488786,
+          "target_r2": 0.43862434497414343,
+          "winner": {
+            "label": "sbp, 0.5 µA, 8 b, 2 kS/s",
+            "feature": "sbp",
+            "i_total_ua": 0.5,
+            "bits": 8,
+            "fs_hz": 2000.0,
+            "total_uw": 0.9339999999999999,
+            "sbp_noise_ratio": 1.2270476072476098,
+            "r2": 0.4453186419765814
+          },
+          "saving": 21.01370449678801,
+          "cheapest_by_feature": {
+            "sbp": {
+              "label": "sbp, 0.5 µA, 8 b, 2 kS/s",
+              "feature": "sbp",
+              "i_total_ua": 0.5,
+              "bits": 8,
+              "fs_hz": 2000.0,
+              "total_uw": 0.9339999999999999,
+              "sbp_noise_ratio": 1.2270476072476098,
+              "r2": 0.4453186419765814
+            },
+            "crossings": {
+              "label": "crossings, 10 µA, 6 b, 15 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 10.0,
+              "bits": 6,
+              "fs_hz": 15000.0,
+              "total_uw": 18.093799999999998,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.4398975541356294
+            },
+            "both": {
+              "label": "both, 0.25 µA, 8 b, 30 kS/s",
+              "feature": "both",
+              "i_total_ua": 0.25,
+              "bits": 8,
+              "fs_hz": 30000.0,
+              "total_uw": 1.1072,
+              "sbp_noise_ratio": 1.2686076830326003,
+              "r2": 0.43938586631168747
+            }
+          },
+          "headline": {
+            "r2": 0.4320675255060058,
+            "sd": 0.003329144959769374,
+            "meets_target": false,
+            "sbp_noise_ratio": 1.336242546318035,
+            "wiener": {
+              "r2": 0.45866908368786063,
+              "conventional_r2": 0.47811087588351364,
+              "share": 0.9593362268538108,
+              "meets_target": true,
+              "difference": -0.019441792195653007,
+              "low": -0.04030037490851096,
+              "high": 0.0018703470634302694
+            }
+          }
+        },
+        "nomad_session1": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.33630837351455234,
+          "target_r2": 0.3194929548388247,
+          "winner": {
+            "label": "crossings, 10 µA, 6 b, 15 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 10.0,
+            "bits": 6,
+            "fs_hz": 15000.0,
+            "total_uw": 18.093799999999998,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.3288443518343764
+          },
+          "saving": 1.084725154472803,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 10 µA, 6 b, 15 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 10.0,
+              "bits": 6,
+              "fs_hz": 15000.0,
+              "total_uw": 18.093799999999998,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.3288443518343764
+            },
+            "both": null
+          }
+        },
+        "nomad_session2": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.5714630745921041,
+          "target_r2": 0.5428899208624989,
+          "winner": {
+            "label": "crossings, 2 µA, 8 b, 30 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 2.0,
+            "bits": 8,
+            "fs_hz": 30000.0,
+            "total_uw": 4.0748,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.5431231774729434
+          },
+          "saving": 4.816629037007951,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 2 µA, 8 b, 30 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 2.0,
+              "bits": 8,
+              "fs_hz": 30000.0,
+              "total_uw": 4.0748,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.5431231774729434
+            },
+            "both": null
+          }
+        }
+      }
+    },
+    {
+      "nef": 4.0,
+      "nef_below_ua": 10.0,
+      "corner_scaling": "at 0.25 µA",
+      "flicker_corner_hz": 1000.0,
+      "headline_amplifier": {
+        "amplifier_uv": 7.5343812056342765
+      },
+      "datasets": {
+        "nason": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.46170983681488786,
+          "target_r2": 0.43862434497414343,
+          "winner": {
+            "label": "both, 1 µA, 8 b, 30 kS/s",
+            "feature": "both",
+            "i_total_ua": 1.0,
+            "bits": 8,
+            "fs_hz": 30000.0,
+            "total_uw": 2.4571999999999994,
+            "sbp_noise_ratio": 1.3497807275535634,
+            "r2": 0.4493440674637523
+          },
+          "saving": 7.987465407781216,
+          "cheapest_by_feature": {
+            "sbp": {
+              "label": "sbp, 10 µA, 8 b, 2 kS/s",
+              "feature": "sbp",
+              "i_total_ua": 10.0,
+              "bits": 8,
+              "fs_hz": 2000.0,
+              "total_uw": 18.033999999999995,
+              "sbp_noise_ratio": 1.0289842444615618,
+              "r2": 0.4695315703513044
+            },
+            "crossings": {
+              "label": "crossings, 10 µA, 6 b, 15 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 10.0,
+              "bits": 6,
+              "fs_hz": 15000.0,
+              "total_uw": 18.093799999999998,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.4398975541356294
+            },
+            "both": {
+              "label": "both, 1 µA, 8 b, 30 kS/s",
+              "feature": "both",
+              "i_total_ua": 1.0,
+              "bits": 8,
+              "fs_hz": 30000.0,
+              "total_uw": 2.4571999999999994,
+              "sbp_noise_ratio": 1.3497807275535634,
+              "r2": 0.4493440674637523
+            }
+          },
+          "headline": {
+            "r2": 0.4029156927407469,
+            "sd": 0.0033287127787449762,
+            "meets_target": false,
+            "sbp_noise_ratio": 1.5546021464979618,
+            "wiener": {
+              "r2": 0.41525637608293653,
+              "conventional_r2": 0.47811087588351364,
+              "share": 0.8685357247219557,
+              "meets_target": false,
+              "difference": -0.06285449980057711,
+              "low": -0.08223791022834749,
+              "high": -0.04320757172752792
+            }
+          }
+        },
+        "nomad_session1": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.33630837351455234,
+          "target_r2": 0.3194929548388247,
+          "winner": {
+            "label": "crossings, 10 µA, 6 b, 15 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 10.0,
+            "bits": 6,
+            "fs_hz": 15000.0,
+            "total_uw": 18.093799999999998,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.3288443518343764
+          },
+          "saving": 1.084725154472803,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 10 µA, 6 b, 15 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 10.0,
+              "bits": 6,
+              "fs_hz": 15000.0,
+              "total_uw": 18.093799999999998,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.3288443518343764
+            },
+            "both": null
+          }
+        },
+        "nomad_session2": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.5714630745921041,
+          "target_r2": 0.5428899208624989,
+          "winner": {
+            "label": "crossings, 10 µA, 6 b, 10 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 10.0,
+            "bits": 6,
+            "fs_hz": 10000.0,
+            "total_uw": 18.0628,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.5500168871880561
+          },
+          "saving": 1.086586797174303,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 10 µA, 6 b, 10 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 10.0,
+              "bits": 6,
+              "fs_hz": 10000.0,
+              "total_uw": 18.0628,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.5500168871880561
+            },
+            "both": null
+          }
+        }
+      }
+    },
+    {
+      "nef": 4.0,
+      "nef_below_ua": 10.0,
+      "corner_scaling": "at 0.25 µA",
+      "flicker_corner_hz": 3000.0,
+      "headline_amplifier": {
+        "amplifier_uv": 11.284955209966023
+      },
+      "datasets": {
+        "nason": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.46170983681488786,
+          "target_r2": 0.43862434497414343,
+          "winner": {
+            "label": "sbp, 10 µA, 8 b, 2 kS/s",
+            "feature": "sbp",
+            "i_total_ua": 10.0,
+            "bits": 8,
+            "fs_hz": 2000.0,
+            "total_uw": 18.033999999999995,
+            "sbp_noise_ratio": 1.0289842444615618,
+            "r2": 0.4695315703513044
+          },
+          "saving": 1.0883220583342577,
+          "cheapest_by_feature": {
+            "sbp": {
+              "label": "sbp, 10 µA, 8 b, 2 kS/s",
+              "feature": "sbp",
+              "i_total_ua": 10.0,
+              "bits": 8,
+              "fs_hz": 2000.0,
+              "total_uw": 18.033999999999995,
+              "sbp_noise_ratio": 1.0289842444615618,
+              "r2": 0.4695315703513044
+            },
+            "crossings": {
+              "label": "crossings, 10 µA, 6 b, 15 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 10.0,
+              "bits": 6,
+              "fs_hz": 15000.0,
+              "total_uw": 18.093799999999998,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.4398975541356294
+            },
+            "both": {
+              "label": "both, 10 µA, 6 b, 30 kS/s",
+              "feature": "both",
+              "i_total_ua": 10.0,
+              "bits": 6,
+              "fs_hz": 30000.0,
+              "total_uw": 18.3692,
+              "sbp_noise_ratio": 1.0328495222765375,
+              "r2": 0.5032620869305034
+            }
+          },
+          "headline": {
+            "r2": 0.32521422888110724,
+            "sd": 0.002449923891110493,
+            "meets_target": false,
+            "sbp_noise_ratio": 2.178486718440611,
+            "wiener": {
+              "r2": 0.33430156990405047,
+              "conventional_r2": 0.47811087588351364,
+              "share": 0.6992134811538973,
+              "meets_target": false,
+              "difference": -0.14380930597946318,
+              "low": -0.16483552763924084,
+              "high": -0.12355265559547464
+            }
+          }
+        },
+        "nomad_session1": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.33630837351455234,
+          "target_r2": 0.3194929548388247,
+          "winner": {
+            "label": "crossings, 10 µA, 6 b, 15 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 10.0,
+            "bits": 6,
+            "fs_hz": 15000.0,
+            "total_uw": 18.093799999999998,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.3288443518343764
+          },
+          "saving": 1.084725154472803,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 10 µA, 6 b, 15 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 10.0,
+              "bits": 6,
+              "fs_hz": 15000.0,
+              "total_uw": 18.093799999999998,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.3288443518343764
+            },
+            "both": null
+          }
+        },
+        "nomad_session2": {
+          "baseline_uw": 19.6268,
+          "baseline_r2": 0.5714630745921041,
+          "target_r2": 0.5428899208624989,
+          "winner": {
+            "label": "crossings, 10 µA, 6 b, 10 kS/s",
+            "feature": "crossings",
+            "i_total_ua": 10.0,
+            "bits": 6,
+            "fs_hz": 10000.0,
+            "total_uw": 18.0628,
+            "sbp_noise_ratio": 1.0,
+            "r2": 0.5500168871880561
+          },
+          "saving": 1.086586797174303,
+          "cheapest_by_feature": {
+            "sbp": null,
+            "crossings": {
+              "label": "crossings, 10 µA, 6 b, 10 kS/s",
+              "feature": "crossings",
+              "i_total_ua": 10.0,
+              "bits": 6,
+              "fs_hz": 10000.0,
+              "total_uw": 18.0628,
+              "sbp_noise_ratio": 1.0,
+              "r2": 0.5500168871880561
+            },
+            "both": null
+          }
         }
       }
     }
   ],
+  "scan": {
+    "target_r2": 0.43862434497414343,
+    "corners": [
+      {
+        "corner_hz": 0.0,
+        "mean": 0.4442719787826232,
+        "sd": 0.0031755694703896674,
+        "n": 3
+      },
+      {
+        "corner_hz": 10.0,
+        "mean": 0.44387155092158065,
+        "sd": 0.0031831163734457393,
+        "n": 3
+      },
+      {
+        "corner_hz": 20.0,
+        "mean": 0.4434705958738248,
+        "sd": 0.003190465459156238,
+        "n": 3
+      },
+      {
+        "corner_hz": 30.0,
+        "mean": 0.4430691235119502,
+        "sd": 0.0031976206115572376,
+        "n": 3
+      },
+      {
+        "corner_hz": 40.0,
+        "mean": 0.4426671436169501,
+        "sd": 0.003204585601410334,
+        "n": 3
+      },
+      {
+        "corner_hz": 50.0,
+        "mean": 0.4422646658793248,
+        "sd": 0.003211364090860171,
+        "n": 3
+      },
+      {
+        "corner_hz": 60.0,
+        "mean": 0.4418616999000026,
+        "sd": 0.0032179596381717445,
+        "n": 3
+      },
+      {
+        "corner_hz": 70.0,
+        "mean": 0.4414582551914725,
+        "sd": 0.0032243757017918497,
+        "n": 3
+      },
+      {
+        "corner_hz": 80.0,
+        "mean": 0.44105434117871267,
+        "sd": 0.0032306156445768407,
+        "n": 3
+      },
+      {
+        "corner_hz": 90.0,
+        "mean": 0.44064996720002386,
+        "sd": 0.0032366827375321125,
+        "n": 3
+      },
+      {
+        "corner_hz": 100.0,
+        "mean": 0.4402451425081953,
+        "sd": 0.0032425801634637925,
+        "n": 3
+      },
+      {
+        "corner_hz": 110.0,
+        "mean": 0.4398398762711901,
+        "sd": 0.0032483110205181517,
+        "n": 3
+      },
+      {
+        "corner_hz": 120.0,
+        "mean": 0.4394341775731309,
+        "sd": 0.0032538783252504125,
+        "n": 3
+      },
+      {
+        "corner_hz": 130.0,
+        "mean": 0.4390280554151471,
+        "sd": 0.003259285015888977,
+        "n": 3
+      },
+      {
+        "corner_hz": 140.0,
+        "mean": 0.43862151871620797,
+        "sd": 0.0032645339551877284,
+        "n": 3
+      },
+      {
+        "corner_hz": 150.0,
+        "mean": 0.4382145763139254,
+        "sd": 0.003269627933299854,
+        "n": 3
+      },
+      {
+        "corner_hz": 160.0,
+        "mean": 0.43780723696537965,
+        "sd": 0.0032745696703305334,
+        "n": 3
+      },
+      {
+        "corner_hz": 170.0,
+        "mean": 0.4373995093479382,
+        "sd": 0.0032793618189684804,
+        "n": 3
+      },
+      {
+        "corner_hz": 180.0,
+        "mean": 0.4369914020599605,
+        "sd": 0.0032840069667663158,
+        "n": 3
+      },
+      {
+        "corner_hz": 190.0,
+        "mean": 0.4365829236215934,
+        "sd": 0.0032885076385873496,
+        "n": 3
+      },
+      {
+        "corner_hz": 200.0,
+        "mean": 0.43617408247552863,
+        "sd": 0.0032928662986300076,
+        "n": 3
+      },
+      {
+        "corner_hz": 210.0,
+        "mean": 0.43576488698769494,
+        "sd": 0.003297085352667155,
+        "n": 3
+      },
+      {
+        "corner_hz": 220.0,
+        "mean": 0.43535534544798377,
+        "sd": 0.0033011671498507653,
+        "n": 3
+      },
+      {
+        "corner_hz": 230.0,
+        "mean": 0.4349454660709618,
+        "sd": 0.003305113984783533,
+        "n": 3
+      },
+      {
+        "corner_hz": 240.0,
+        "mean": 0.43453525699655166,
+        "sd": 0.0033089280992476986,
+        "n": 3
+      },
+      {
+        "corner_hz": 250.0,
+        "mean": 0.43412472629074683,
+        "sd": 0.003312611683870347,
+        "n": 3
+      },
+      {
+        "corner_hz": 260.0,
+        "mean": 0.43371388194623856,
+        "sd": 0.0033161668799158305,
+        "n": 3
+      },
+      {
+        "corner_hz": 270.0,
+        "mean": 0.4333027318830484,
+        "sd": 0.003319595780785813,
+        "n": 3
+      },
+      {
+        "corner_hz": 280.0,
+        "mean": 0.4328912839492565,
+        "sd": 0.0033229004335488415,
+        "n": 3
+      },
+      {
+        "corner_hz": 290.0,
+        "mean": 0.4324795459215893,
+        "sd": 0.0033260828403136964,
+        "n": 3
+      },
+      {
+        "corner_hz": 300.0,
+        "mean": 0.4320675255060058,
+        "sd": 0.003329144959769374,
+        "n": 3
+      }
+    ],
+    "nefs": [
+      {
+        "nef": 4.0,
+        "mean": 0.4442719787826232,
+        "sd": 0.0031755694703896674,
+        "n": 3
+      },
+      {
+        "nef": 4.05,
+        "mean": 0.4435630883402302,
+        "sd": 0.0031887883586350623,
+        "n": 3
+      },
+      {
+        "nef": 4.1,
+        "mean": 0.4428437347846506,
+        "sd": 0.0032015501104313677,
+        "n": 3
+      },
+      {
+        "nef": 4.15,
+        "mean": 0.44211391392246924,
+        "sd": 0.0032138536850905884,
+        "n": 3
+      },
+      {
+        "nef": 4.2,
+        "mean": 0.44137362403210706,
+        "sd": 0.0032256982175458537,
+        "n": 3
+      },
+      {
+        "nef": 4.25,
+        "mean": 0.4406228658933733,
+        "sd": 0.0032370830157035,
+        "n": 3
+      },
+      {
+        "nef": 4.3,
+        "mean": 0.439861642814206,
+        "sd": 0.003248007557793489,
+        "n": 3
+      },
+      {
+        "nef": 4.35,
+        "mean": 0.4390899606554372,
+        "sd": 0.0032584714896688235,
+        "n": 3
+      },
+      {
+        "nef": 4.4,
+        "mean": 0.43830782785306566,
+        "sd": 0.0032684746220428165,
+        "n": 3
+      },
+      {
+        "nef": 4.45,
+        "mean": 0.4375152554382944,
+        "sd": 0.003278016927689464,
+        "n": 3
+      },
+      {
+        "nef": 4.5,
+        "mean": 0.4367122570552729,
+        "sd": 0.0032870985386226673,
+        "n": 3
+      },
+      {
+        "nef": 4.55,
+        "mean": 0.43589884897638215,
+        "sd": 0.003295719743281989,
+        "n": 3
+      },
+      {
+        "nef": 4.6,
+        "mean": 0.43507505011524045,
+        "sd": 0.0033038809833942375,
+        "n": 3
+      },
+      {
+        "nef": 4.65,
+        "mean": 0.4342408820375047,
+        "sd": 0.0033115828511118234,
+        "n": 3
+      },
+      {
+        "nef": 4.7,
+        "mean": 0.43339636896903966,
+        "sd": 0.003318826085831798,
+        "n": 3
+      },
+      {
+        "nef": 4.75,
+        "mean": 0.43254153780200705,
+        "sd": 0.003325611571080514,
+        "n": 3
+      },
+      {
+        "nef": 4.8,
+        "mean": 0.4316764180985884,
+        "sd": 0.0033319403313318064,
+        "n": 3
+      },
+      {
+        "nef": 4.85,
+        "mean": 0.4308010420922231,
+        "sd": 0.003337813528706103,
+        "n": 3
+      },
+      {
+        "nef": 4.9,
+        "mean": 0.42991544468679477,
+        "sd": 0.003343232459610198,
+        "n": 3
+      },
+      {
+        "nef": 4.95,
+        "mean": 0.4290196634533507,
+        "sd": 0.0033481985514744552,
+        "n": 3
+      },
+      {
+        "nef": 5.0,
+        "mean": 0.42811373862470425,
+        "sd": 0.003352713359176267,
+        "n": 3
+      },
+      {
+        "nef": 5.05,
+        "mean": 0.427197713087502,
+        "sd": 0.0033567785616986307,
+        "n": 3
+      },
+      {
+        "nef": 5.1,
+        "mean": 0.42627163237251614,
+        "sd": 0.003360395958528987,
+        "n": 3
+      },
+      {
+        "nef": 5.15,
+        "mean": 0.42533554464238305,
+        "sd": 0.00336356746615614,
+        "n": 3
+      },
+      {
+        "nef": 5.2,
+        "mean": 0.42438950067717535,
+        "sd": 0.0033662951144940384,
+        "n": 3
+      },
+      {
+        "nef": 5.25,
+        "mean": 0.42343355385814124,
+        "sd": 0.0033685810432672594,
+        "n": 3
+      },
+      {
+        "nef": 5.3,
+        "mean": 0.4224677601489033,
+        "sd": 0.0033704274983994845,
+        "n": 3
+      },
+      {
+        "nef": 5.35,
+        "mean": 0.42149217807503137,
+        "sd": 0.0033718368284528497,
+        "n": 3
+      },
+      {
+        "nef": 5.4,
+        "mean": 0.4205068687010945,
+        "sd": 0.00337281148087256,
+        "n": 3
+      },
+      {
+        "nef": 5.45,
+        "mean": 0.41951189560607755,
+        "sd": 0.0033733539984702396,
+        "n": 3
+      },
+      {
+        "nef": 5.5,
+        "mean": 0.4185073248567701,
+        "sd": 0.003373467015781084,
+        "n": 3
+      },
+      {
+        "nef": 5.55,
+        "mean": 0.41749322497886876,
+        "sd": 0.003373153255437551,
+        "n": 3
+      },
+      {
+        "nef": 5.6,
+        "mean": 0.41646966692683507,
+        "sd": 0.003372415524600704,
+        "n": 3
+      },
+      {
+        "nef": 5.65,
+        "mean": 0.4154367240512125,
+        "sd": 0.003371256711397045,
+        "n": 3
+      },
+      {
+        "nef": 5.7,
+        "mean": 0.41439447206467056,
+        "sd": 0.003369679781438268,
+        "n": 3
+      },
+      {
+        "nef": 5.75,
+        "mean": 0.41334298900602917,
+        "sd": 0.0033676877743003316,
+        "n": 3
+      },
+      {
+        "nef": 5.8,
+        "mean": 0.41228235520264805,
+        "sd": 0.0033652838001047166,
+        "n": 3
+      },
+      {
+        "nef": 5.85,
+        "mean": 0.4112126532311357,
+        "sd": 0.003362471036131126,
+        "n": 3
+      },
+      {
+        "nef": 5.9,
+        "mean": 0.4101339678765426,
+        "sd": 0.003359252723544304,
+        "n": 3
+      },
+      {
+        "nef": 5.95,
+        "mean": 0.40904638608979865,
+        "sd": 0.0033556321640030445,
+        "n": 3
+      },
+      {
+        "nef": 6.0,
+        "mean": 0.40794999694398576,
+        "sd": 0.003351612716663004,
+        "n": 3
+      }
+    ],
+    "fails_at_corner_hz": 140.0,
+    "fails_at_nef": 4.4
+  },
   "flips": {
     "nason": {
       "base_winner": "sbp, 0.25 µA, 8 b, 2 kS/s",
@@ -1674,6 +4481,16 @@
         {
           "nef": 4.0,
           "nef_below_ua": 10.0,
+          "corner_scaling": "at 0.25 µA",
+          "winner_changes_at_hz": 300.0,
+          "headline_fails_at_hz": 300.0,
+          "saving_min": 1.0883220583342577,
+          "saving_max": 40.55123966942149
+        },
+        {
+          "nef": 4.0,
+          "nef_below_ua": 10.0,
+          "corner_scaling": "fixed",
           "winner_changes_at_hz": 300.0,
           "headline_fails_at_hz": 300.0,
           "saving_min": 10.27150931546996,
@@ -1682,6 +4499,7 @@
         {
           "nef": 6.0,
           "nef_below_ua": 1.0,
+          "corner_scaling": "fixed",
           "winner_changes_at_hz": 0.0,
           "headline_fails_at_hz": 0.0,
           "saving_min": 10.27150931546996,
@@ -1690,6 +4508,7 @@
         {
           "nef": 6.0,
           "nef_below_ua": 10.0,
+          "corner_scaling": "fixed",
           "winner_changes_at_hz": 0.0,
           "headline_fails_at_hz": 0.0,
           "saving_min": 4.9447747656958585,
@@ -1698,6 +4517,7 @@
         {
           "nef": 10.0,
           "nef_below_ua": 1.0,
+          "corner_scaling": "fixed",
           "winner_changes_at_hz": 0.0,
           "headline_fails_at_hz": 0.0,
           "saving_min": 10.27150931546996,
@@ -1706,6 +4526,7 @@
         {
           "nef": 10.0,
           "nef_below_ua": 10.0,
+          "corner_scaling": "fixed",
           "winner_changes_at_hz": 0.0,
           "headline_fails_at_hz": 0.0,
           "saving_min": 2.0948213294624938,
@@ -1719,6 +4540,16 @@
         {
           "nef": 4.0,
           "nef_below_ua": 10.0,
+          "corner_scaling": "at 0.25 µA",
+          "winner_changes_at_hz": 100.0,
+          "headline_fails_at_hz": null,
+          "saving_min": 1.084725154472803,
+          "saving_max": 2.136413114468585
+        },
+        {
+          "nef": 4.0,
+          "nef_below_ua": 10.0,
+          "corner_scaling": "fixed",
           "winner_changes_at_hz": 1000.0,
           "headline_fails_at_hz": null,
           "saving_min": 2.071473804196394,
@@ -1727,6 +4558,7 @@
         {
           "nef": 6.0,
           "nef_below_ua": 1.0,
+          "corner_scaling": "fixed",
           "winner_changes_at_hz": 1000.0,
           "headline_fails_at_hz": null,
           "saving_min": 2.071473804196394,
@@ -1735,6 +4567,7 @@
         {
           "nef": 6.0,
           "nef_below_ua": 10.0,
+          "corner_scaling": "fixed",
           "winner_changes_at_hz": 0.0,
           "headline_fails_at_hz": null,
           "saving_min": 1.084725154472803,
@@ -1743,6 +4576,7 @@
         {
           "nef": 10.0,
           "nef_below_ua": 1.0,
+          "corner_scaling": "fixed",
           "winner_changes_at_hz": 1000.0,
           "headline_fails_at_hz": null,
           "saving_min": 2.071473804196394,
@@ -1751,6 +4585,7 @@
         {
           "nef": 10.0,
           "nef_below_ua": 10.0,
+          "corner_scaling": "fixed",
           "winner_changes_at_hz": 0.0,
           "headline_fails_at_hz": null,
           "saving_min": 1.084725154472803,
@@ -1764,6 +4599,16 @@
         {
           "nef": 4.0,
           "nef_below_ua": 10.0,
+          "corner_scaling": "at 0.25 µA",
+          "winner_changes_at_hz": 100.0,
+          "headline_fails_at_hz": null,
+          "saving_min": 1.086586797174303,
+          "saving_max": 4.816629037007951
+        },
+        {
+          "nef": 4.0,
+          "nef_below_ua": 10.0,
+          "corner_scaling": "fixed",
           "winner_changes_at_hz": 100.0,
           "headline_fails_at_hz": null,
           "saving_min": 2.136413114468585,
@@ -1772,6 +4617,7 @@
         {
           "nef": 6.0,
           "nef_below_ua": 1.0,
+          "corner_scaling": "fixed",
           "winner_changes_at_hz": 100.0,
           "headline_fails_at_hz": null,
           "saving_min": 2.136413114468585,
@@ -1780,6 +4626,7 @@
         {
           "nef": 6.0,
           "nef_below_ua": 10.0,
+          "corner_scaling": "fixed",
           "winner_changes_at_hz": 0.0,
           "headline_fails_at_hz": null,
           "saving_min": 1.086586797174303,
@@ -1788,6 +4635,7 @@
         {
           "nef": 10.0,
           "nef_below_ua": 1.0,
+          "corner_scaling": "fixed",
           "winner_changes_at_hz": 100.0,
           "headline_fails_at_hz": null,
           "saving_min": 2.136413114468585,
@@ -1796,6 +4644,7 @@
         {
           "nef": 10.0,
           "nef_below_ua": 10.0,
+          "corner_scaling": "fixed",
           "winner_changes_at_hz": 0.0,
           "headline_fails_at_hz": null,
           "saving_min": 1.086586797174303,

@@ -27,11 +27,11 @@ The project has three parts:
 | U0 | Repo, data loaders, band-split, spectra and spike amplitudes | **Done** |
 | U1 | Electrode and front-end model (ngspice), noise budget, NEF | **Done** |
 | U2 | ADC sweeps; threshold, NEO and spiking-band-power features; fixed point | **Done** |
-| U3 | Power model and co-design: accuracy vs µW Pareto; the 0.48 µW result holds only for an amplifier with NEF 4 and a 1/f corner of 100 Hz or less | **Done** |
+| U3 | Power model and co-design: accuracy vs µW Pareto; the 0.48 µW result holds only for an amplifier at 250 nA with NEF 4 and a 1/f corner below about 140 Hz; otherwise the cheapest match costs 2 to 20 times more | **Done** |
 | U4 | Kalman and GRU decoders, session-held-out evaluation | **Done** |
 | U5 | Stimulation artifacts and fixed-point cancellation: R² 0.707 refitted with stimulation against 0.718 without, 2.95 ms recovery | **Done** |
 | U6 | Electrode aging stress test: after 39 simulated weeks the 0.48 µW chain's GRU keeps R² 0.627 behind a 0.00034 µW stabiliser (week 0: 0.720) | **Done** |
-| U7 | RTL (SystemVerilog): bit-exact on 347,904,000 values of real data, 489 LUT4 for 96 channels on the ECP5, about 0.012 µW per channel estimated | **Done** |
+| U7 | RTL (SystemVerilog): bit-exact on 347,904,000 values of real data, 489 LUT4 for 96 channels on the ECP5, about 0.012 µW per channel estimated (0.0012 to 0.12 with every assumed constant a tenth to ten times) | **Done** |
 | U8 | ADS1299 board, saline phantom, stimulator: design for later build | Next |
 
 Done-criteria for each unit are in [TODO.md](TODO.md).
@@ -324,68 +324,91 @@ The amplifier behind the 0.48 µW chain has two optimistic simplifications: no
 1/f noise, and an NEF of 4 at 250 nA, where it was only measured at 16 µA. In
 the winner's 300 Hz to 1 kHz band a 1/f corner `f_c` adds `f_c·ln(f2/f1)/Δf` of
 amplifier noise power, 17 % at 100 Hz and 170 % at 1 kHz, so the whole U3
-selection was rerun 25 times: 1/f corners of 0 to 3 kHz (checked against
-ngspice within 0.3 %) and NEF 4, 6 and 10, with the worse NEF given either to
-every amplifier below the 10 µA reference or only to those below 1 µA. The
-reference chain keeps NEF 4 and no 1/f, which counts every cheaper chain's
-extra noise in full.
+selection was rerun 29 times: 1/f corners of 0 to 3 kHz (checked against
+ngspice within 0.3 %) and white-noise NEF 4, 6 and 10, with the worse NEF given
+either to every amplifier below the 10 µA reference or only to those below
+1 µA, and the corner either fixed at every current or quoted at 0.25 µA and
+grown in proportion to current (same transistors, more current). The 10 µA
+amplifiers keep NEF 4 and no 1/f, which counts every cheaper chain's extra
+noise in full. An independent review of this analysis and the answers to it are
+in [docs/review_notes.md](docs/review_notes.md).
 
 <!-- BEGIN U3_SENSITIVITY -->
 | | no 1/f | f_c 100 Hz | f_c 300 Hz | f_c 1000 Hz | f_c 3000 Hz |
 |---|---|---|---|---|---|
-| Nason, R² of the 0.48 µW chain, NEF 4 (match needs 0.439) | 0.444 | 0.440 | 0.432, misses | 0.403, misses | 0.325, misses |
-| Nason, R² of the 0.48 µW chain, NEF 6 (match needs 0.439) | 0.408, misses | 0.399, misses | 0.380, misses | 0.321, misses | 0.200, misses |
-| Nason, R² of the 0.48 µW chain, NEF 10 (match needs 0.439) | 0.302, misses | 0.282, misses | 0.248, misses | 0.159, misses | 0.044, misses |
+| Nason, R² of the 0.48 µW chain, U3 ridge readout, NEF 4 (match needs 0.439) | 0.444 | 0.440 | 0.432, misses | 0.403, misses | 0.325, misses |
+| Nason, R² of the 0.48 µW chain, U3 ridge readout, NEF 6 (match needs 0.439) | 0.408, misses | 0.399, misses | 0.380, misses | 0.321, misses | 0.200, misses |
+| Nason, R² of the 0.48 µW chain, U3 ridge readout, NEF 10 (match needs 0.439) | 0.302, misses | 0.282, misses | 0.248, misses | 0.159, misses | 0.044, misses |
+| Nason, 0.48 µW chain with U4's Wiener filter, NEF 4: share of the conventional chain's R² [paired 95 % interval on the difference] | 98.7% [-0.027, +0.015] | 97.8% [-0.031, +0.011] | 95.9% [-0.040, +0.002] | 86.9% [-0.082, -0.043], misses | 69.9% [-0.165, -0.124], misses |
+| Nason, 0.48 µW chain with U4's Wiener filter, NEF 6: share of the conventional chain's R² [paired 95 % interval on the difference] | 90.3% [-0.067, -0.026], misses | 86.0% [-0.086, -0.047], misses | 82.3% [-0.105, -0.064], misses | 69.0% [-0.169, -0.128], misses | 43.9% [-0.291, -0.246], misses |
+| Nason, 0.48 µW chain with U4's Wiener filter, NEF 10: share of the conventional chain's R² [paired 95 % interval on the difference] | 65.2% [-0.188, -0.146], misses | 61.1% [-0.207, -0.165], misses | 53.8% [-0.243, -0.199], misses | 35.2% [-0.332, -0.288], misses | 12.5% [-0.439, -0.399], misses |
 | Nason, cheapest match, NEF 4 | SBP 0.25 µA, 0.48 µW (40.6x) | SBP 0.25 µA, 0.48 µW (40.6x) | SBP 0.5 µA, 0.93 µW (21.0x) | SBP 0.5 µA, 1.01 µW (19.4x) | SBP 1 µA, 1.91 µW (10.3x) |
+| Nason, cheapest match, NEF 4, corner quoted at 0.25 µA, scaled with current | SBP 0.25 µA, 0.48 µW (40.6x) | SBP 0.25 µA, 0.48 µW (40.6x) | SBP 0.5 µA, 0.93 µW (21.0x) | both 1 µA, 2.46 µW (8.0x) | SBP 10 µA, 18.03 µW (1.1x) |
 | Nason, cheapest match, NEF 6 below 10 µA | SBP 0.5 µA, 0.93 µW (21.0x) | SBP 0.5 µA, 1.01 µW (19.4x) | SBP 1 µA, 1.83 µW (10.7x) | both 1 µA, 2.17 µW (9.0x) | both 2 µA, 3.97 µW (4.9x) |
 | Nason, cheapest match, NEF 6 below 1 µA | SBP 0.5 µA, 0.93 µW (21.0x) | SBP 0.5 µA, 1.01 µW (19.4x) | SBP 1 µA, 1.83 µW (10.7x) | SBP 1 µA, 1.83 µW (10.7x) | SBP 1 µA, 1.91 µW (10.3x) |
 | Nason, cheapest match, NEF 10 below 10 µA | SBP 2 µA, 3.63 µW (5.4x) | SBP 2 µA, 3.63 µW (5.4x) | SBP 2 µA, 3.63 µW (5.4x) | SBP 5 µA, 9.03 µW (2.2x) | both 5 µA, 9.37 µW (2.1x) |
 | Nason, cheapest match, NEF 10 below 1 µA | SBP 1 µA, 1.83 µW (10.7x) | SBP 1 µA, 1.83 µW (10.7x) | SBP 1 µA, 1.83 µW (10.7x) | SBP 1 µA, 1.83 µW (10.7x) | SBP 1 µA, 1.91 µW (10.3x) |
 | NoMAD session 1, cheapest match, NEF 4 | crossings 2 µA, 4.07 µW (4.8x) | crossings 2 µA, 4.07 µW (4.8x) | crossings 2 µA, 4.07 µW (4.8x) | crossings 5 µA, 9.19 µW (2.1x) | crossings 5 µA, 9.47 µW (2.1x) |
+| NoMAD session 1, cheapest match, NEF 4, corner quoted at 0.25 µA, scaled with current | crossings 2 µA, 4.07 µW (4.8x) | crossings 5 µA, 9.19 µW (2.1x) | crossings 10 µA, 18.09 µW (1.1x) | crossings 10 µA, 18.09 µW (1.1x) | crossings 10 µA, 18.09 µW (1.1x) |
 | NoMAD session 1, cheapest match, NEF 6 below 10 µA | crossings 5 µA, 9.47 µW (2.1x) | crossings 5 µA, 9.47 µW (2.1x) | crossings 5 µA, 9.47 µW (2.1x) | crossings 5 µA, 9.47 µW (2.1x) | crossings 10 µA, 18.09 µW (1.1x) |
 | NoMAD session 1, cheapest match, NEF 6 below 1 µA | crossings 2 µA, 4.07 µW (4.8x) | crossings 2 µA, 4.07 µW (4.8x) | crossings 2 µA, 4.07 µW (4.8x) | crossings 5 µA, 9.19 µW (2.1x) | crossings 5 µA, 9.47 µW (2.1x) |
 | NoMAD session 1, cheapest match, NEF 10 below 10 µA | crossings 10 µA, 18.09 µW (1.1x) | crossings 10 µA, 18.09 µW (1.1x) | crossings 10 µA, 18.09 µW (1.1x) | crossings 10 µA, 18.09 µW (1.1x) | crossings 10 µA, 18.09 µW (1.1x) |
 | NoMAD session 1, cheapest match, NEF 10 below 1 µA | crossings 2 µA, 4.07 µW (4.8x) | crossings 2 µA, 4.07 µW (4.8x) | crossings 2 µA, 4.07 µW (4.8x) | crossings 5 µA, 9.19 µW (2.1x) | crossings 5 µA, 9.47 µW (2.1x) |
 | NoMAD session 2, cheapest match, NEF 4 | crossings 1 µA, 3.43 µW (5.7x) | crossings 2 µA, 3.79 µW (5.2x) | crossings 2 µA, 3.79 µW (5.2x) | crossings 2 µA, 4.07 µW (4.8x) | crossings 5 µA, 9.19 µW (2.1x) |
+| NoMAD session 2, cheapest match, NEF 4, corner quoted at 0.25 µA, scaled with current | crossings 1 µA, 3.43 µW (5.7x) | crossings 2 µA, 4.07 µW (4.8x) | crossings 2 µA, 4.07 µW (4.8x) | crossings 10 µA, 18.06 µW (1.1x) | crossings 10 µA, 18.06 µW (1.1x) |
 | NoMAD session 2, cheapest match, NEF 6 below 10 µA | crossings 5 µA, 9.19 µW (2.1x) | crossings 5 µA, 9.19 µW (2.1x) | crossings 5 µA, 9.19 µW (2.1x) | crossings 5 µA, 9.19 µW (2.1x) | crossings 10 µA, 18.06 µW (1.1x) |
 | NoMAD session 2, cheapest match, NEF 6 below 1 µA | crossings 1 µA, 3.43 µW (5.7x) | crossings 2 µA, 3.79 µW (5.2x) | crossings 2 µA, 3.79 µW (5.2x) | crossings 2 µA, 4.07 µW (4.8x) | crossings 5 µA, 9.19 µW (2.1x) |
 | NoMAD session 2, cheapest match, NEF 10 below 10 µA | crossings 10 µA, 18.06 µW (1.1x) | crossings 10 µA, 18.06 µW (1.1x) | crossings 10 µA, 18.06 µW (1.1x) | crossings 10 µA, 18.06 µW (1.1x) | crossings 10 µA, 18.06 µW (1.1x) |
 | NoMAD session 2, cheapest match, NEF 10 below 1 µA | crossings 1 µA, 3.43 µW (5.7x) | crossings 2 µA, 3.79 µW (5.2x) | crossings 2 µA, 3.79 µW (5.2x) | crossings 2 µA, 4.07 µW (4.8x) | crossings 5 µA, 9.19 µW (2.1x) |
+| Fine scan, 0.48 µW chain, U3 ridge readout | misses from f_c 140 Hz at NEF 4, or from NEF 4.4 with no 1/f | | | | |
 | Unstressed case reproduces the U3 table above | yes | | | | |
 <!-- END U3_SENSITIVITY -->
 
 This table is generated from
 [results/u3_sensitivity.json](results/u3_sensitivity.json) by `make readme`;
-`make u3-sensitivity` reruns the sweep (about an hour).
+`make u3-sensitivity` recomputes the cases whose code or settings changed
+(about two hours for all of them; `ARGS=--fresh` forces it).
 
-1. **The 0.48 µW claim is fragile.** It holds with NEF 4 and a 1/f corner up to
-   100 Hz, and there only just (R² 0.440 against a threshold of 0.439, inside
-   one noise-draw SD). From a 300 Hz corner, or at NEF 6 with no 1/f noise at
-   all, the 0.25 µA chain no longer matches the conventional one.
-2. **The direction mostly survives.** In 22 of the 25 cases the cheapest match
-   on Nason is still an SBP chain, at 0.25 to 5 µA; the other three combine SBP
-   and crossings at 1 to 5 µA. If only the sub-microampere amplifiers are
-   worse, the cheapest match is always SBP at 1 µA or less and the saving never
-   drops below 10.3×. If every amplifier below 10 µA gets NEF 10, it falls to
-   2.1×.
-3. **On NoMAD the crossings winners shift by one current step.** With NEF 4 the
-   saving falls from 4.8× and 5.7× to 2.1× at a 3 kHz corner. A worse NEF
-   below 1 µA changes nothing there, because every NoMAD winner already uses
-   1 µA or more.
-4. **What would settle it is a measurement**, not a model: the NEF and 1/f
-   corner of a real amplifier at 250 to 500 nA. The fixed corner used here is
-   pessimistic for low currents: with input transistors of a fixed size the
-   corner scales with current, so a 1 kHz corner at 10 µA becomes 25 Hz at
-   250 nA. Details in
+1. **The 0.48 µW claim is fragile.** With U3's ridge readout it holds with
+   NEF 4 up to a 1/f corner of 130 Hz and misses from 140 Hz, or from a
+   white-noise NEF of 4.4 (fine scan). At 100 Hz it passes by 0.0016 in R²,
+   less than a twentieth of the width of the paired 95 % interval that the
+   same comparison gets with U4's Wiener filter: the pass is not resolved. Both thresholds correspond to the same NEF measured the
+   datasheet way (1/f included), about 3.85 for this amplifier, against 3.53
+   in the model; that is the number a measurement would have to beat.
+2. **The verdict depends on the decoder.** With U4's Wiener filter the same
+   chain keeps 95.9 % of the conventional chain's R² at a 300 Hz corner and
+   still matches; it misses at 1 kHz (86.9 %) and at NEF 6 (90.3 %), where the
+   paired interval excludes zero.
+3. **SBP stays the cheaper feature; the factor of 40 does not survive.** On
+   Nason the cheapest SBP-only chain never costs more than the cheapest
+   crossings-only chain, in all 29 cases, but it needs more current: 0.5 µA
+   for a 300 Hz corner or NEF 6, 1 µA for 3 kHz. If only the sub-microampere
+   amplifiers are worse, the saving never drops below 10.3×. If every
+   amplifier below 10 µA gets NEF 10, it falls to 2.1×. If the corner is
+   quoted at 250 nA and grows with current, no SBP chain below 10 µA matches
+   from a 1 kHz corner: the cheapest match is SBP and crossings together at
+   1 µA (8.0×), and at 3 kHz only the 10 µA amplifier remains (1.1×).
+4. **On NoMAD the crossings winners move up by one or two current steps.**
+   Session 1 moves from 2 to 5 µA, session 2 from 1 to 2 and then 5 µA; with
+   NEF 4 and a fixed corner the saving falls from 4.8× and 5.7× to 2.1× at
+   3 kHz, and to 1.1× under the harsh NEF 10 bound. A worse NEF below 1 µA
+   changes nothing there, because every NoMAD winner already uses 1 µA or
+   more.
+5. **What would settle it is a measurement**, not a model: the NEF (1/f
+   included) and the 1/f corner of a real 300 Hz to 1 kHz amplifier at 250 nA
+   to 1 µA, and how the corner moves with current. Details in
    [docs/U3_design.md](docs/U3_design.md#7-sensitivity-1f-noise-and-a-worse-nef).
 
 ![The 0.48 µW chain's R² and each dataset's cheapest matching chain against 1/f corner and NEF](figures/u3_sensitivity.png)
 
-*Top left: held-out R² of the 0.25 µA SBP chain on Nason for NEF 4, 6 and 10
-against the 1/f corner, with the conventional chain and the 95 % match
-threshold. Other panels: power of the cheapest matching chain on each dataset;
-solid lines give the worse NEF to every amplifier below 10 µA, dashed only
-below 1 µA.*
+*Top left: held-out R² of the 0.25 µA SBP chain on Nason as a share of the
+conventional chain's, for white-noise NEF 4, 6 and 10 against the 1/f corner,
+with U3's ridge readout (solid) and U4's Wiener filter (dashed, with the paired
+95 % interval), and the 95 % match threshold. Other panels: power of the
+cheapest matching chain on each dataset; solid lines give the worse NEF to
+every amplifier below 10 µA, dashed only below 1 µA, triangles the corner
+quoted at 0.25 µA and grown with current.*
 
 ### U4: does the choice survive better decoders?
 
@@ -434,9 +457,11 @@ by `make readme`.
 
 Four findings:
 
-1. **U3's choice survives every decoder.** On Nason the 0.48 µW chain keeps 93
-   to 101 % of the conventional chain's R², and with the three tuned decoders
-   the paired difference includes zero. The better the decoder, the less the
+1. **U3's choice survives the three tuned decoders.** On Nason the 0.48 µW
+   chain keeps 93 to 101 % of the conventional chain's R². With the Wiener
+   filter, Kalman filter and GRU the paired difference includes zero. With U3's
+   own ridge readout under U4's folds it loses 7 % (−0.033 [−0.057, −0.010]),
+   beyond the 5 % rule U3 used to pick it. The better the decoder, the less the
    cheap chain loses.
 2. **On finger movements, the decoder matters more than the front end.** The
    GRU scores 0.72 on the 0.48 µW chain where the best linear decoder scores

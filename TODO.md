@@ -118,9 +118,11 @@ Carried forward from U1:
 - [x] **Aliasing belongs to U2's ADC model.** Done: the emulator's
       `alias_zones` folds amplifier noise from above the Nyquist frequency back
       in, and the ADC samples with no digital filter in front.
-- [ ] **No 1/f noise in the amplifier model.** Small in the spike band (about
+- [x] **No 1/f noise in the amplifier model.** Small in the spike band (about
       4 % of noise power for a 100 Hz corner, hand estimate), large below
-      300 Hz. Add it before any LFP-band result.
+      300 Hz. (Done: `Lna.flicker_corner_hz`, checked against ngspice; in the
+      winner's 300 Hz to 1 kHz band a corner of about 140 Hz is enough to stop
+      it matching, `docs/U3_design.md` section 7.)
 - [x] **Rails are a hard clip.** U5 needs saturation recovery.
 - [ ] **Harrison's supply voltage is unverified.** The 5 V that gives 16 µA and
       NEF 4.0 is from memory; the full text was not reachable. Check the paper.
@@ -186,7 +188,11 @@ Done-criterion: accuracy-versus-µW Pareto plot on held-out sessions.
       README table; `docs/U3_design.md` with four prediction checks; `make u3-key`
 
 Key number: 0.48 µW per channel (SBP, 250 nA amplifier, 8 bits, 2 kS/s) decodes
-finger velocity within 5 % of a 19.6 µW conventional chain.
+finger velocity within 5 % of a 19.6 µW conventional chain, *if* the 250 nA
+amplifier's measured NEF (1/f included) is below about 3.85; otherwise the
+cheapest match is SBP at 0.5 to 1 µA, 10 to 21 times less, or down to 2 to 8
+times less under the harsher assumptions (`docs/U3_design.md` section 7, review
+in `docs/review_notes.md`).
 
 Qualification on the done-criterion: "held-out" is held-out blocks of trials
 within a session. Across the two NoMAD sessions a fixed decoder scores R² of
@@ -203,11 +209,13 @@ Carried forward from U3:
       in the same µW terms so they can be added to this budget.
 - [ ] **NEF is assumed constant from 25 nA to 20 µA.** Check the 250 nA operating
       point against a published sub-microwatt amplifier before quoting 0.48 µW
-      outside this project.
+      outside this project. (Swept in `make u3-sensitivity`: the claim needs a
+      white-noise NEF below 4.4 with no 1/f. Still open: a measured amplifier,
+      and how its 1/f corner moves with current.)
 - [ ] **The bridge was checked at one current (0.5 µA) on simulated data.** It is
       slightly pessimistic for crossings and slightly optimistic for SBP.
 - [x] **U4 must repeat the SBP-versus-crossings comparison with the Kalman
-      filter and GRU** (done in U4: the choice survives every decoder), at least at the conventional chain and the winner.
+      filter and GRU** (done in U4: the choice survives the three tuned decoders; with U3's ridge readout under U4's folds it loses 7 %, beyond U3's own 5 % rule), at least at the conventional chain and the winner.
 - [x] **U6: a fixed decoder does not transfer across NoMAD's sessions**
       (R² -0.01 and -0.07). No front-end choice fixes that. (done in U6: the
       channel-to-neuron map changed; 10 aligned latents lift the Wiener filter
@@ -232,7 +240,8 @@ Done-criterion: R² per configuration with confidence intervals.
       table; `docs/U4_design.md` with four prediction checks; `make u4-key`
 
 Key number: on Nason the 0.48 µW chain keeps 93 to 101 % of the conventional
-chain's R² under every decoder; with the GRU it scores 0.720 [0.695, 0.744]
+chain's R² across the four decoders (93 %, with U3's ridge readout, is beyond
+the 5 % match rule); with the GRU it scores 0.720 [0.695, 0.744]
 against 0.713 [0.689, 0.737].
 
 Carried forward from U4:

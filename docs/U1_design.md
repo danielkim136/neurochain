@@ -156,8 +156,13 @@ artifacts make it the central problem of U5.
 A chopper modulates the signal above the amplifier's 1/f noise corner before
 amplifying and demodulates after. It is the standard fix for 1/f noise and
 offset in the LFP band. The spike band starts at 300 Hz, above a typical 1/f
-corner, so a chopper would buy little here and costs input impedance and ripple.
-It becomes relevant if a later unit wants LFP features.
+corner, so for the 300 Hz to 7.5 kHz chain a chopper would buy little and costs
+input impedance and ripple. It becomes relevant if a later unit wants LFP
+features. **Revised after U7:** for U3's narrowband chain (300 Hz to 1 kHz at
+250 nA) this was wrong. `docs/U3_design.md` section 7 finds that a 1/f corner
+of about 140 Hz already stops that chain matching the conventional one,
+so chopping, or larger input transistors (whose 1/f density falls with gate
+area), is the mitigation to evaluate before quoting 0.48 µW.
 
 ### 3.6 Emulator: causal, seeded, noise shaped by the network
 

@@ -57,7 +57,7 @@ u3-key: ## U3: print the key numbers (add ARGS="--nef 2" to change a power const
 	uv run python scripts/u3_key_number.py $(ARGS)
 
 u3-sensitivity: ## U3 rerun under 1/f noise and worse NEF: JSON, figure, netlist (about an hour; needs `make mearec`, Nason and NoMAD data)
-	uv run python scripts/u3_sensitivity.py
+	uv run python scripts/u3_sensitivity.py $(ARGS)
 
 u4: ## U4: three decoders with confidence intervals, figures, metrics and README table (about three minutes)
 	uv run python scripts/u4_figures.py

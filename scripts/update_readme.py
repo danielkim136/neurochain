@@ -956,26 +956,35 @@ def u7_table(m: dict[str, Any]) -> str:
 def u3_sensitivity_table(m: dict[str, Any]) -> str:
     """Build the U3 sensitivity table from ``results/u3_sensitivity.json``."""
     corners = m["flips"]["corners_hz"]
-    nefs = sorted({c["nef"] for c in m["cases"]})
     name = m["headline_dataset"]
 
-    def case(nef: float, corner: float, below: float = 10.0) -> dict[str, Any]:
-        key = (nef, below, corner)
+    def key(c: dict[str, Any]) -> tuple[float, float, str]:
+        return (c["nef"], c.get("nef_below_ua", 10.0), c.get("corner_scaling", "fixed"))
+
+    def case(nef: float, corner: float, below: float = 10.0, scaling: str = "fixed") -> dict:
+        if corner == 0:
+            scaling = "fixed"  # a zero corner is the same case under either scaling
         return next(
             c
             for c in m["cases"]
-            if (c["nef"], c.get("nef_below_ua", 10.0), c["flicker_corner_hz"]) == key
+            if key(c) == (nef, below, scaling) and c["flicker_corner_hz"] == corner
         )
 
-    lines_of = sorted(
-        {(c["nef"], c.get("nef_below_ua", 10.0)) for c in m["cases"]}, key=lambda k: (k[0], -k[1])
-    )
+    lines_of = sorted({key(c) for c in m["cases"]}, key=lambda k: (k[0], -k[1], k[2] != "fixed"))
+    nefs = sorted({k[0] for k in lines_of})
+    base = case(4.0, 0.0)["datasets"][name]
 
     def head(corner: float) -> str:
         return "no 1/f" if corner == 0 else f"f_c {corner:g} Hz"
 
-    base = case(4.0, 0.0)["datasets"][name]
-    lines = [
+    def describe(k: tuple[float, float, str]) -> str:
+        nef, below, scaling = k
+        text = f"NEF {nef:g}" + ("" if nef == 4.0 else f" below {below:g} µA")
+        return text + (
+            "" if scaling == "fixed" else f", corner quoted {scaling}, scaled with current"
+        )
+
+    out = [
         "| | " + " | ".join(head(c) for c in corners) + " |",
         "|---" * (len(corners) + 1) + "|",
     ]
@@ -984,9 +993,23 @@ def u3_sensitivity_table(m: dict[str, Any]) -> str:
         for corner in corners:
             h = case(nef, corner)["datasets"][name]["headline"]
             cells.append(f"{h['r2']:.3f}" + ("" if h["meets_target"] else ", misses"))
-        lines.append(
-            f"| Nason, R² of the 0.48 µW chain, NEF {nef:g} "
+        out.append(
+            f"| Nason, R² of the 0.48 µW chain, U3 ridge readout, NEF {nef:g} "
             f"(match needs {base['target_r2']:.3f}) | " + " | ".join(cells) + " |"
+        )
+    for nef in nefs:
+        cells = []
+        for corner in corners:
+            w = case(nef, corner)["datasets"][name]["headline"]["wiener"]
+            cells.append(
+                f"{w['share']:.1%} [{w['low']:+.3f}, {w['high']:+.3f}]"
+                + ("" if w["meets_target"] else ", misses")
+            )
+        out.append(
+            f"| Nason, 0.48 µW chain with U4's Wiener filter, NEF {nef:g}: share of the "
+            "conventional chain's R² [paired 95 % interval on the difference] | "
+            + " | ".join(cells)
+            + " |"
         )
     labels = {
         "nason": "Nason",
@@ -996,25 +1019,28 @@ def u3_sensitivity_table(m: dict[str, Any]) -> str:
     for dataset, label in labels.items():
         if dataset not in case(4.0, 0.0)["datasets"]:
             continue
-        for nef, below in lines_of:
+        for k in lines_of:
             cells = []
             for corner in corners:
-                d = case(nef, corner, below)["datasets"][dataset]
+                d = case(k[0], corner, k[1], k[2])["datasets"][dataset]
                 w = d["winner"]
                 cells.append(
                     f"{w['feature'].replace('sbp', 'SBP')} {w['i_total_ua']:g} µA, "
                     f"{w['total_uw']:.2f} µW ({d['saving']:.1f}x)"
                 )
-            where = "" if nef == 4.0 else f" below {below:g} µA"
-            lines.append(
-                f"| {label}, cheapest match, NEF {nef:g}{where} | " + " | ".join(cells) + " |"
-            )
-    lines.append(
-        f"| Unstressed case reproduces the U3 table above | {'yes' if m['matches_u3'] else 'NO'} "
-        + "| " * (len(corners) - 1)
-        + "|"
+            out.append(f"| {label}, cheapest match, {describe(k)} | " + " | ".join(cells) + " |")
+    scan = m["scan"]
+    blank = " |" * (len(corners) - 1)
+    out.append(
+        f"| Fine scan, 0.48 µW chain, U3 ridge readout | misses from f_c "
+        f"{scan['fails_at_corner_hz']:g} Hz at NEF 4, or from NEF {scan['fails_at_nef']:g} "
+        f"with no 1/f |{blank}"
     )
-    return "\n".join(lines)
+    out.append(
+        "| Unstressed case reproduces the U3 table above | "
+        f"{'yes' if m['matches_u3'] else 'NO'} |{blank}"
+    )
+    return "\n".join(out)
 
 
 TABLES = {

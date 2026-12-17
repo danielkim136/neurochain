@@ -22,6 +22,8 @@ number is reported here and is the subject of U6.
 from __future__ import annotations
 
 import itertools
+import os
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import asdict, dataclass, replace
 from typing import Any
 
@@ -74,16 +76,22 @@ class AmplifierStress:
             (the default) makes every cheaper amplifier worse; 1 µA confines
             the worse NEF to the sub-microampere amplifiers, where NEF 4 is
             the extrapolation.
+        corner_at_a: ``None``: the corner is ``flicker_corner_hz`` at every
+            current. A current: the corner is ``flicker_corner_hz`` at that
+            current and scales in proportion to current elsewhere, which is
+            what input transistors of one fixed size do (the 1/f density stays,
+            the white density falls as ``1/I``).
     """
 
     nef: float | None = None
     flicker_corner_hz: float = 0.0
     nef_below_a: float = 10.0e-6
+    corner_at_a: float | None = None
 
     @property
     def is_baseline(self) -> bool:
         """Whether this is U3's own amplifier model."""
-        return self.nef is None and self.flicker_corner_hz == 0.0
+        return self.nef is None and self.flicker_corner_hz == 0.0  # corner_at_a scales zero
 
 
 @dataclass(frozen=True)
@@ -131,7 +139,10 @@ def amplifier_noise(
     nef = model.nef
     if stress.nef is not None and i_total_a < stress.nef_below_a:
         nef = stress.nef
-    return nef, stress.flicker_corner_hz
+    corner = stress.flicker_corner_hz
+    if stress.corner_at_a is not None:
+        corner *= i_total_a / stress.corner_at_a
+    return nef, corner
 
 
 def wideband_frontend(
@@ -657,60 +668,124 @@ def input_range_check(
     }
 
 
+def score_row(
+    config: U3Config,
+    crossings: dict[tuple[float, int, float], dict[str, float]],
+    background: tuple[FloatArray, FloatArray],
+    sets: list[DecodingSet],
+    position: int,
+) -> dict[str, Any]:
+    """Degrade and decode one configuration of the grid on every dataset.
+
+    Each configuration draws from its own random stream, seeded by its position
+    in the grid, so a row comes out the same whether it is computed alone, in
+    order, or in a worker process.
+
+    Returns:
+        The row (power, degradation, R² per dataset), or ``{"infeasible":
+        reason}`` if the configuration cannot be built.
+    """
+    chain = grid(config)[position]
+    rng = np.random.default_rng([config.seed, position])
+    try:
+        degradation = degradation_of(chain, crossings, background, config.power, config.stress)
+    except BandwidthError as reason:
+        return {"infeasible": {"label": chain.label, "reason": str(reason)}}
+    row: dict[str, Any] = {
+        "label": chain.label,
+        "feature": chain.feature,
+        "i_total_ua": chain.i_total_a * 1e6,
+        "bits": chain.bits,
+        "fs_hz": chain.fs_hz,
+        "bit_rate_bps": chain.bit_rate_bps,
+        **chain_power(chain, config.power).as_microwatts(),
+        **asdict(degradation),
+        "r2": {},
+    }
+    stochastic = (
+        degradation.p_keep < 1.0
+        or degradation.extra_rate_hz > 0.0
+        or degradation.sbp_noise_ratio > 1.0
+    )
+    for data in sets:
+        scores = []
+        for _ in range(config.n_repeats if stochastic else 1):
+            features = features_for(data, chain, degradation, rng)
+            if features is None:
+                break
+            scores.append(decode(data, features))
+        if scores:
+            row["r2"][data.name] = {
+                "mean": float(np.mean(scores)),
+                "sd": float(np.std(scores)),
+                "n": len(scores),
+            }
+    return row
+
+
+_WORKER: dict[str, Any] = {}
+_BLAS_THREAD_VARIABLES = (
+    "OMP_NUM_THREADS",
+    "OPENBLAS_NUM_THREADS",
+    "MKL_NUM_THREADS",
+    "VECLIB_MAXIMUM_THREADS",
+)
+
+
+def _init_worker(*shared: Any) -> None:
+    _WORKER["shared"] = shared
+
+
+def _score_in_worker(position: int) -> dict[str, Any]:
+    config, crossings, background, sets = _WORKER["shared"]
+    return score_row(config, crossings, background, sets, position)
+
+
 def score_grid(
     config: U3Config,
     crossings: dict[tuple[float, int, float], dict[str, float]],
     background: tuple[FloatArray, FloatArray],
     sets: list[DecodingSet],
+    *,
+    max_workers: int = 1,
 ) -> tuple[list[dict[str, Any]], list[dict[str, str]]]:
     """Degrade and decode every configuration in the grid on every dataset.
+
+    Args:
+        config: The U3 analysis.
+        crossings: From :func:`measure_crossings`.
+        background: From :func:`background_psd`.
+        sets: Decoding datasets.
+        max_workers: Score configurations in this many worker processes (the
+            datasets are sent to each once). The result does not depend on it.
 
     Returns:
         ``(rows, infeasible)``: one row per buildable configuration (power,
         degradation, R² per dataset), and the configurations that cannot be
         built, with the reason.
     """
-    rows: list[dict[str, Any]] = []
-    infeasible: list[dict[str, str]] = []
-    for position, chain in enumerate(grid(config)):
-        # Each configuration draws from its own stream, so a single row can be
-        # recomputed without rerunning the rest.
-        rng = np.random.default_rng([config.seed, position])
+    positions = range(len(grid(config)))
+    shared = (config, crossings, background, sets)
+    if max_workers <= 1:
+        results = [score_row(*shared, position) for position in positions]
+    else:
+        # One BLAS thread per worker: workers read these when numpy loads, and
+        # several workers each starting a thread per core only contend.
+        saved = {name: os.environ.get(name) for name in _BLAS_THREAD_VARIABLES}
+        os.environ.update(dict.fromkeys(_BLAS_THREAD_VARIABLES, "1"))
         try:
-            degradation = degradation_of(chain, crossings, background, config.power, config.stress)
-        except BandwidthError as reason:
-            infeasible.append({"label": chain.label, "reason": str(reason)})
-            continue
-        row: dict[str, Any] = {
-            "label": chain.label,
-            "feature": chain.feature,
-            "i_total_ua": chain.i_total_a * 1e6,
-            "bits": chain.bits,
-            "fs_hz": chain.fs_hz,
-            "bit_rate_bps": chain.bit_rate_bps,
-            **chain_power(chain, config.power).as_microwatts(),
-            **asdict(degradation),
-            "r2": {},
-        }
-        stochastic = (
-            degradation.p_keep < 1.0
-            or degradation.extra_rate_hz > 0.0
-            or degradation.sbp_noise_ratio > 1.0
-        )
-        for data in sets:
-            scores = []
-            for _ in range(config.n_repeats if stochastic else 1):
-                features = features_for(data, chain, degradation, rng)
-                if features is None:
-                    break
-                scores.append(decode(data, features))
-            if scores:
-                row["r2"][data.name] = {
-                    "mean": float(np.mean(scores)),
-                    "sd": float(np.std(scores)),
-                    "n": len(scores),
-                }
-        rows.append(row)
+            with ProcessPoolExecutor(
+                max_workers=max_workers, initializer=_init_worker, initargs=shared
+            ) as pool:
+                results = list(pool.map(_score_in_worker, positions))
+        finally:
+            for name, value in saved.items():
+                if value is None:
+                    os.environ.pop(name, None)
+                else:
+                    os.environ[name] = value
+    rows = [r for r in results if "infeasible" not in r]
+    infeasible = [r["infeasible"] for r in results if "infeasible" in r]
     return rows, infeasible
 
 

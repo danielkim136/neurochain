@@ -114,7 +114,7 @@ make u2        # U2 figures, metrics, README table (needs `make mearec` + Nason 
 make u2-key    # U2 key numbers; ARGS="--bits 6" changes one setting
 make u3        # U3 sweep, figures, metrics, README table (about four minutes)
 make u3-key    # U3 key numbers; ARGS="--nef 2" changes a power-model constant
-make u3-sensitivity  # U3 rerun under 1/f corner x NEF (25 cases, about an hour; reuses cases already in results/u3_sensitivity.json, --fresh in the script recomputes)
+make u3-sensitivity  # U3 rerun under 1/f corner x NEF (29 cases, about two hours; reuses stored cases only if the code fingerprint and settings match; ARGS=--fresh recomputes all)
 make u4        # U4 decoders, figures, metrics, README table (about three minutes)
 make u4-key    # U4 key numbers; ARGS="--gru-hidden 8" changes one decoder setting
 make u5        # U5 figures, metrics, netlist, README table; about a minute; needs ngspice, `make mearec`, Nason data
@@ -200,13 +200,18 @@ Run Python through uv: `uv run python ...`, `uv run pytest`.
   penalises being different, not being worse.
 - **Winning path:** SBP from a 300 Hz to 1 kHz amplifier at 250 nA, 8 bits,
   2 kS/s: 0.48 µW per channel. U7 implements it in RTL (`rtl/`).
-- **The winning path is conditional** (`docs/U3_design.md` section 7): it
-  matches the conventional chain only with NEF 4 and a 1/f corner of 100 Hz or
-  less at 250 nA. With a worse amplifier the cheapest match is SBP at 0.5 to
-  1 µA (10 to 21 times less power). Quote it with that condition.
+- **The winning path is conditional** (`docs/U3_design.md` section 7): with
+  U3's readout it matches the conventional chain only if the 250 nA
+  amplifier's measured NEF (1/f included) is below about 3.85: white-noise
+  NEF 4 with a corner below about 140 Hz, or a white-noise NEF below 4.4. With
+  a worse amplifier the cheapest match is SBP at 0.5 to 1 µA (10 to 21 times
+  less power), down to 2 to 8 times under the harsh bounds. Quote it with that
+  condition. The independent review is answered in `docs/review_notes.md`.
 - **1/f noise:** `Lna.flicker_corner_hz` (default 0, so U1 to U7 are unchanged);
   `u3.AmplifierStress` applies a worse NEF or a corner to chains below the
-  10 µA reference, never to the reference.
+  10 µA reference, never to the reference; `corner_at_a` grows the corner in
+  proportion to current from a stated anchor. "NEF" in the sweep is the
+  white-noise NEF; `FrontEnd.nef()` measures the datasheet kind.
 - **Held-out** means contiguous blocks of trials within a session. NoMAD's two
   sessions do not support cross-session evaluation with a fixed decoder.
 
