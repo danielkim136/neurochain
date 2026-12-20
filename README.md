@@ -685,7 +685,7 @@ Minimum tool versions:
 |---|---|---|---|
 | Verilator | 5.020 | 5.020 (Ubuntu 24.04), 5.054 | `--trace-saif`, used only for the gate-level power estimate, needs 5.036; with an older Verilator those two tests skip and `make u7` stops with a message saying so |
 | Yosys | 0.33 | 0.33 (Ubuntu 24.04), 0.71 | |
-| nextpnr-ecp5 | Ubuntu 24.04's package | 0.11.1, and Ubuntu 24.04's package in CI | |
+| nextpnr-ecp5 | 0.6 | 0.6 (Ubuntu 24.04), 0.11.1 | |
 | ngspice | 42 | 42 (Ubuntu 24.04), 45, 47 | |
 
 On Ubuntu 24.04 `sudo apt-get install ngspice verilator yosys nextpnr-ecp5`

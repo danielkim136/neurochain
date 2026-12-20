@@ -300,7 +300,9 @@ Run Python through uv: `uv run python ...`, `uv run pytest`.
 ## Toolchain status
 
 Minimum versions (README table): Verilator 5.020 (5.036 for SAIF), Yosys
-0.33, ngspice 42; checked locally with Verilator 5.020 and Yosys 0.33 built from
+0.33, nextpnr-ecp5 0.6, ngspice 42: Ubuntu 24.04's packages, which the CI job
+`reproduce-offline` installs (green from 2026-12-20, only the two SAIF tests
+skip); also checked locally with Verilator 5.020 and Yosys 0.33 built from
 source. Verilator builds use one verilation thread and no ccache (5.020 races
 and mixes up clang PCH files otherwise); `bit` parameters are passed as sized
 literals (`-GSHIFT_ADD=1'b1`).

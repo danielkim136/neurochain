@@ -20,9 +20,15 @@ from neurochain.rtl import tools
 from neurochain.rtl.spec import ChainSpec
 from neurochain.rtl.stimulus import synthetic_stimulus
 
+HAVE_TOOLS = tools.tools_available("verilator", "yosys", "nextpnr-ecp5")
+# Name the missing piece: `make reproduce-offline` accepts only the SAIF skip.
 needs_tools = pytest.mark.skipif(
-    not (tools.tools_available("verilator", "yosys", "nextpnr-ecp5") and tools.saif_supported()),
-    reason="needs verilator 5.036 or newer (SAIF for the power estimate), yosys and nextpnr-ecp5",
+    not (HAVE_TOOLS and tools.saif_supported()),
+    reason=(
+        "the power estimate needs Verilator 5.036 or newer (--trace-saif)"
+        if HAVE_TOOLS
+        else "needs verilator, yosys and nextpnr-ecp5"
+    ),
 )
 ROWS = (
     "RTL against Python",

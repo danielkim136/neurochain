@@ -66,7 +66,7 @@ What opening the files showed, for the units that use them:
 - [x] **Nason in-vivo broadband is the only µV-scaled real recording so far**
       (10 s, one channel, 30 kHz, three sorted units). Used in U1: its
       spike-band noise is 13.2 µV, 4.4 times the front-end model's floor.
-- [x] **CI on GitHub:** green on `github.com/dvntekim/neurochain`, including the
+- [x] **CI on GitHub:** green on `github.com/danielkim136/neurochain`, including the
       U1 commit (d248678), where the ngspice tests ran on Linux with ngspice 45
       and passed.
 - [ ] **CI housekeeping:** GitHub warns that `actions/checkout@v4` and
@@ -365,6 +365,24 @@ Carried forward from U7:
 - [ ] **7. CI has no Verilator, Yosys or nextpnr;** the tool tests skip there.
 - [ ] **8. Verify the Horowitz (2014) energy table** (0.1 pJ per 32-bit add).
 - [ ] **9. One template per stimulation amplitude** (U5's existing carried-forward item).
+
+## M5: make the result usable by others (before U8)
+
+Why and in what order: `docs/positioning.md`. Done-criterion: an outside
+engineer can enter an amplifier's NEF, 1/f corner and current and get µW per
+channel plus R² with an interval, from one command and from the results site.
+
+- [x] Cite Even-Chen et al. (2020) and position against it (`docs/positioning.md`)
+- [ ] Positioning line and comparison table in README and on the results site
+- [ ] `neurochain.budget.evaluate` + `make budget`: reproduces the 29 cached
+      sensitivity cases exactly; synthetic-data test without downloads
+- [ ] Spec map: NEF × 1/f corner × current pass/fail regions with iso-µW lines,
+      `make` target, on the results site
+- [ ] Published amplifiers on the spec map, each value with DOI and table or
+      figure reference, checked by the owner against the paper
+- [ ] Four-page technical note (PDF)
+- [ ] Decide whether U8 stays a bring-up exercise or measures a low-current
+      front end's noise (`docs/positioning.md` section 5)
 
 ## U8: hardware design (for later)
 
