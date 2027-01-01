@@ -1,7 +1,7 @@
 # NeuroChain build units
 
 Units are done in order. Each ends at its done-criterion, not on a date.
-After each unit: commit, update README.md and this file, write the summary.
+After each unit: commit, update README.md, docs/results.md and this file, write the summary.
 
 Every unit also ships its learning artifacts: `docs/Ux_design.md`, a script or
 test that prints the key number, and three prediction checks with measured
@@ -69,9 +69,8 @@ What opening the files showed, for the units that use them:
 - [x] **CI on GitHub:** green on `github.com/danielkim136/neurochain`, including the
       U1 commit (d248678), where the ngspice tests ran on Linux with ngspice 45
       and passed.
-- [ ] **CI housekeeping:** GitHub warns that `actions/checkout@v4` and
-      `astral-sh/setup-uv@v6` target the deprecated Node 20 runtime. Bump both
-      when newer majors are confirmed.
+- [x] **CI housekeeping:** `actions/checkout` and `astral-sh/setup-uv` moved to
+      v7, off the deprecated Node 20 runtime.
 - [x] **Causal filtering:** U0's figures use zero-phase filters. A causal filter
       of the same order loses 60 % of threshold crossings. From U2 on every
       implant path is causal. U2 found the loss belonged to that 4th-order
@@ -124,8 +123,9 @@ Carried forward from U1:
       winner's 300 Hz to 1 kHz band a corner of about 140 Hz is enough to stop
       it matching, `docs/U3_design.md` section 7.)
 - [x] **Rails are a hard clip.** U5 needs saturation recovery.
-- [ ] **Harrison's supply voltage is unverified.** The 5 V that gives 16 µA and
-      NEF 4.0 is from memory; the full text was not reachable. Check the paper.
+- [ ] **Harrison's supply voltage is unverified.** The measured NEF of 4.0 and a
+      1/f corner of about 100 Hz were confirmed in the open copy on 2027-01-01;
+      the 5 V supply was not legible there.
 
 ## U2: ADC and features — DONE
 
@@ -185,13 +185,13 @@ Done-criterion: accuracy-versus-µW Pareto plot on held-out sessions.
 - [x] Sweep of 151 configurations (36 infeasible), decoded on the Nason online
       data and both NoMAD sessions with blocked cross-validation
 - [x] Pareto plot, power breakdown and bridge figures; `results/u3_metrics.json`;
-      README table; `docs/U3_design.md` with four prediction checks; `make u3-key`
+      results table; `docs/U3_design.md` with four prediction checks; `make u3-key`
 
 Key number: 0.48 µW per channel (SBP, 250 nA amplifier, 8 bits, 2 kS/s) decodes
 finger velocity within 5 % of a 19.6 µW conventional chain, *if* the 250 nA
 amplifier's measured NEF (1/f included) is below about 3.85; otherwise the
-cheapest match is SBP at 0.5 to 1 µA, 10 to 21 times less, or down to 2 to 8
-times less under the harsher assumptions (`docs/U3_design.md` section 7, review
+cheapest match is SBP at 0.5 to 1 µA, 10 to 21 times less, falling to 1.1 times
+less in the harshest of the 29 cases (`docs/U3_design.md` section 7, review
 in `docs/review_notes.md`).
 
 Qualification on the done-criterion: "held-out" is held-out blocks of trials
@@ -291,8 +291,7 @@ Carried forward from U5:
       1 ms discharge and 0.3 S/m conductivity are assumptions. Verify before quoting.
 - [ ] **Not modelled:** lead-to-lead coupling inside the implant, a nonlinear pseudo-resistor,
       stimulus-evoked spikes, amplitude-modulated stimulation (one template per level).
-- [ ] **The new ngspice transient tests have run only on macOS ngspice 47**; confirm CI
-      (ngspice 45, Linux).
+- [x] **The ngspice transient tests run in CI** (Ubuntu 24.04, ngspice 42).
 
 ## U6: aging stress test (C) — DONE
 
@@ -328,7 +327,7 @@ Carried forward from U6:
       and is worse refitted (0.262).
 - [ ] **9. The SBP chain could not be tested on NoMAD** (no SBP in either session).
 - [ ] **10. Verify before quoting:** the 2.4 % per month comes from Barrese et al.'s
-      summary of Chestek et al., and the Schönemann (1966) DOI is from memory.
+      summary of Chestek et al. (The Schönemann DOI was verified on 2027-01-01.)
 
 ## U7: RTL — DONE
 
@@ -357,23 +356,23 @@ Carried forward from U7:
       bins on this data exceed 12 bits. Choose a format and recheck decoding.
 - [ ] **3. Replace the 20 fJ per memory bit assumption** with a characterised memory, at one
       supply voltage for logic and memory.
-- [ ] **4. Correct U2's handover** ("18-bit accumulator" at 2 kS/s) to 20 bits.
+- [x] **4. Correct U2's handover** ("18-bit accumulator" at 2 kS/s) to 20 bits.
 - [ ] **5. Clock and memory gating:** with silent input digital power falls only from 0.0122
       to 0.0096 µW.
 - [ ] **6. Simulate the placed-and-routed netlist and run on a board (U8);** no bitstream
       was made.
-- [ ] **7. CI has no Verilator, Yosys or nextpnr;** the tool tests skip there.
+- [x] **7. CI runs Verilator, Yosys and nextpnr;** only the two SAIF tests skip there.
 - [ ] **8. Verify the Horowitz (2014) energy table** (0.1 pJ per 32-bit add).
 - [ ] **9. One template per stimulation amplitude** (U5's existing carried-forward item).
 
 ## M5: make the result usable by others (before U8)
 
-Why and in what order: `docs/positioning.md`. Done-criterion: an outside
+Done-criterion: an outside
 engineer can enter an amplifier's NEF, 1/f corner and current and get µW per
 channel plus R² with an interval, from one command and from the results site.
 
-- [x] Cite Even-Chen et al. (2020) and position against it (`docs/positioning.md`)
-- [ ] Positioning line and comparison table in README and on the results site
+- [x] Cite Even-Chen et al. (2020) and position against it (README, "Related work")
+- [ ] The same comparison on the results site
 - [ ] `neurochain.budget.evaluate` + `make budget`: reproduces the 29 cached
       sensitivity cases exactly; synthetic-data test without downloads
 - [ ] Spec map: NEF × 1/f corner × current pass/fail regions with iso-µW lines,
@@ -382,7 +381,7 @@ channel plus R² with an interval, from one command and from the results site.
       figure reference, checked by the owner against the paper
 - [ ] Four-page technical note (PDF)
 - [ ] Decide whether U8 stays a bring-up exercise or measures a low-current
-      front end's noise (`docs/positioning.md` section 5)
+      front end's noise
 
 ## U8: hardware design (for later)
 

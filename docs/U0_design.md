@@ -2,11 +2,11 @@
 
 **Done-criterion:** spectra and spike-amplitude figures reproduce from one command.
 **Status:** met. `make u0` downloads the data, writes both figures, the metrics
-file and the README table.
+file and the results table.
 
 Every number below comes from `results/u0_metrics.json` or from
 `scripts/u0_key_number.py`. If you change the code, rerun `make u0` and the
-numbers here may be stale; the README table never is, because it is generated.
+numbers here may be stale; the table in [results.md](results.md) never is, because it is generated.
 
 ## 1. What U0 has to answer
 
@@ -162,7 +162,7 @@ the bivariate normal.
 - **Tests never need downloaded data.** `neurochain.data.synthetic` generates a
   seeded recording with known spike times. Tests that do use real data are
   marked `data` and skip without it.
-- **The README cannot drift.** Its table is generated from the metrics file,
+- **The results page cannot drift.** Its table is generated from the metrics file,
   and a test recomputes the metrics from the raw clips and compares.
 
 ## 4. What the numbers say

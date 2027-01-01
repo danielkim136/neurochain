@@ -19,10 +19,10 @@ repos:
         types: [python]
         pass_filenames: false
       - id: readme-in-sync
-        name: README tables match results/*.json
+        name: results tables match results/*.json
         entry: uv run python scripts/update_readme.py --check
         language: system
-        files: ^(README\.md|results/.*\.json|scripts/update_readme\.py)$
+        files: ^(README\.md|docs/results\.md|results/.*\.json|scripts/update_readme\.py)$
         pass_filenames: false
       - id: no-data-files
         name: no data files committed

@@ -108,7 +108,8 @@ With a 5 V supply that is 16 µA, and the formula returns NEF = 4.00. Running
 this model with those values at room temperature returns 2.20 µV. That confirms
 the NEF formula and the model's noise bandwidth agree with each other. It does
 not reproduce his transistor design, and the 5 V supply is from my memory of
-the paper, which I could not re-open this session.
+the paper. The open copy read on 2027-01-01 states the measured NEF of 4.0 and a
+1/f corner of about 100 Hz, but the supply voltage was not legible in it.
 
 *Course link, ELEC2133:* `gm`, feedback gain as an impedance ratio, noise gain,
 input-referred noise.

@@ -171,7 +171,7 @@ random draw, or the fact that there is one monkey and one person.
 Figures: `figures/u4_decoders.png`, `figures/u4_traces.png`,
 `figures/u4_cross_session.png`.
 
-### 4.1 U3's choice survives every decoder
+### 4.1 U3's choice survives the three tuned decoders
 
 R² on the conventional chain (crossings, 10 µA, 10 bits, 30 kS/s, 19.63 µW) and
 on U3's choice, with the paired difference:

@@ -28,3 +28,6 @@ obj_dir/
 .DS_Store
 .vscode/
 .idea/
+
+# Written to the working directory by MEArec
+/tmp_params_path.yaml

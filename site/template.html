@@ -1,6 +1,6 @@
 <title>NeuroChain</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Neural sensing at {{low_uw}} µW per channel: the lowest-power chain that still decodes while the implant stimulates and its electrodes age, with models, measurements and RTL.">
+<meta name="description" content="A simulation study of low-power neural sensing: how little power per channel still decodes movement while the implant stimulates and its electrodes age, and what the amplifier must achieve.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -23,12 +23,13 @@
 <main id="top">
 <section class="hero wrap">
   <div class="hero-text">
-    <p class="meta">Neural sensing chain · open source · every figure generated from the repository</p>
-    <h1>Neural sensing at {{low_uw}} µW per channel, {{power_ratio}} times less than a conventional chain</h1>
-    <p class="sub">NeuroChain models the electrode, amplifier, ADC, feature and decoder under one power model, picks the cheapest chain that still decodes, then tests it against stimulation artifacts, electrode aging and a bit-exact RTL build.</p>
+    <p class="meta">Simulation study · public data and code · every figure generated from the repository</p>
+    <h1>Neural sensing at {{low_uw}} µW per channel, if the amplifier is quiet enough</h1>
+    <p class="sub">NeuroChain models the electrode, amplifier, ADC, feature and decoder under one power model, picks the cheapest chain that still decodes, then tests it against stimulation artifacts, electrode aging and a bit-exact RTL build. The saving is {{power_ratio}} times with the assumed amplifier and {{worst_ratio}} times in the worst of {{n_cases}} amplifier cases. Nothing has been measured on hardware.</p>
     <dl class="specs">
       <div><dt>Power per channel<span>{{low_label}}</span></dt><dd>{{low_uw}} µW</dd></div>
       <div><dt>Conventional chain<span>{{conv_label}}</span></dt><dd>{{conv_uw}} µW</dd></div>
+      <div><dt>Amplifier 1/f corner needed<span>at 0.25 µA and white-noise NEF {{nef}}; not shown on silicon</span></dt><dd>&lt; {{fails_at_corner_hz}} Hz</dd></div>
       <div><dt>GRU R², finger velocity<span>Nason, held out; conventional chain {{gru_conv_r2}}</span></dt><dd>{{gru_low_r2}}</dd></div>
       <div><dt>Recovery after a pulse<span>{{example_mv}} mV artifact, to ±{{recovery_threshold_uv}} µV; ngspice {{recovery_low_spice_ms}} ms</span></dt><dd>{{recovery_low_ms}} ms</dd></div>
       <div><dt>RTL against Python<span>{{rtl_values}} values, {{rtl_channels}} channels × {{rtl_seconds}} s</span></dt><dd>{{rtl_mismatches}} mismatches</dd></div>
@@ -53,6 +54,7 @@
     <p class="meta">U3 · Co-design</p>
     <h2>Where the power goes</h2>
     <p>Figure 1 prices {{n_configs}} chain configurations (feature, amplifier current, ADC bits and sample rate; {{n_infeasible}} more cannot reach their band). The marked point is the cheapest chain within {{tolerance}} of the conventional chain's R². The amplifier is {{amp_share}} of the conventional chain, so that is where the saving comes from: spiking-band power (SBP) needs only a 300 Hz to 1 kHz band, which lets the amplifier run at 0.25 µA and the ADC at 2 kS/s.</p>
+    <p>The selected chain stops matching from a 1/f corner of {{fails_at_corner_hz}} Hz at white-noise NEF {{nef}}, or from NEF {{fails_at_nef}} with no 1/f noise. Across {{n_cases}} amplifier cases the cheapest match saves between {{worst_ratio}} and {{power_ratio}} times. <a href="{{repo_url}}/blob/main/docs/results.md#does-the-048-µw-result-survive-a-real-amplifier">Sensitivity analysis</a></p>
   </div>
   <div class="table-wrap">
     <table class="spec-table">
@@ -64,7 +66,7 @@
       </tbody>
     </table>
   </div>
-  <p class="cond"><span>Conditions</span>µW per channel · NEF {{nef}} at {{v_supply}} V · ADC {{adc_fom_fj}} fJ per step · {{multiply_pj}} pJ per operation · {{bit_pj}} pJ per radio bit · each constant an assumption, checked against tenfold changes</p>
+  <p class="cond"><span>Conditions</span>µW per channel · NEF {{nef}} at {{v_supply}} V · ADC {{adc_fom_fj}} fJ per step · {{multiply_pj}} pJ per operation · {{bit_pj}} pJ per radio bit · each constant an assumption; the ADC and radio constants were checked against changes of ten times and more</p>
   <figure class="scale-bars" aria-label="Total power to scale">
     <div class="bar-row is-low"><span>Selected</span><div class="track"><i class="fill" style="width: {{low_pct}}%"></i></div><b>{{low_uw}} µW</b></div>
     <div class="bar-row"><span>Conventional</span><div class="track"><i class="fill" style="width: {{conv_pct}}%"></i></div><b>{{conv_uw}} µW</b></div>
@@ -160,7 +162,7 @@
 
 <section id="rtl" class="wrap band">
   <div class="section-head">
-    <p class="meta">U7 · Hardware</p>
+    <p class="meta">U7 · RTL</p>
     <h2>The selected chain in RTL, bit for bit</h2>
     <p>The digital half of the chain (template canceller, high-pass filter, SBP binning) in SystemVerilog: one pipelined datapath shared by all channels, with {{rtl_state_bits}} bits of state per channel in RAM. Nothing ran on a board, and the placed-and-routed netlist was not simulated.</p>
   </div>
@@ -224,12 +226,12 @@ make site         # this page</code></pre>
       <ul class="plain">
         <li><a href="https://doi.org/10.7302/wwya-5q86">Nason et al., SBP data</a>, Deep Blue, CC BY-NC 4.0: 96 channels, finger kinematics</li>
         <li><a href="https://doi.org/10.5061/dryad.q83bk3jtp">NoMAD sessions</a>, Dryad: 192 channels, two sessions {{days_apart}} days apart</li>
-        <li><a href="https://content.neuralink.com/compression-challenge/README.html">Neuralink compression challenge</a>: 743 raw N1 clips in ADC LSB, no published gain</li>
+        <li><a href="https://web.archive.org/web/20250901131704/https://content.neuralink.com/compression-challenge/README.html">Neuralink compression challenge</a>: 743 raw N1 clips in ADC LSB, no published gain</li>
         <li><a href="https://github.com/SpikeInterface/MEArec">MEArec</a>: simulated ground truth, generated locally</li>
       </ul>
     </div>
     <div>
-      <h3>Pieces you can lift</h3>
+      <h3>Reusable parts</h3>
       <ul class="plain">
         <li><code>neurochain.frontend</code>: Randles electrode with a constant-phase element, amplifier noise model, causal front-end emulator, ngspice netlist generator</li>
         <li><code>neurochain.power</code>: per-stage µW model for amplifier, ADC, logic and radio</li>
@@ -240,6 +242,7 @@ make site         # this page</code></pre>
       </ul>
       <h3>What this does not show</h3>
       <ul class="plain">
+        <li>That a {{low_uw}} µW chain can be built. It needs a quieter amplifier at 0.25 µA than this project can show exists.</li>
         <li>No hardware yet. The board, saline phantom and stimulator are the next unit.</li>
         <li>Power constants and aging parameters are assumptions from the literature. They are varied, not measured.</li>
         <li>Most chains are scored through the bridge, not recorded directly.</li>
