@@ -4,6 +4,8 @@ version = "0.1.0"
 description = "Accuracy-versus-power model of an implanted neural sensing chain, with stimulation, electrode aging and bit-exact RTL."
 readme = "README.md"
 requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "Daniel Kim" }]
 keywords = ["brain-computer interface", "neural recording", "low-power", "spiking-band power", "systemverilog"]
 classifiers = [

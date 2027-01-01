@@ -6,6 +6,7 @@ authors:
   - family-names: Kim
     given-names: Daniel
 version: 0.1.0
+license: MIT
 repository-code: "https://github.com/danielkim136/neurochain"
 url: "https://danielkim136.github.io/neurochain/"
 keywords:

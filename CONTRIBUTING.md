@@ -32,4 +32,6 @@ make test-fast   # tests that need no dataset
    `@pytest.mark.data`.
 6. **Report what fails.** A result that misses its target is published as a miss.
 
+Contributions are accepted under the [MIT Licence](LICENSE).
+
 Keep each pull request to one change, and say which numbers move and why.

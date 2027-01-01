@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/danielkim136/neurochain/actions/workflows/ci.yml/badge.svg)](https://github.com/danielkim136/neurochain/actions/workflows/ci.yml)
 [![Results site](https://github.com/danielkim136/neurochain/actions/workflows/pages.yml/badge.svg)](https://danielkim136.github.io/neurochain/)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-green)](LICENSE)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)
 ![Status: simulation only](https://img.shields.io/badge/status-simulation%20only-orange)
 
@@ -113,8 +114,8 @@ rerunning each result.
 - **Aging and stimulation are simulated.** Their parameters come from the
   literature, and one pair of sessions is the only real long-term comparison.
 
-Each design note lists its own limitations, and an independent AI review of the
-amplifier analysis is answered in [docs/review_notes.md](docs/review_notes.md).
+Each design note lists its own limitations, and a review of the amplifier
+analysis is answered in [docs/review_notes.md](docs/review_notes.md).
 
 ## Related work
 
@@ -169,8 +170,8 @@ Corrections are welcome, especially to the amplifier assumptions. See
 
 ## Licence
 
-No open-source licence has been chosen yet, so default copyright applies. The
-datasets keep their own licences, listed in
+Released under the [MIT Licence](LICENSE). The datasets are not included and
+keep their own licences, listed in
 [docs/reproducing.md](docs/reproducing.md#2-get-the-data).
 
 ## Safety
