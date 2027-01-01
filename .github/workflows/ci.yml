@@ -12,8 +12,8 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
         with:
           enable-cache: true
       # ngspice runs the circuit tests, Verilator, Yosys and nextpnr the RTL
@@ -32,7 +32,7 @@ jobs:
         run: uv run ruff format --check .
       - name: Types
         run: uv run mypy
-      - name: README tables match results
+      - name: Tables match results
         run: uv run python scripts/update_readme.py --check
       # Datasets are not downloaded in CI; tests marked `data` skip themselves.
       - name: Tests
@@ -43,8 +43,8 @@ jobs:
   reproduce-offline:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
         with:
           enable-cache: true
       - name: Install circuit and RTL tools

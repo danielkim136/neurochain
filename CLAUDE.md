@@ -41,8 +41,8 @@ well while the implant is stimulating and its electrodes are aging?
 
 ## Non-negotiable rules
 
-1. **Never invent results.** Every number in the README comes from code in this
-   repo. README tables are generated from `results/*.json` by
+1. **Never invent results.** Every number in the README and in
+   `docs/results.md` comes from code in this repo. Their tables are generated from `results/*.json` by
    `scripts/update_readme.py`; do not hand-edit text between the
    `<!-- BEGIN/END ... -->` markers. If something fails or underperforms, report
    it honestly, in the README and in the unit summary.
@@ -79,7 +79,8 @@ well while the implant is stimulating and its electrodes are aging?
 ## After each unit
 
 1. Commit (conventional message, e.g. `U0: repo, loaders, band-split`).
-2. Update `README.md` (results table, figures) and `TODO.md`.
+2. Update `docs/results.md` (results table, figures), the README's key results
+   if the headline moved, and `TODO.md`.
 3. Give the owner a short summary: key number, what was surprising, what to read
    next.
 4. Cite every paper relied on in `docs/references.md`, with a link.
@@ -106,22 +107,22 @@ None of this relaxes the rules above.
 make setup     # uv sync + pre-commit hooks
 make data      # download / verify datasets
 make data-describe  # print what the Nason and NoMAD files contain
-make u0        # data + U0 figures + key number + README table
-make u1        # U1 figures, metrics, netlists, README table (needs ngspice + Nason data)
+make u0        # data + U0 figures + key number + results table
+make u1        # U1 figures, metrics, netlists, results table (needs ngspice + Nason data)
 make u1-key    # U1 key numbers; ARGS="--bias-scale 0.5" changes one parameter
 make mearec    # generate the MEArec ground-truth recording (optional `sim` dependency group)
-make u2        # U2 figures, metrics, README table (needs `make mearec` + Nason data)
+make u2        # U2 figures, metrics, results table (needs `make mearec` + Nason data)
 make u2-key    # U2 key numbers; ARGS="--bits 6" changes one setting
-make u3        # U3 sweep, figures, metrics, README table (about four minutes)
+make u3        # U3 sweep, figures, metrics, results table (about four minutes)
 make u3-key    # U3 key numbers; ARGS="--nef 2" changes a power-model constant
 make u3-sensitivity  # U3 rerun under 1/f corner x NEF (29 cases, about two hours; reuses stored cases only if the code fingerprint and settings match; ARGS=--fresh recomputes all)
-make u4        # U4 decoders, figures, metrics, README table (about three minutes)
+make u4        # U4 decoders, figures, metrics, results table (about three minutes)
 make u4-key    # U4 key numbers; ARGS="--gru-hidden 8" changes one decoder setting
-make u5        # U5 figures, metrics, netlist, README table; about a minute; needs ngspice, `make mearec`, Nason data
+make u5        # U5 figures, metrics, netlist, results table; about a minute; needs ngspice, `make mearec`, Nason data
 make u5-key    # U5 key numbers; ARGS="--adapt-shift 1" changes one setting; run one at a time, 16 GB RAM
-make u6        # U6 aging sweep, figures, metrics, README table; about four minutes; needs `make mearec`, Nason data, both NoMAD sessions
+make u6        # U6 aging sweep, figures, metrics, results table; about four minutes; needs `make mearec`, Nason data, both NoMAD sessions
 make u6-key    # U6 key numbers; ARGS="--shift 6" changes one setting; run one at a time, 16 GB RAM
-make u7        # U7 bit-exactness, ECP5 synthesis, power estimate, figures, README table; about 1.5 minutes; needs the Neuralink clips, Verilator, Yosys, nextpnr-ecp5
+make u7        # U7 bit-exactness, ECP5 synthesis, power estimate, figures, results table; about 1.5 minutes; needs the Neuralink clips, Verilator, Yosys, nextpnr-ecp5
 make u7-key    # U7 key numbers; ARGS="--channels 1024" changes one setting (rebuilds, 1 to 3 minutes); run one at a time
 make test      # pytest
 make reproduce-offline  # clean-clone check (CI job): make mearec, pytest -m "not data", fail on any skip except SAIF
@@ -205,7 +206,7 @@ Run Python through uv: `uv run python ...`, `uv run pytest`.
   amplifier's measured NEF (1/f included) is below about 3.85: white-noise
   NEF 4 with a corner below about 140 Hz, or a white-noise NEF below 4.4. With
   a worse amplifier the cheapest match is SBP at 0.5 to 1 µA (10 to 21 times
-  less power), down to 2 to 8 times under the harsh bounds. Quote it with that
+  less power), down to 1.1 times in the harshest of the 29 cases. Quote it with that
   condition. The independent review is answered in `docs/review_notes.md`.
 - **1/f noise:** `Lna.flicker_corner_hz` (default 0, so U1 to U7 are unchanged);
   `u3.AmplifierStress` applies a worse NEF or a corner to chains below the
@@ -299,7 +300,7 @@ Run Python through uv: `uv run python ...`, `uv run pytest`.
 
 ## Toolchain status
 
-Minimum versions (README table): Verilator 5.020 (5.036 for SAIF), Yosys
+Minimum versions (`docs/reproducing.md`): Verilator 5.020 (5.036 for SAIF), Yosys
 0.33, nextpnr-ecp5 0.6, ngspice 42: Ubuntu 24.04's packages, which the CI job
 `reproduce-offline` installs (green from 2026-12-20, only the two SAIF tests
 skip); also checked locally with Verilator 5.020 and Yosys 0.33 built from

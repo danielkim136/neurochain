@@ -330,7 +330,7 @@ R² on stimulated bins, GRU, with the paired change against no stimulation
 | Conventional, blanking | 0.614, −0.110 [−0.146, −0.079] | 0.699, −0.025 [−0.044, −0.006] |
 | Conventional, template | 0.351, −0.374 [−0.434, −0.313] | 0.692, −0.033 [−0.054, −0.010] |
 
-Read with the Wiener-filter rows of the README table, this says four things.
+Read with the Wiener-filter rows of the table in [results.md](results.md), this says four things.
 
 - **With the canceller and a refitted GRU the cheap chain loses nothing
   measurable**: −0.011, interval spanning zero. It ends level with the

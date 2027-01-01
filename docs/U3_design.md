@@ -395,7 +395,7 @@ Two finer checks are run on the 0.48 µW chain alone: a scan of corners from
 ### 7.4 What the reruns say
 
 All numbers below are in `results/u3_sensitivity.json` and the generated table
-in the README; `tests/test_u3_sensitivity.py` locks the statements in bold.
+in [results.md](results.md); `tests/test_u3_sensitivity.py` locks the statements in bold.
 
 **With U3's readout, the 0.48 µW claim holds only for NEF 4 and a 1/f corner
 below 140 Hz.** The match threshold on Nason is R² 0.439 (95 % of the

@@ -7,12 +7,12 @@ to GitHub Pages on every push that changes a result (`.github/workflows/pages.ym
 
 ## What it is for
 
-The README holds every number, but as tables. The page answers the research
+[results.md](results.md) holds every number, but as tables. The page answers the research
 question in the order a reader asks it: what the chain costs, whether it
 decodes as well, whether it survives stimulation and aging, and whether it was
 actually built. A reader who stops after the first screen still gets the
-answer: 0.48 µW per channel, the same GRU R² as the 19.6 µW chain, and a
-bit-exact RTL implementation.
+answer: 0.48 µW per channel with the same GRU R² as the 19.6 µW chain, the
+amplifier that result depends on, and a bit-exact RTL implementation.
 
 ## The rule it keeps
 
@@ -66,7 +66,7 @@ motion is a 140 ms colour change on hover.
 
 | Section | Source |
 |---|---|
-| Where the power goes | `u3_metrics.json` → `configurations` (Nason baseline, winner, raw stream) |
+| Where the power goes | `u3_metrics.json` → `configurations` (Nason baseline, winner, raw stream); `u3_sensitivity.json` → `scan`, `cases` |
 | Figure 1, accuracy against power (hero) | `u3_metrics.json` → `configurations`, `datasets.*.pareto` |
 | Decoders | `u4_metrics.json` → `headline`, `results`, `example` |
 | Stimulation | `u5_metrics.json` → `in_vivo.trace`, `decoding.rows` (same array, GRU) |

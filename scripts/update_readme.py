@@ -1,9 +1,9 @@
-"""Regenerate the results tables in README.md from ``results/*.json``.
+"""Regenerate the results tables in the documentation from ``results/*.json``.
 
-The README never contains a hand-typed result. Each table sits between a pair
-of markers and is rebuilt from the metrics file that the unit's own script
-wrote. ``--check`` exits non-zero if the README is out of date, which is what
-pre-commit and CI run.
+``README.md`` holds the key results and ``docs/results.md`` one table per unit.
+Each table sits between a pair of markers and is rebuilt from the metrics files
+that the units' own scripts wrote. ``--check`` exits non-zero if either page is
+out of date, which is what pre-commit and CI run.
 """
 
 from __future__ import annotations
@@ -1043,7 +1043,115 @@ def u3_sensitivity_table(m: dict[str, Any]) -> str:
     return "\n".join(out)
 
 
-TABLES = {
+def key_table(
+    u1: dict[str, Any],
+    u3: dict[str, Any],
+    sensitivity: dict[str, Any],
+    u4: dict[str, Any],
+    u5: dict[str, Any],
+    u6: dict[str, Any],
+    u7: dict[str, Any],
+) -> str:
+    """Build the README's key-results table, one row per claim with its kind of evidence."""
+    configs, nason = u3["configurations"], u3["datasets"]["nason"]
+    low, conv = configs[nason["winner"]], configs[nason["baseline"]]
+    scan, cases = sensitivity["scan"], sensitivity["cases"]
+
+    def savings(dataset: str) -> list[float]:
+        return [case["datasets"][dataset]["saving"] for case in cases]
+
+    def saving(dataset: str) -> str:
+        info = u3["datasets"][dataset]
+        ratio = configs[info["baseline"]]["total_uw"] / configs[info["winner"]]["total_uw"]
+        return f"{ratio:.1f}×"
+
+    nason_cases = savings("nason")
+    nomad_floor = min(savings("nomad_session1") + savings("nomad_session2"))
+    gru = u4["headline"]["nason"]["decoders"]["gru"]
+    diff = gru["winner_minus_conventional"]
+    stim = next(
+        row
+        for row in u5["decoding"]["rows"]
+        if (row["chain"], row["scenario"], row["treatment"], row["decoder"], row["fitted"])
+        == ("sbp", "same array", "template", "gru", "with stimulation")
+    )
+    aged = next(
+        row
+        for row in u6["decoding"]["rows"]
+        if (row["variation"], row["condition"], row["decoder"], row["week"], row["mode"])
+        == ("baseline", "nason_sbp", "gru", u6["key"]["week"], "zscore")
+    )
+    week0 = u6["key"]["curves"]["nason_sbp"]["gru"]["week0"]
+    gap = u6["key"]["cross_session"]["wiener"]
+    hw = u7["key"]
+    disagreement = max(entry["max_disagreement"] for entry in u1["noise"].values())
+    rows = [
+        (
+            "Cheapest chain within 5% of the conventional one",
+            f"**{low['total_uw']:.2f} µW** per channel against {conv['total_uw']:.2f} µW",
+            "Power model; monkey finger task, 96 channels",
+        ),
+        (
+            "What that needs from the amplifier",
+            f"White-noise NEF 4 with a 1/f corner below {scan['fails_at_corner_hz']:g} Hz, "
+            f"or NEF below {scan['fails_at_nef']:g} with no 1/f noise",
+            "Model; **not shown on silicon at 250 nA**",
+        ),
+        (
+            "Power saving as the amplifier gets worse",
+            f"{max(nason_cases):.1f}× at best, {min(nason_cases):.1f}× at worst",
+            f"{len(cases)} reruns over NEF and 1/f corner",
+        ),
+        (
+            "Power saving on human recordings",
+            f"{saving('nomad_session1')} and {saving('nomad_session2')}; "
+            f"{nomad_floor:.1f}× at worst",
+            "Power model; two sessions, one participant, threshold crossings only",
+        ),
+        (
+            "Finger-velocity decoding, GRU",
+            f"R² {gru['winner_r2']:.3f} against {gru['conventional_r2']:.3f} "
+            f"(difference {diff['difference']:+.3f} [{diff['low']:+.3f}, {diff['high']:+.3f}])",
+            "Real features degraded by the model; held-out trials, offline",
+        ),
+        (
+            "Decoding while stimulating",
+            f"R² {stim['r2']:.3f} against {u5['key']['no_stimulation_r2']:.3f} without",
+            "Simulated artifact; canceller on, decoder refitted",
+        ),
+        (
+            f"Decoding after {u6['key']['week']:g} weeks of aging",
+            f"R² {aged['r2']:.3f}, from {week0:.3f}",
+            "Simulated aging; running z-score, decoder not refitted",
+        ),
+        (
+            f"Decoding across a real {u4['cross_session']['days_apart']:.0f}-day gap",
+            f"R² {gap['fixed']:.2f} untouched, {gap['aligned']:.2f} realigned, "
+            f"{gap['within']:.2f} refitted",
+            "Human recordings, Wiener filter, one pair of sessions",
+        ),
+        (
+            "RTL against the Python reference",
+            f"{hw['mismatches']} mismatches in {hw['values_compared']:,} values",
+            "Verilator simulation on real recordings",
+        ),
+        (
+            f"FPGA fit, {hw['n_channels']} channels",
+            f"{hw['lut4']} LUT4, {hw['block_rams']} block RAMs, {hw['fmax_mhz']:.1f} MHz",
+            "Place and route for a Lattice ECP5; **never run on a board**",
+        ),
+        (
+            "Front-end noise: hand, analytic and ngspice",
+            f"agree within {disagreement:.2%}",
+            "Circuit simulation",
+        ),
+    ]
+    lines = ["| Result | Value | Evidence |", "|---|---|---|"]
+    lines += [f"| {name} | {value} | {evidence} |" for name, value, evidence in rows]
+    return "\n".join(lines)
+
+
+UNIT_TABLES = {
     "U0_RESULTS": ("u0_metrics.json", u0_table),
     "U1_RESULTS": ("u1_metrics.json", u1_table),
     "U2_RESULTS": ("u2_metrics.json", u2_table),
@@ -1055,35 +1163,66 @@ TABLES = {
     "U7_RESULTS": ("u7_metrics.json", u7_table),
 }
 
+KEY_SOURCES = (
+    "u1_metrics.json",
+    "u3_metrics.json",
+    "u3_sensitivity.json",
+    "u4_metrics.json",
+    "u5_metrics.json",
+    "u6_metrics.json",
+    "u7_metrics.json",
+)
 
-def render(readme: str) -> str:
-    """Return the README text with every marked table rebuilt."""
-    for marker, (filename, build) in TABLES.items():
-        begin, end = f"<!-- BEGIN {marker} -->", f"<!-- END {marker} -->"
-        if begin not in readme or end not in readme:
-            raise SystemExit(f"README.md is missing the {marker} markers")
-        metrics = json.loads((results_dir() / filename).read_text())
-        head, rest = readme.split(begin, 1)
-        _, tail = rest.split(end, 1)
-        readme = f"{head}{begin}\n{build(metrics)}\n{end}{tail}"
-    return readme
+
+def _load(filename: str) -> dict[str, Any]:
+    data: dict[str, Any] = json.loads((results_dir() / filename).read_text(encoding="utf-8"))
+    return data
+
+
+def _fill(text: str, marker: str, table: str, page: str) -> str:
+    """Replace what stands between one pair of markers."""
+    begin, end = f"<!-- BEGIN {marker} -->", f"<!-- END {marker} -->"
+    if begin not in text or end not in text:
+        raise SystemExit(f"{page} is missing the {marker} markers")
+    head, rest = text.split(begin, 1)
+    _, tail = rest.split(end, 1)
+    return f"{head}{begin}\n{table}\n{end}{tail}"
+
+
+def render_readme(text: str) -> str:
+    """Return the README with the key-results table rebuilt."""
+    return _fill(text, "KEY_RESULTS", key_table(*map(_load, KEY_SOURCES)), "README.md")
+
+
+def render_results(text: str) -> str:
+    """Return ``docs/results.md`` with every unit's table rebuilt."""
+    for marker, (filename, build) in UNIT_TABLES.items():
+        text = _fill(text, marker, build(_load(filename)), "docs/results.md")
+    return text
+
+
+PAGES = {"README.md": render_readme, "docs/results.md": render_results}
 
 
 def main() -> int:
-    """Rewrite README.md, or with ``--check`` report whether it is current."""
+    """Rewrite both pages, or with ``--check`` report whether they are current."""
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("--check", action="store_true", help="fail if README.md would change")
+    parser.add_argument("--check", action="store_true", help="fail if a page would change")
     args = parser.parse_args()
-    path = repo_root() / "README.md"
-    current = path.read_text()
-    updated = render(current)
-    if args.check:
-        if updated != current:
-            print("README.md is out of date; run `make readme`", file=sys.stderr)
-            return 1
-        return 0
-    path.write_text(updated)
-    print(f"updated {path}")
+    stale = []
+    for name, render in PAGES.items():
+        path = repo_root() / name
+        current = path.read_text(encoding="utf-8")
+        updated = render(current)
+        if updated == current:
+            continue
+        stale.append(name)
+        if not args.check:
+            path.write_text(updated, encoding="utf-8")
+            print(f"updated {path}")
+    if args.check and stale:
+        print(f"{', '.join(stale)} out of date; run `make readme`", file=sys.stderr)
+        return 1
     return 0
 
 

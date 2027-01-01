@@ -9,14 +9,14 @@ first uses them. DOIs were resolved on 2026-11-13.
   from non-human primate motor cortex. Original page (now returns 404):
   <https://content.neuralink.com/compression-challenge/README.html>. Archived
   copy: <https://web.archive.org/web/20250901131704/https://content.neuralink.com/compression-challenge/README.html>.
-  Used in U0.
+  Used in U0 and U7.
 - **Nason, S. R. et al. (2021).** Example Data for "A Low-Power Band of Neuronal
   Spiking Activity Dominated by Local Single Units Improves the Performance of
   Brain-Machine Interfaces". University of Michigan, Deep Blue Data.
-  <https://doi.org/10.7302/wwya-5q86>. CC BY-NC 4.0. Planned for U2 and U4.
+  <https://doi.org/10.7302/wwya-5q86>. CC BY-NC 4.0. Used in U1 to U6.
 - **Karpowicz, B. M. et al. (2025).** Data from: Stabilizing brain-computer
   interfaces through alignment of latent dynamics. Dryad.
-  <https://doi.org/10.5061/dryad.q83bk3jtp>. CC0. Planned for U4 and U6.
+  <https://doi.org/10.5061/dryad.q83bk3jtp>. CC0. Used in U3, U4 and U6.
 
 ## U0: data and band-split
 
@@ -64,9 +64,11 @@ first uses them. DOIs were resolved on 2026-11-13.
   Circuits* 38(6), 958-965. <https://doi.org/10.1109/JSSC.2003.811979>. The
   amplifier topology. From the abstract: 0.025 Hz to 7.2 kHz, 2.2 µV rms, 80 µW.
   The gain-setting capacitors (20 pF and 200 fF) are as reported for the same
-  design. **Not re-verified this session:** the ±2.5 V supply, which gives the
-  16 µA and the NEF of 4.0 used here. The full text was not reachable; check it
-  before quoting those three numbers elsewhere.
+  design. Checked on
+  2027-01-01 against the open copy (<https://core.ac.uk/download/276287485.pdf>):
+  measured NEF 4.0, and a 1/f corner of about 100 Hz over a 21 nV/√Hz thermal
+  floor. The supply voltage was not legible there; the 16 µA used here follows
+  from the NEF, noise and bandwidth, and with 80 µW implies 5 V.
 - **Steyaert, M. S. J. and Sansen, W. M. C. (1987).** A micropower low-noise
   monolithic instrumentation amplifier for medical purposes. *IEEE Journal of
   Solid-State Circuits* 22(6), 1163-1168.
@@ -97,6 +99,13 @@ first uses them. DOIs were resolved on 2026-11-13.
 
 ## U3: power model and co-design
 
+- **Even-Chen, N., Muratore, D. G., Stavisky, S. D., Hochberg, L. R.,
+  Henderson, J. M., Murmann, B. and Shenoy, K. V. (2020).** Power-saving design
+  opportunities for wireless intracortical brain-computer interfaces. *Nature
+  Biomedical Engineering* 4, 984-996. <https://doi.org/10.1038/s41551-020-0595-9>.
+  The closest prior work to part A: threshold crossings, Kalman decoding, band
+  edges, sampling rate, ADC bits and noise traded against a power model. The
+  README's "Related work" says how NeuroChain differs.
 - **van Elzakker, M. et al. (2010).** A 10-bit charge-redistribution ADC
   consuming 1.9 µW at 1 MS/s. *IEEE Journal of Solid-State Circuits* 45(5),
   1007-1015. <https://doi.org/10.1109/JSSC.2010.2043893>. The 4.4 fJ per
@@ -222,7 +231,7 @@ first uses them. DOIs were resolved on 2026-11-13.
 - **Schönemann, P. H. (1966).** A generalized solution of the orthogonal
   Procrustes problem. *Psychometrika* 31(1), 1-10.
   <https://doi.org/10.1007/BF02289451>. The `U·Vᵀ` solution in
-  `align.procrustes_rotation` (citation from memory; verify the DOI).
+  `align.procrustes_rotation`.
 - **Nason, S. R. et al. (2020)** (listed under U0) and **Buccino, A. P. and
   Einevoll, G. T. (2021)** (listed under U2). SBP and the Nason data; MEArec.
 
@@ -256,7 +265,7 @@ publisher or repository page during U7. "From memory" means not checked.
   43(10), 677-688. <https://doi.org/10.1109/82.539000>. Background for
   canonical signed-digit constant multiplication; the recoding in
   `nc_const_mult.sv` is the standard non-adjacent form, checked numerically,
-  not taken from this paper. Citation from memory; verify before quoting.
+  not taken from this paper. Citation verified on 2027-01-01.
 - **Widrow, B. et al. (1975)** (listed under U5), **Nason, S. R. et al. (2020)**
   (listed under U0) and the U5 pulse-shape sources. The canceller is U5's, the
   feature is Nason's SBP; nothing new is taken from them.

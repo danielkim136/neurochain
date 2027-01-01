@@ -5,7 +5,7 @@ The page has three sources and nothing else:
 * ``site/template.html``: the prose, with ``{{name}}`` placeholders wherever a
   result is quoted;
 * ``site/style.css`` and ``site/app.js``: the look and the interactive charts;
-* ``results/u*_metrics.json``: every number.
+* ``results/u*_metrics.json`` and ``results/u3_sensitivity.json``: every number.
 
 :func:`build_facts` formats the quoted numbers, :func:`build_payload` selects
 the arrays the charts draw, :func:`build_tables` renders the static tables, and
@@ -47,12 +47,14 @@ _PLACEHOLDER = re.compile(r"\{\{\s*([a-z0-9_]+)\s*\}\}")
 
 
 def load_results(directory: Path | None = None) -> dict[str, dict[str, Any]]:
-    """Read ``u0_metrics.json`` to ``u7_metrics.json`` into a dict keyed ``"u0"`` to ``"u7"``."""
+    """Read the result files, keyed ``"u0"`` to ``"u7"`` plus ``"u3_sensitivity"``."""
     directory = directory or results_dir()
     out: dict[str, dict[str, Any]] = {}
     for unit in UNITS:
         with (directory / f"u{unit}_metrics.json").open(encoding="utf-8") as handle:
             out[f"u{unit}"] = json.load(handle)
+    with (directory / "u3_sensitivity.json").open(encoding="utf-8") as handle:
+        out["u3_sensitivity"] = json.load(handle)
     return out
 
 
@@ -151,6 +153,12 @@ def build_facts(results: dict[str, dict[str, Any]]) -> dict[str, str]:
         facts[f"{name}_link"] = _sig(row["link_uw"])
         facts[f"{name}_bps"] = _count(row["bit_rate_bps"])
     facts["power_ratio"] = _fixed(chains["conv"]["total_uw"] / chains["low"]["total_uw"], 1)
+    sensitivity = results["u3_sensitivity"]
+    savings = [case["datasets"]["nason"]["saving"] for case in sensitivity["cases"]]
+    facts["n_cases"] = str(len(savings))
+    facts["worst_ratio"] = _fixed(min(savings), 1)
+    facts["fails_at_corner_hz"] = _sig(sensitivity["scan"]["fails_at_corner_hz"])
+    facts["fails_at_nef"] = _sig(sensitivity["scan"]["fails_at_nef"])
     facts["amp_share"] = _percent(chains["conv"]["lna_uw"] / chains["conv"]["total_uw"])
     facts["n_configs"] = str(len(u3["configurations"]))
     facts["n_infeasible"] = str(len(u3["infeasible"]))

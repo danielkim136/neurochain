@@ -118,7 +118,7 @@ def plot_pareto(summary: dict[str, Any], path: Path) -> Path:
             f"{best['total_uw']:.2f} µW per channel decodes within {tolerance:.0%} of a "
             f"{base['total_uw']:.1f} µW conventional chain",
             f"{saving:.0f} times less power, by sending {FEATURE_LABELS[best['feature']].lower()} instead of "
-            "counting spikes. Each point is one configuration.",
+            f"counting spikes, if the amplifier holds NEF {summary['config']['power']['nef']:g} with no 1/f noise.",
         )
         cross = summary["cross_session"]
         drift = (

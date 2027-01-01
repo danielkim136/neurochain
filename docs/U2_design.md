@@ -314,7 +314,8 @@ enters the feedback loop and is amplified by `1/(1 + a1 + a2)`: 264 at
 The loop gain is large when the corner is far below the sample rate, because
 the poles sit close to `z = 1`. Lower the sample rate and the same corner is
 easy. This is a second, separate argument for the 2 kS/s SBP path: its filter
-needs an 18-bit accumulator where the 30 kS/s one needs 29.
+needs an 18-bit accumulator where the 30 kS/s one needs 29. (Corrected in U7:
+20 bits with the artifact canceller in front; 18 fails.)
 </details>
 
 ## 6. What to read next
