@@ -62,22 +62,20 @@ numbers are in [docs/results.md](docs/results.md).
 
 ```mermaid
 flowchart LR
-    E[Electrode<br/>Randles + CPE] --> A[Amplifier<br/>300 Hz to 1 kHz]
+    E[Electrode] --> A[Amplifier<br/>300 Hz to 1 kHz]
     A --> D[ADC<br/>8 bit, 2 kS/s]
     D --> C[Artifact<br/>canceller]
-    C --> F[Spiking-band<br/>power, 50 ms]
-    F --> R[Radio]
-    R --> G[Decoder<br/>ridge, Wiener,<br/>Kalman, GRU]
-    S[Stimulator] -. artifact .-> E
-    subgraph RTL [SystemVerilog, bit-exact]
+    C --> F[Spiking-band<br/>power]
+    F --> G[Decoder]
+    subgraph RTL [SystemVerilog]
         C
         F
     end
 ```
 
 1. **Price it.** A per-stage power model covers the amplifier, ADC, logic and radio.
-2. **Degrade real data.** No public dataset has both raw broadband and movement,
-   so a bridge measured on simulated ground truth carries each chain's extra
+2. **Degrade real data.** None of the datasets used has both raw broadband and
+   movement, so a bridge measured on simulated ground truth carries each chain's extra
    noise onto recorded features.
 3. **Decode.** Four causal decoders are scored on held-out blocks of trials,
    with intervals from resampling trials.
